@@ -1313,7 +1313,7 @@ function AssignStartingPlots:PlaceSmallQuantitiesOfStrategics(frequency, plot_li
 						local plotType = res_plot:GetPlotType()
 						local terrainType = res_plot:GetTerrainType()
 						local featureType = res_plot:GetFeatureType()
-						if featureType == FeatureTypes.FEATURE_CLIFFS then
+						if featureType == self.feature_cliffs then
 							featureType = FeatureTypes.NO_FEATURE -- cliffs count as open hills
 						end
 

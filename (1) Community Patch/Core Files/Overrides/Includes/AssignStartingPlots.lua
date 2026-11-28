@@ -528,6 +528,9 @@ function AssignStartingPlots:__Init()
 	-- Set up data tables that record whether a plot is coastal land and whether a plot is adjacent to coastal land.
 	self.plotDataIsCoastal, self.plotDataIsNextToCoast = GenerateNextToCoastalLandDataTables()
 	--
+	self.feature_cliffs = GameInfoTypes.FEATURE_CLIFFS;
+	self.feature_mangroves = GameInfoTypes.FEATURE_MANGROVES;
+	self.feature_hot_spring = GameInfoTypes.FEATURE_HOT_SPRING;
 	-- Set up data for resource ID shortcuts.
 	for resource_data in GameInfo.Resources() do
 		table.insert(self.resources, resource_data);
@@ -3633,7 +3636,7 @@ function AssignStartingPlots:AttemptToPlaceBonusResourceAtPlot(x, y, bAllowOasis
 		return false
 	end
 	local featureType = plot:GetFeatureType()
-	if featureType == FeatureTypes.FEATURE_CLIFFS then
+	if featureType == self.feature_cliffs then
 		featureType = FeatureTypes.NO_FEATURE -- cliffs count as open hills
 	end
 
@@ -3694,7 +3697,7 @@ function AssignStartingPlots:AttemptToPlaceBonusResourceAtPlot(x, y, bAllowOasis
 			end
 		end
 	elseif plotType == PlotTypes.PLOT_OCEAN then
-		if terrainType == TerrainTypes.TERRAIN_COAST and (featureType == FeatureTypes.NO_FEATURE or featureType == FeatureTypes.FEATURE_MANGROVES) then
+		if terrainType == TerrainTypes.TERRAIN_COAST and (featureType == FeatureTypes.NO_FEATURE or featureType == self.feature_mangroves) then
 			if plot:IsLake() == false then -- Place Fish
 				plot:SetResourceType(self.fish_ID, 1);
 				--print("Placed Fish.");
@@ -3752,7 +3755,7 @@ function AssignStartingPlots:AttemptToPlaceSmallStrategicAtPlot(x, y)
 	local plotType = plot:GetPlotType()
 	local terrainType = plot:GetTerrainType()
 	local featureType = plot:GetFeatureType()
-	if featureType == FeatureTypes.FEATURE_CLIFFS then
+	if featureType == self.feature_cliffs then
 		featureType = FeatureTypes.NO_FEATURE -- cliffs count as open hills
 	end
 
@@ -3833,7 +3836,7 @@ function AssignStartingPlots:AddStrategicBalanceResources(region_number)
 					local plotType = plot:GetPlotType()
 					local terrainType = plot:GetTerrainType()
 					local featureType = plot:GetFeatureType()
-					if featureType == FeatureTypes.FEATURE_CLIFFS then
+					if featureType == self.feature_cliffs then
 						featureType = FeatureTypes.NO_FEATURE -- cliffs count as open hills
 					end
 
@@ -3949,7 +3952,7 @@ function AssignStartingPlots:AttemptToPlaceStoneAtGrassPlot(x, y)
 	local plotType = plot:GetPlotType()
 	if plotType == PlotTypes.PLOT_LAND then
 		local featureType = plot:GetFeatureType()
-		if featureType == FeatureTypes.FEATURE_CLIFFS then
+		if featureType == self.feature_cliffs then
 			featureType = FeatureTypes.NO_FEATURE -- cliffs count as open hills
 		end
 
@@ -4052,7 +4055,7 @@ function AssignStartingPlots:NormalizeStartLocation(region_number)
 			local plotType = searchPlot:GetPlotType()
 			local terrainType = searchPlot:GetTerrainType()
 			local featureType = searchPlot:GetFeatureType()
-			if featureType == FeatureTypes.FEATURE_CLIFFS then
+			if featureType == self.feature_cliffs then
 				featureType = FeatureTypes.NO_FEATURE -- cliffs count as open hills
 			end
 			--
@@ -4199,7 +4202,7 @@ function AssignStartingPlots:NormalizeStartLocation(region_number)
 			local plotType = searchPlot:GetPlotType()
 			local terrainType = searchPlot:GetTerrainType()
 			local featureType = searchPlot:GetFeatureType()
-			if featureType == FeatureTypes.FEATURE_CLIFFS then
+			if featureType == self.feature_cliffs then
 				featureType = FeatureTypes.NO_FEATURE -- cliffs count as open hills
 			end
 			--
@@ -6742,7 +6745,7 @@ function AssignStartingPlots:NormalizeCityState(x, y)
 			local plotType = searchPlot:GetPlotType()
 			local terrainType = searchPlot:GetTerrainType()
 			local featureType = searchPlot:GetFeatureType()
-			if featureType == FeatureTypes.FEATURE_CLIFFS then
+			if featureType == self.feature_cliffs then
 				featureType = FeatureTypes.NO_FEATURE -- cliffs count as open hills
 			end
 			--
@@ -6854,7 +6857,7 @@ function AssignStartingPlots:NormalizeCityState(x, y)
 			local plotType = searchPlot:GetPlotType()
 			local terrainType = searchPlot:GetTerrainType()
 			local featureType = searchPlot:GetFeatureType()
-			if featureType == FeatureTypes.FEATURE_CLIFFS then
+			if featureType == self.feature_cliffs then
 				featureType = FeatureTypes.NO_FEATURE -- cliffs count as open hills
 			end
 			--
@@ -7080,7 +7083,7 @@ function AssignStartingPlots:GenerateGlobalResourcePlotLists()
 				local plotType = plot:GetPlotType()
 				local terrainType = plot:GetTerrainType()
 				local featureType = plot:GetFeatureType()
-				if featureType == FeatureTypes.FEATURE_CLIFFS then
+				if featureType == self.feature_cliffs then
 					featureType = FeatureTypes.NO_FEATURE -- cliffs count as open hills
 				end
 				if plotType == PlotTypes.PLOT_MOUNTAIN then
@@ -7093,14 +7096,14 @@ function AssignStartingPlots:GenerateGlobalResourcePlotLists()
 							self.barren_plots = self.barren_plots + 1;
 						elseif terrainType == TerrainTypes.TERRAIN_COAST then
 							table.insert(temp_coast_list, i);
-							if plot:IsAdjacentToLand() and featureType ~= FeatureTypes.FEATURE_MANGROVES then
+							if plot:IsAdjacentToLand() and featureType ~= self.feature_mangroves then
 								table.insert(temp_coast_next_to_land_list, i);
 							end
 						else
 							self.barren_plots = self.barren_plots + 1;
 						end
 					end
-				elseif plotType == PlotTypes.PLOT_HILLS and terrainType ~= TerrainTypes.TERRAIN_SNOW and featureType ~= FeatureTypes.FEATURE_HOT_SPRING then
+				elseif plotType == PlotTypes.PLOT_HILLS and terrainType ~= TerrainTypes.TERRAIN_SNOW and featureType ~= self.feature_hot_spring then
 					table.insert(temp_hills_list, i);
 					if featureType == FeatureTypes.NO_FEATURE then
 						table.insert(temp_hills_open_list, i);
@@ -8007,7 +8010,7 @@ function AssignStartingPlots:GetListOfAllowableLuxuriesAtCitySite(x, y, radius)
 					local plotType = plot:GetPlotType()
 					local terrainType = plot:GetTerrainType()
 					local featureType = plot:GetFeatureType()
-					if featureType == FeatureTypes.FEATURE_CLIFFS then
+					if featureType == self.feature_cliffs then
 						featureType = FeatureTypes.NO_FEATURE -- cliffs count as open hills
 					end
 					local plotIndex = realY * iW + realX + 1;
@@ -8022,7 +8025,7 @@ function AssignStartingPlots:GetListOfAllowableLuxuriesAtCitySite(x, y, radius)
 							end
 						end
 					-- Checking for land-based eligibility.
-					elseif plotType == PlotTypes.PLOT_HILLS and terrainType ~= TerrainTypes.TERRAIN_SNOW and featureType ~= FeatureTypes.FEATURE_HOT_SPRING then
+					elseif plotType == PlotTypes.PLOT_HILLS and terrainType ~= TerrainTypes.TERRAIN_SNOW and featureType ~= self.feature_hot_spring then
 						allowed_luxuries[self.gold_ID] = true;
 						allowed_luxuries[self.silver_ID] = true;
 						allowed_luxuries[self.gems_ID] = true;
@@ -8141,7 +8144,7 @@ function AssignStartingPlots:GenerateLuxuryPlotListsAtCitySite(x, y, radius, bRe
 						local plotType = plot:GetPlotType()
 						local terrainType = plot:GetTerrainType()
 						local featureType = plot:GetFeatureType()
-						if featureType == FeatureTypes.FEATURE_CLIFFS then
+						if featureType == self.feature_cliffs then
 							featureType = FeatureTypes.NO_FEATURE -- cliffs count as open hills
 						end
 						local plotIndex = realY * iW + realX + 1;
@@ -8157,12 +8160,12 @@ function AssignStartingPlots:GenerateLuxuryPlotListsAtCitySite(x, y, radius, bRe
 							if plotType == PlotTypes.PLOT_OCEAN then
 								if terrainType == TerrainTypes.TERRAIN_COAST then
 									if plot:IsLake() == false then
-										if featureType ~= self.feature_atoll and featureType ~= FeatureTypes.FEATURE_ICE and featureType ~= FeatureTypes.FEATURE_MANGROVES then
+										if featureType ~= self.feature_atoll and featureType ~= FeatureTypes.FEATURE_ICE and featureType ~= self.feature_mangroves then
 											table.insert(region_coast, plotIndex);
 										end
 									end
 								end
-							elseif plotType == PlotTypes.PLOT_HILLS and terrainType ~= TerrainTypes.TERRAIN_SNOW and featureType ~= FeatureTypes.FEATURE_HOT_SPRING then
+							elseif plotType == PlotTypes.PLOT_HILLS and terrainType ~= TerrainTypes.TERRAIN_SNOW and featureType ~= self.feature_hot_spring then
 								if featureType == FeatureTypes.NO_FEATURE then
 									table.insert(region_hills_open, plotIndex);
 								elseif featureType == FeatureTypes.FEATURE_JUNGLE then		
@@ -8262,14 +8265,14 @@ function AssignStartingPlots:GenerateLuxuryPlotListsInRegion(region_number)
 			local plotType = plot:GetPlotType()
 			local terrainType = plot:GetTerrainType()
 			local featureType = plot:GetFeatureType()
-			if featureType == FeatureTypes.FEATURE_CLIFFS then
+			if featureType == self.feature_cliffs then
 				featureType = FeatureTypes.NO_FEATURE -- cliffs count as open hills
 			end
 			--
 			if plotType == PlotTypes.PLOT_OCEAN then
 				if terrainType == TerrainTypes.TERRAIN_COAST then
 					if plot:IsLake() == false then
-						if featureType ~= self.feature_atoll and featureType ~= FeatureTypes.FEATURE_ICE and featureType ~= FeatureTypes.FEATURE_MANGROVES then
+						if featureType ~= self.feature_atoll and featureType ~= FeatureTypes.FEATURE_ICE and featureType ~= self.feature_mangroves then
 							if iAreaID == -1 then
 								if plot:IsAdjacentToLand() then
 									table.insert(region_coast, plotIndex);
@@ -8282,7 +8285,7 @@ function AssignStartingPlots:GenerateLuxuryPlotListsInRegion(region_number)
 						end
 					end
 				end
-			elseif plotType == PlotTypes.PLOT_HILLS and terrainType ~= TerrainTypes.TERRAIN_SNOW and featureType ~= FeatureTypes.FEATURE_HOT_SPRING then
+			elseif plotType == PlotTypes.PLOT_HILLS and terrainType ~= TerrainTypes.TERRAIN_SNOW and featureType ~= self.feature_hot_spring then
 				if featureType == FeatureTypes.NO_FEATURE then
 					table.insert(region_hills_open, plotIndex);
 				elseif featureType == FeatureTypes.FEATURE_JUNGLE then		
@@ -8969,7 +8972,7 @@ function AssignStartingPlots:PlaceSmallQuantitiesOfStrategics(frequency, plot_li
 						local plotType = res_plot:GetPlotType()
 						local terrainType = res_plot:GetTerrainType()
 						local featureType = res_plot:GetFeatureType()
-						if featureType == FeatureTypes.FEATURE_CLIFFS then
+						if featureType == self.feature_cliffs then
 							featureType = FeatureTypes.NO_FEATURE -- cliffs count as open hills
 						end
 						if featureType == FeatureTypes.FEATURE_MARSH then
@@ -9196,7 +9199,7 @@ function AssignStartingPlots:PlaceSexyBonusAtCivStarts()
 					-- We've arrived at the correct x and y for the current plot.
 					local plot = Map.GetPlot(realX, realY);
 					local featureType = plot:GetFeatureType()
-					if featureType == FeatureTypes.FEATURE_CLIFFS then
+					if featureType == self.feature_cliffs then
 						featureType = FeatureTypes.NO_FEATURE -- cliffs count as open hills
 					end
 					if plot:GetResourceType(-1) == -1 and featureType ~= FeatureTypes.FEATURE_OASIS then -- No resource or Oasis here, safe to proceed.
@@ -9349,7 +9352,7 @@ function AssignStartingPlots:AddExtraBonusesToHillsRegions()
 				local plotType = plot:GetPlotType()
 				local terrainType = plot:GetTerrainType()
 				local featureType = plot:GetFeatureType()
-				if featureType == FeatureTypes.FEATURE_CLIFFS then
+				if featureType == self.feature_cliffs then
 					featureType = FeatureTypes.NO_FEATURE -- cliffs count as open hills
 				end
 				if plotType == PlotTypes.PLOT_LAND or plotType == PlotTypes.PLOT_HILLS then
