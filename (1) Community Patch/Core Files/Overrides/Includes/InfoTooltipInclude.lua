@@ -1791,6 +1791,11 @@ function GetHelpTextForBuilding(eBuilding, bExcludeName, _, bNoMaintenance, pCit
 		end
 	end
 
+	-- Immune to nuclear attacks?
+	if kBuildingInfo.NukeImmune then
+		AddTooltip(tStatLines, "TXT_KEY_PRODUCTION_BUILDING_NUKE_IMMUNE");
+	end
+
 	-- Current building count
 	if pActivePlayer then
 		AddTooltip(tStatLines, "TXT_KEY_PRODUCTION_BUILDING_COUNT", pActivePlayer:GetBuildingClassCount(kBuildingClassInfo.ID),

@@ -831,6 +831,9 @@
 		<Row Tag="TXT_KEY_PRODUCTION_BUILDING_CONQEUST_PROB_100">
 			<Text>Always Retained on Conquest</Text>
 		</Row>
+		<Row Tag="TXT_KEY_PRODUCTION_BUILDING_NUKE_IMMUNE">
+			<Text>Immune to Nuclear Attacks</Text>
+		</Row>
 		<Row Tag="TXT_KEY_PRODUCTION_BUILDING_TEAM_SHARE">
 			<Text>Shares Empire-wide Effects with Team</Text>
 		</Row>
