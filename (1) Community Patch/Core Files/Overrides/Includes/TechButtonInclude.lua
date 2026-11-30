@@ -46,6 +46,13 @@ local tTreeIconOverrides = {
 	IMPROVEMENT_CHATEAU          = 27,
 };
 
+local tNukeModifierTextKeys = {
+	DOMAIN_SEA  = "TXT_KEY_TECH_HELP_IMPROVEMENT_NUKE_MODIFIER_SEA",
+	DOMAIN_AIR  = "TXT_KEY_TECH_HELP_IMPROVEMENT_NUKE_MODIFIER_AIR",
+	DOMAIN_LAND = "TXT_KEY_TECH_HELP_IMPROVEMENT_NUKE_MODIFIER_LAND",
+};
+local strNukeModifierFallbackTextKey = "TXT_KEY_TECH_HELP_IMPROVEMENT_NUKE_MODIFIER_GENERIC";
+
 -- VP/bal: gamespeed is currently only used to calculate chop yields, possibly can be applied in other places too
 -- Assume forest and jungle have the same base chop production
 local iBuildPercent = GameInfo.GameSpeeds[Game.GetGameSpeedType()].BuildPercent;
@@ -659,6 +666,16 @@ function AddSmallButtonsToTechButton(buttonStack, kTechInfo, iButtonCount, iText
 		ExtractYieldTable(tBuildingBoosts, "Building_TechEnhancedYieldChanges", kYieldInfo, "BuildingType");
 	end
 
+	-- Improvement nuke modifiers: [eImprovement][strDomainType] = NukeModifier
+	local tImprovementNukeModifiers = {};
+	for row in GameInfo.Improvement_TechNukeModifier{TechType = kTechInfo.Type} do
+		if row.NukeModifier ~= 0 then
+			local eImprovement = GameInfoTypes[row.ImprovementType];
+			tImprovementNukeModifiers[eImprovement] = tImprovementNukeModifiers[eImprovement] or {};
+			tImprovementNukeModifiers[eImprovement][row.DomainType] = row.NukeModifier;
+		end
+	end
+
 	-- TechType column may be NULL in Building_TechEnhancedYieldChanges, in which case it takes the building's EnhancedYieldTech column
 	for kBuildingInfo in GameInfo.Buildings{EnhancedYieldTech = kTechInfo.Type} do
 		if not tBuildingBoosts[kBuildingInfo.ID] then
@@ -751,6 +768,27 @@ function AddSmallButtonsToTechButton(buttonStack, kTechInfo, iButtonCount, iText
 				if kBuildInfo then
 					GenerateNextButtonFromInfo(SetupBuildButton, kBuildInfo, strTooltip, strButtonText);
 					if iButtonIndex > iButtonCount then return iButtonCount end
+				end
+			end
+		end
+	end
+
+	for eImprovement, tDomainModifiers in pairs(tImprovementNukeModifiers) do
+		local kImprovementInfo = GameInfo.Improvements[eImprovement];
+		if CanPlayerEverBuildImprovementCached(eImprovement) then
+			for strDomainType, nModifier in pairs(tDomainModifiers) do
+				local strTextKey = tNukeModifierTextKeys[strDomainType] or strNukeModifierFallbackTextKey;
+				local strTooltip = L(strTextKey, kImprovementInfo.Description, nModifier);
+				local iTreeIcon = tTreeIconOverrides[kImprovementInfo.Type];
+				if iTreeIcon then
+					GenerateNextButtonCustom(strTooltip, "TREE_ICONS_ATLAS", iTreeIcon, "[ICON_RES_URANIUM]");
+					if iButtonIndex > iButtonCount then return iButtonCount end
+				else
+					local kBuildInfo = GameInfo.Builds{ImprovementType = kImprovementInfo.Type}();
+					if kBuildInfo then
+						GenerateNextButtonFromInfo(SetupBuildButton, kBuildInfo, strTooltip, "[ICON_RES_URANIUM]");
+						if iButtonIndex > iButtonCount then return iButtonCount end
+					end
 				end
 			end
 		end

@@ -76,4 +76,11 @@
 		<Column name="YieldType" type="text" reference="Yields(Type)" notnull="true"/>
 		<Column name="Yield" type="integer" notnull="true"/>
 	</Table>
+	<!-- Nuke Modifier for units on this Improvement, also makes the improvement itself immune to nukes (only works in owned territory and not pillaged) -->
+	<Table name="Improvement_TechNukeModifier">
+		<Column name="ImprovementType" type="text" reference="Improvements(Type)" notnull="true"/>
+		<Column name="TechType" type="text" reference="Technologies(Type)" notnull="true"/>
+		<Column name="NukeModifier" type="integer" default="0"/>
+		<Column name="DomainType" type="text" reference="Domains(Type)" notnull="true"/>
+	</Table>
 </GameData>

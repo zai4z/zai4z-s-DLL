@@ -36,6 +36,13 @@ protected:
 	int* m_piYieldChange;
 };
 
+struct CvTechNukeModifier
+{
+	TechTypes eTech;
+	DomainTypes eDomain;
+	int iModifier;
+};
+
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 //  CLASS:      CvImprovementEntry
 //!  \brief		A single improvement available in the game
@@ -226,6 +233,9 @@ public:
 	int GetDomainProductionModifier(int i) const;
 	int GetDomainFreeExperience(int i) const;
 
+	bool IsNukeImmune(TeamTypes eTeam) const;
+	int GetTechNukeModifier(TeamTypes eTeam, DomainTypes eDomain) const;
+
 	//---------------------------------------PROTECTED MEMBER VARIABLES---------------------------------
 protected:
 	int m_iGoldMaintenance;
@@ -363,6 +373,7 @@ protected:
 	int** m_ppiTechFreshWaterYieldChanges;
 	int** m_ppiRouteYieldChanges;
 	int** m_ppiAccomplishmentYieldChanges;
+	std::vector<CvTechNukeModifier> m_vTechNukeModifiers;
 
 	CvImprovementResourceInfo* m_paImprovementResource;
 

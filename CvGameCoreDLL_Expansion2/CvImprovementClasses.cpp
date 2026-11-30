@@ -837,6 +837,29 @@ bool CvImprovementEntry::CacheResults(Database::Results& kResults, CvDatabaseUti
 
 	}
 
+	//TechNukeModifiers
+	{
+		std::string strKey = "Improvements - TechNukeModifiers";
+		Database::Results* pResults = kUtility.GetResults(strKey);
+		if (pResults == NULL)
+		{
+			pResults = kUtility.PrepareResults(strKey, "select Technologies.ID as TechID, Domains.ID as DomainID, NukeModifier from Improvement_TechNukeModifier inner join Technologies on TechType = Technologies.Type inner join Domains on DomainType = Domains.Type where ImprovementType = ?");
+		}
+
+		pResults->Bind(1, szImprovementType, lenImprovementType, false);
+
+		while (pResults->Step())
+		{
+			CvTechNukeModifier kEntry;
+			kEntry.eTech = (TechTypes)pResults->GetInt(0);
+			kEntry.eDomain = (DomainTypes)pResults->GetInt(1);
+			kEntry.iModifier = pResults->GetInt(2);
+			m_vTechNukeModifiers.push_back(kEntry);
+		}
+
+		pResults->Reset();
+	}
+
 	return true;
 }
 
@@ -1796,6 +1819,34 @@ int CvImprovementEntry::GetDomainFreeExperience(int i) const
 	PRECONDITION(i < NUM_DOMAIN_TYPES, "Index out of bounds");
 	PRECONDITION(i > -1, "Index out of bounds");
 	return m_piDomainFreeExperience[i];
+}
+
+/// Immune to nukes if any TechNukeModifier row exists whose tech the team has
+bool CvImprovementEntry::IsNukeImmune(TeamTypes eTeam) const
+{
+	if (eTeam == NO_TEAM)
+		return false;
+
+	for (size_t i = 0; i < m_vTechNukeModifiers.size(); i++)
+	{
+		if (GET_TEAM(eTeam).GetTeamTechs()->HasTech(m_vTechNukeModifiers[i].eTech))
+			return true;
+	}
+	return false;
+}
+
+/// Nuke modifier for units of this domain: the first row matching the domain whose tech the team has
+int CvImprovementEntry::GetTechNukeModifier(TeamTypes eTeam, DomainTypes eDomain) const
+{
+	if (eTeam == NO_TEAM)
+		return 0;
+
+	for (size_t i = 0; i < m_vTechNukeModifiers.size(); i++)
+	{
+		if (m_vTechNukeModifiers[i].eDomain == eDomain && GET_TEAM(eTeam).GetTeamTechs()->HasTech(m_vTechNukeModifiers[i].eTech))
+			return m_vTechNukeModifiers[i].iModifier;
+	}
+	return 0;
 }
 
 //=====================================

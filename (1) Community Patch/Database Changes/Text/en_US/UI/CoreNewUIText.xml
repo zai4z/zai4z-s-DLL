@@ -112,6 +112,18 @@
 		<Row Tag="TXT_KEY_TECH_HELP_IMPROVEMENT_BOOST_NO_FRESH_WATER">
 			<Text>{1_Improvement:textkey} without Fresh Water: {2_YieldBoosts}</Text>
 		</Row>
+		<Row Tag="TXT_KEY_TECH_HELP_IMPROVEMENT_NUKE_MODIFIER_SEA">
+			<Text>Owned {1_Improvement:textkey}s are nuke immune and naval units garrisoned receive {2_NukeModifier}% damage from nuclear attacks</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TECH_HELP_IMPROVEMENT_NUKE_MODIFIER_AIR">
+			<Text>Owned {1_Improvement:textkey}s are nuke immune and air units garrisoned receive {2_NukeModifier}% damage from nuclear attacks</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TECH_HELP_IMPROVEMENT_NUKE_MODIFIER_LAND">
+			<Text>Owned {1_Improvement:textkey}s are nuke immune and land units garrisoned receive {2_NukeModifier}% damage from nuclear attacks</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TECH_HELP_IMPROVEMENT_NUKE_MODIFIER_GENERIC">
+			<Text>Owned {1_Improvement:textkey}s are nuke immune and units garrisoned receive {2_NukeModifier}% damage from nuclear attacks</Text>
+		</Row>
 		<Row Tag="TXT_KEY_TECH_HELP_DELEGATES_FROM_DIPLOMATS">
 			<Text>{2_Sign}{1_Num} [ICON_DIPLOMAT] {1: plural 1?Delegate; other?Delegates;} in the World Congress for every [ICON_DIPLOMAT] Diplomat in foreign [ICON_CAPITAL] Capitals</Text>
 		</Row>

@@ -2488,14 +2488,7 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 				if((eAttackerOwner == NO_PLAYER || pkUnit->getOwner() != eAttackerOwner) && !pkUnit->isBarbarian())
 					uiOpposingDamageCount++;	// Count the number of non-barbarian opposing units
 
-				if(pkUnit->IsCombatUnit() || pkUnit->IsCanAttackRanged())
-				{
-					pkUnit->changeDamage(kEntry.GetDamage(), eAttackerOwner);
-				}
-				else if(kEntry.GetDamage() >= /*6*/ GD_INT_GET(NUKE_NON_COMBAT_DEATH_THRESHOLD))
-				{
-					pkUnit->kill(false, eAttackerOwner);
-				}
+				pkUnit->changeDamage(kEntry.GetDamage(), eAttackerOwner);
 
 				if (GET_PLAYER(kEntry.GetPlayer()).isMajorCiv() && GET_PLAYER(kEntry.GetPlayer()).isAlive())
 				{
@@ -2524,29 +2517,22 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 				{
 					if(!pLoopPlot->isWater() && pLoopPlot->isValidMovePlot( pLoopPlot->getOwner() ))
 					{
-						if(pLoopPlot->getFeatureType() != NO_FEATURE)
+						if (pLoopPlot == pkTargetPlot || GC.getGame().randRangeExclusive(0, 100, CvSeeder(pLoopPlot->GetPseudoRandomSeed())) < /*50*/ GD_INT_GET(NUKE_FALLOUT_PROB))
 						{
-							CvFeatureInfo* pkFeatureInfo = GC.getFeatureInfo(pLoopPlot->getFeatureType());
-							if(pkFeatureInfo && !pkFeatureInfo->isNukeImmune())
+							// Improvement: pillaged unless the improvement itself is nuke immune
+							if(pLoopPlot->getImprovementType() != NO_IMPROVEMENT)
 							{
-								if (pLoopPlot == pkTargetPlot || GC.getGame().randRangeExclusive(0, 100, CvSeeder(pLoopPlot->GetPseudoRandomSeed())) < /*50*/ GD_INT_GET(NUKE_FALLOUT_PROB))
-								{
-									if(pLoopPlot->getImprovementType() != NO_IMPROVEMENT)
-									{
-										pLoopPlot->SetImprovementPillaged(true);
-									}
-									pLoopPlot->setFeatureType((FeatureTypes)(GD_INT_GET(NUKE_FEATURE)));
-								}
-							}
-						}
-						else
-						{
-							if(pLoopPlot == pkTargetPlot || GC.getGame().randRangeExclusive(0, 100, CvSeeder(pLoopPlot->GetPseudoRandomSeed())) < /*50*/ GD_INT_GET(NUKE_FALLOUT_PROB))
-							{
-								if(pLoopPlot->getImprovementType() != NO_IMPROVEMENT)
+								CvImprovementEntry* pkImprovementInfo = GC.getImprovementInfo(pLoopPlot->getImprovementType());
+								if(!pkImprovementInfo || !pkImprovementInfo->IsNukeImmune(pLoopPlot->getTeam()))
 								{
 									pLoopPlot->SetImprovementPillaged(true);
 								}
+							}
+
+							// Feature: replaced by fallout unless the feature itself is nuke immune
+							CvFeatureInfo* pkFeatureInfo = (pLoopPlot->getFeatureType() != NO_FEATURE) ? GC.getFeatureInfo(pLoopPlot->getFeatureType()) : NULL;
+							if(!pkFeatureInfo || !pkFeatureInfo->isNukeImmune())
+							{
 								pLoopPlot->setFeatureType((FeatureTypes)(GD_INT_GET(NUKE_FEATURE)));
 							}
 						}
@@ -2805,6 +2791,20 @@ int CvUnitCombat::GenerateNuclearExplosionDamage(CvPlot* pkTargetPlot, int iDama
 						{
 							iNukeDamage *= max(0, pLoopCity->getNukeModifier() + 100);
 							iNukeDamage /= 100;
+						}
+						else if (!bTradeUnit && pLoopPlot->getImprovementType() != NO_IMPROVEMENT && !pLoopPlot->IsImprovementPillaged())
+						{
+							// Improvement tech nuke modifier, only for units of the matching domain
+							CvImprovementEntry* pkImprovementInfo = GC.getImprovementInfo(pLoopPlot->getImprovementType());
+							if (pkImprovementInfo)
+							{
+								int iImprovementNukeModifier = pkImprovementInfo->GetTechNukeModifier(pLoopPlot->getTeam(), pLoopUnit->getDomainType());
+								if (iImprovementNukeModifier != 0)
+								{
+									iNukeDamage *= max(0, iImprovementNukeModifier + 100);
+									iNukeDamage /= 100;
+								}
+							}
 						}
 
 						CvCombatMemberEntry* pkDamageEntry = AddCombatMember(pkDamageArray, &iDamageMembers, iMaxDamageMembers, pLoopUnit);

@@ -31938,6 +31938,9 @@ int CvPlayer::calculateNuclearMight(PlayerTypes ePlayer, bool bComputeShelterNum
 
 	int iHighestLandOrSeaPower = 0;
 	int iHighestAirPower = 0;
+	int iHighestLandPower = 0;
+	int iHighestSeaPower = 0;
+	
 	if (ePlayer == NO_PLAYER || ePlayer == BARBARIAN_PLAYER)
 	{
 		// For global military might calculation (once per turn, or whenever a nuke is added or removed)
@@ -31968,6 +31971,10 @@ int CvPlayer::calculateNuclearMight(PlayerTypes ePlayer, bool bComputeShelterNum
 						if (iPower > iHighestLandOrSeaPower)
 							iHighestLandOrSeaPower = iPower;
 					}
+					if (eDomain == DOMAIN_LAND && iPower > iHighestLandPower)
+						iHighestLandPower = iPower;
+					else if (eDomain == DOMAIN_SEA && iPower > iHighestSeaPower)
+						iHighestSeaPower = iPower;
 					else if (eDomain == DOMAIN_AIR)
 					{
 						if (iPower > iHighestAirPower)
@@ -32001,6 +32008,10 @@ int CvPlayer::calculateNuclearMight(PlayerTypes ePlayer, bool bComputeShelterNum
 				if (iPower > iHighestLandOrSeaPower)
 					iHighestLandOrSeaPower = iPower;
 			}
+			if (eDomain == DOMAIN_LAND && iPower > iHighestLandPower)
+				iHighestLandPower = iPower;
+			else if (eDomain == DOMAIN_SEA && iPower > iHighestSeaPower)
+				iHighestSeaPower = iPower;
 			else if (eDomain == DOMAIN_AIR)
 			{
 				if (iPower > iHighestAirPower)
@@ -32043,6 +32054,54 @@ int CvPlayer::calculateNuclearMight(PlayerTypes ePlayer, bool bComputeShelterNum
 	iNukeModifier = range(iNukeModifier, 0, 100);
 	iInterceptionChance = range(iInterceptionChance, 0, 100);
 
+	// Improvements with a tech nuke modifier for this player reduce damage to units standing on them
+	// Approximated as the average reduction (in percent) over the player's land plots, per domain
+	int iLandImprovementShelterPercent = 0;
+	int iSeaImprovementShelterPercent = 0;
+	int iAirImprovementShelterPercent = 0;
+	int iAirImprovementPlotShare = 0;
+	if (ePlayer != NO_PLAYER && ePlayer != BARBARIAN_PLAYER && GET_PLAYER(ePlayer).isAlive())
+	{
+		const TeamTypes eTheirTeam = GET_PLAYER(ePlayer).getTeam();
+		int iNumLandPlots = 0;
+		int iNumAirImprovementPlots = 0;
+		int iLandReductionSum = 0;
+		int iSeaReductionSum = 0;
+		int iAirReductionSum = 0;
+		const PlotIndexContainer& vTheirPlots = GET_PLAYER(ePlayer).GetPlots();
+		for (PlotIndexContainer::const_iterator it = vTheirPlots.begin(); it != vTheirPlots.end(); ++it)
+		{
+			CvPlot* pPlot = GC.getMap().plotByIndex(*it);
+			if (!pPlot || pPlot->isWater())
+				continue;
+
+			iNumLandPlots++;
+
+			if (pPlot->getImprovementType() == NO_IMPROVEMENT || pPlot->IsImprovementPillaged())
+				continue;
+
+			CvImprovementEntry* pkImprovementInfo = GC.getImprovementInfo(pPlot->getImprovementType());
+			if (!pkImprovementInfo)
+				continue;
+
+			iLandReductionSum += range(-pkImprovementInfo->GetTechNukeModifier(eTheirTeam, DOMAIN_LAND), 0, 100);
+			iSeaReductionSum += range(-pkImprovementInfo->GetTechNukeModifier(eTheirTeam, DOMAIN_SEA), 0, 100);
+
+			if (pkImprovementInfo->IsAllowsRebaseTo())
+			{
+				iNumAirImprovementPlots++;
+				iAirReductionSum += range(-pkImprovementInfo->GetTechNukeModifier(eTheirTeam, DOMAIN_AIR), 0, 100);
+			}
+		}
+		if (iNumLandPlots > 0)
+		{
+			iLandImprovementShelterPercent = iLandReductionSum / iNumLandPlots;
+			iSeaImprovementShelterPercent = iSeaReductionSum / iNumLandPlots;
+			iAirImprovementPlotShare = iNumAirImprovementPlots * 100 / iNumLandPlots;
+			iAirImprovementShelterPercent = (iNumAirImprovementPlots > 0) ? (iAirReductionSum / iNumAirImprovementPlots) : 0;
+		}
+	}
+
 	// Loop through all nukes and assign a damage value to each of them
 	int iSum = 0;
 	int iLoop = 0;
@@ -32070,6 +32129,24 @@ int CvPlayer::calculateNuclearMight(PlayerTypes ePlayer, bool bComputeShelterNum
 		// Nuclear Missiles destroy units in the blast radius, so add 3x the combat strength of the strongest unit, multiplied by the blast radius
 		// Not all tiles will be occupied in practice, but that's okay - the total power serves as a rough approximation of the strength versus cities as well - nukes are strong!
 		int iBlastPower = iNukeDamageLevel == 1 ? iHighestLandOrSeaPower * iBlastMultiplier * 2 : iHighestLandOrSeaPower * iBlastMultiplier * 3;
+
+		// Units standing on improvements with a nuke modifier take less damage (by the domain of the strongest unit)
+		int iImprovementShelterPercent = (iHighestLandPower >= iHighestSeaPower) ? iLandImprovementShelterPercent : iSeaImprovementShelterPercent;
+		if (iImprovementShelterPercent > 0)
+		{
+			iBlastPower *= 100 - iImprovementShelterPercent;
+			iBlastPower /= 100;
+		}
+
+		// Air units on air-capable improvements within the blast radius (e.g. missiles on rebase improvements)
+		if (iAirImprovementPlotShare > 0)
+		{
+			int iAirBlastPower = iHighestAirPower * iBlastMultiplier * iAirImprovementPlotShare / 100;
+			iAirBlastPower = iNukeDamageLevel == 1 ? iAirBlastPower * 2 : iAirBlastPower * 3;
+			iAirBlastPower *= 100 - iAirImprovementShelterPercent;
+			iAirBlastPower /= 100;
+			iBlastPower += iAirBlastPower;
+		}
 
 		// Factor in Bomb Shelters in this approximation
 		// Nuke Damage Level 1: Reduce total strength by 50% (50% chance of destroying the nuke outright), plus 17% (multiplicative) to account for the pop loss reduction
