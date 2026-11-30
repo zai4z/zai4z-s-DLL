@@ -10,3 +10,5 @@ INSERT INTO Improvement_TechNukeModifier
 	(ImprovementType, TechType, NukeModifier, DomainType)
 VALUES
 	('IMPROVEMENT_FORT', 'TECH_TELECOM', '-75', "DOMAIN_LAND");
+
+UPDATE Improvements SET DestroyedWhenPillaged = 0, NoHealPillage = 1 WHERE Type = 'IMPROVEMENT_FORT';

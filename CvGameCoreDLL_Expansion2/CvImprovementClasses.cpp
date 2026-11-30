@@ -122,6 +122,7 @@ CvImprovementEntry::CvImprovementEntry(void):
 	m_bCoastMakesValid(false),
 	m_bCoastal(false),
 	m_bDestroyedWhenPillaged(false),
+	m_bNoHealPillage(false),
 	m_bDisplacePillager(false),
 	m_bBuildableOnResources(false),
 	m_bBarbarianCamp(false),
@@ -300,6 +301,7 @@ bool CvImprovementEntry::CacheResults(Database::Results& kResults, CvDatabaseUti
 	m_bCoastMakesValid = kResults.GetBool("CoastMakesValid");
 	m_bCoastal = kResults.GetBool("Coastal");
 	m_bDestroyedWhenPillaged = kResults.GetBool("DestroyedWhenPillaged");
+	m_bNoHealPillage = kResults.GetBool("NoHealPillage");
 	m_bDisplacePillager = kResults.GetBool("DisplacePillager");
 	m_bBuildableOnResources = kResults.GetBool("BuildableOnResources");
 	m_eImprovementUsageType = m_bBuildableOnResources ? IMPROVEMENTUSAGE_LANDMARK : IMPROVEMENTUSAGE_BASIC;
@@ -1283,6 +1285,12 @@ bool CvImprovementEntry::IsCoastal() const
 bool CvImprovementEntry::IsDestroyedWhenPillaged() const
 {
 	return m_bDestroyedWhenPillaged;
+}
+
+/// Pillaging this improvement does not heal the pillaging unit
+bool CvImprovementEntry::IsNoHealPillage() const
+{
+	return m_bNoHealPillage;
 }
 
 /// Is the unit that pillaged this perhaps in an illegal spot?

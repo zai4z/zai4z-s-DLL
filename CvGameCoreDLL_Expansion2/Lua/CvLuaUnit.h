@@ -117,6 +117,7 @@ protected:
 	static int lGetExoticGoodsXPAmount(lua_State* L);
 
 	static int lCanPillage(lua_State* L);
+	static int lGetPillageHealAmount(lua_State* L);
 
 	static int lIsSelected(lua_State* L);
 

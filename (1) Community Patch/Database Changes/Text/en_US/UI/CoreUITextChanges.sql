@@ -241,6 +241,10 @@ UPDATE Language_en_US
 SET Text = 'Your Unit may strike within {1_Num} {1_Num: plural 1?tile; other?tiles;} or rebase within {2_Num} tiles.'
 WHERE Tag = 'TXT_KEY_UPANEL_UNIT_MAY_STRIKE_REBASE';
 
+UPDATE Language_en_US
+SET Text = 'The improvement or route on this tile may not be used until repaired.'
+WHERE Tag = 'TXT_KEY_MISSION_PILLAGE_HELP';
+
 ------------------------------------------------
 -- Combat simulator
 ------------------------------------------------

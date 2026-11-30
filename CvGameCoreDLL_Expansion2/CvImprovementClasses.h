@@ -130,6 +130,7 @@ public:
 	bool IsCoastMakesValid() const; // the coast itself (water)
 	bool IsCoastal() const; // land near coast
 	bool IsDestroyedWhenPillaged() const;
+	bool IsNoHealPillage() const;
 	bool IsDisplacePillager() const;
 	bool IsBuildableOnResources() const;
 	bool IsBarbarianCamp() const;
@@ -308,6 +309,7 @@ protected:
 	bool m_bCoastMakesValid;
 	bool m_bCoastal;
 	bool m_bDestroyedWhenPillaged;
+	bool m_bNoHealPillage;
 	bool m_bDisplacePillager;
 	bool m_bBuildableOnResources;
 	bool m_bBarbarianCamp;

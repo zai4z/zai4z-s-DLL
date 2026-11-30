@@ -1280,6 +1280,29 @@ function TipHandler( control )
 			strToolTip = strToolTip .. "+" .. unit:GetBlastTourism() .. "[ICON_TOURISM]";
 		end
 		
+	elseif (action.Type == "MISSION_PILLAGE") then
+		if (bFirstEntry) then
+			bFirstEntry = false;
+		elseif (not bFirstEntry) then
+			strToolTip = strToolTip .. "[NEWLINE]";
+		end
+
+		strToolTip = strToolTip .. "[NEWLINE]" .. Locale.ConvertTextKey(action.Help);
+
+		if (not bDisabled) then
+			local pPlot = unit:GetPlot();
+			local iImprovement = pPlot and pPlot:GetImprovementType() or -1;
+			local pImprovement = (iImprovement ~= -1) and GameInfo.Improvements[iImprovement] or nil;
+
+			if (pImprovement and not pPlot:IsImprovementPillaged() and not pImprovement.Permanent) then
+				local strKey = "TXT_KEY_MISSION_PILLAGE_PREVIEW_HEAL";
+				if ((pImprovement.PillageGold or 0) <= 0) then
+					strKey = "TXT_KEY_MISSION_PILLAGE_PREVIEW_HEAL_NO_GOLD";
+				end
+				strToolTip = strToolTip .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey(strKey, unit:GetPillageHealAmount());
+			end
+		end
+
     -- Help text
     elseif (action.Help and action.Help ~= "") then
 		

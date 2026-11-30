@@ -2209,6 +2209,12 @@
 		<Row Tag="TXT_KEY_UPGRADE_HELP_DISABLED_RESOURCES_NET_NEGATIVE">
 			<Text>You need positive {1_ResourcesString} count to upgrade this Unit.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_MISSION_PILLAGE_PREVIEW_HEAL">
+			<Text>Pillaging this improvement will earn [ICON_GOLD] Gold and heal your unit by [COLOR_POSITIVE_TEXT]{1_Num}[ENDCOLOR] HP.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MISSION_PILLAGE_PREVIEW_HEAL_NO_GOLD">
+			<Text>Pillaging this improvement will heal your unit by [COLOR_POSITIVE_TEXT]{1_Num}[ENDCOLOR] HP.</Text>
+		</Row>
 
 		<!-- Combat simulator -->
 		<Row Tag="TXT_KEY_UNITCOMBAT_DAMAGE_MODIFIER">

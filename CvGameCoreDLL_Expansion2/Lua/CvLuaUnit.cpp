@@ -123,6 +123,7 @@ void CvLuaUnit::PushMethods(lua_State* L, int t)
 	Method(GetExoticGoodsXPAmount);
 
 	Method(CanPillage);
+	Method(GetPillageHealAmount);
 
 	Method(IsSelected);
 
@@ -1874,6 +1875,14 @@ int CvLuaUnit::lCanPillage(lua_State* L)
 	const bool bResult = pkUnit->canPillage(pkPlot);
 
 	lua_pushboolean(L, bResult);
+	return 1;
+}
+//------------------------------------------------------------------------------
+//int getPillageHealAmount(const CvPlot* pPlot, bool bPotential) const;
+int CvLuaUnit::lGetPillageHealAmount(lua_State* L)
+{
+	CvUnit* pkUnit = GetInstance(L);
+	lua_pushinteger(L, pkUnit->getPillageHealAmount(pkUnit->plot(), false));
 	return 1;
 }
 //------------------------------------------------------------------------------

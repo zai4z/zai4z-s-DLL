@@ -10296,6 +10296,10 @@ int CvUnit::getPillageHealAmount(const CvPlot* pPlot, bool bPotential) const
 	if (pPlot->getImprovementType() == NO_IMPROVEMENT || pPlot->IsImprovementPillaged() || IsCannotHeal(true))
 		return 0;
 
+	CvImprovementEntry* pkImprovementInfo = GC.getImprovementInfo(pPlot->getImprovementType());
+	if (pkImprovementInfo && pkImprovementInfo->IsNoHealPillage())
+		return 0;
+
 	if (pPlot->getOwner() != NO_PLAYER && GET_PLAYER(pPlot->getOwner()).isBorderGainlessPillage())
 		return 0;
 
