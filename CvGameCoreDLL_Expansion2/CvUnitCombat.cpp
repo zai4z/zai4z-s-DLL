@@ -2523,7 +2523,7 @@ uint CvUnitCombat::ApplyNuclearExplosionDamage(const CvCombatMemberEntry* pkDama
 							if(pLoopPlot->getImprovementType() != NO_IMPROVEMENT)
 							{
 								CvImprovementEntry* pkImprovementInfo = GC.getImprovementInfo(pLoopPlot->getImprovementType());
-								if(!pkImprovementInfo || !pkImprovementInfo->IsNukeImmune(pLoopPlot->getTeam()))
+								if(!pkImprovementInfo || (!pkImprovementInfo->IsPermanent() && !pkImprovementInfo->IsNukeImmune(pLoopPlot->getTeam())))
 								{
 									pLoopPlot->SetImprovementPillaged(true);
 								}
