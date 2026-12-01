@@ -758,6 +758,7 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(GetCurrentScienceFriendshipBonusTimes100);
 	Method(IsPeaceBlocked);
 	Method(GetPeaceBlockedTurns);
+	Method(GetGoldGiftBlockedTurns);
 	Method(IsAllyAtWar);
 	Method(IsMinorPermanentWar);
 	Method(GetNumMinorCivsMet);
@@ -8817,6 +8818,21 @@ int CvLuaPlayer::lGetPeaceBlockedTurns(lua_State* L)
 
 	const int iResult = pkPlayer->GetMinorCivAI()->GetPeaceBlockedTurns(eTeam);
 	lua_pushinteger(L, iResult);
+	return 1;
+}
+//------------------------------------------------------------------------------
+//int GetGoldGiftBlockedTurns(PlayerTypes eFromPlayer);
+int CvLuaPlayer::lGetGoldGiftBlockedTurns(lua_State* L)
+{
+	CvPlayerAI* pkPlayer = GetInstance(L);
+	const PlayerTypes eFromPlayer = static_cast<PlayerTypes>(lua_tointeger(L, 2));
+	if (!pkPlayer->isMinorCiv() || eFromPlayer < 0 || eFromPlayer >= MAX_MAJOR_CIVS)
+	{
+		lua_pushinteger(L, 0);
+		return 1;
+	}
+
+	lua_pushinteger(L, pkPlayer->GetMinorCivAI()->GetGoldGiftBlockedTurns(eFromPlayer));
 	return 1;
 }
 //------------------------------------------------------------------------------

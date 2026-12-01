@@ -4363,6 +4363,7 @@ void CvMinorCivAI::Reset()
 		m_aiUnitSpawnCounter[iI] = -1;
 		m_aiNumUnitsGifted[iI] = 0;
 		m_aiNumGoldGifted[iI] = 0;
+		m_aiTurnLastGoldGift[iI] = -1;
 		m_aiTurnLastBullied[iI] = -1;
 		m_aiTurnLastPledged[iI] = -1;
 		m_aiTurnLastBrokePledge[iI] = -1;
@@ -4456,6 +4457,7 @@ void CvMinorCivAI::Serialize(MinorCivAI& minorCivAI, Visitor& visitor)
 	visitor(minorCivAI.m_aiNumUnitsGifted);
 
 	visitor(minorCivAI.m_aiNumGoldGifted);
+	visitor(minorCivAI.m_aiTurnLastGoldGift);
 
 	visitor(minorCivAI.m_aiTurnLastBullied);
 
@@ -17428,10 +17430,51 @@ void CvMinorCivAI::ChangeNumGoldGifted(PlayerTypes ePlayer, int iChange)
 	SetNumGoldGifted(ePlayer, GetNumGoldGifted(ePlayer) + iChange);
 }
 
+int CvMinorCivAI::GetTurnLastGoldGiftFromMajor(PlayerTypes ePlayer) const
+{
+	PRECONDITION(ePlayer >= 0, "ePlayer is expected to be non-negative (invalid Index)");
+	PRECONDITION(ePlayer < MAX_MAJOR_CIVS, "ePlayer is expected to be within maximum bounds (invalid Index)");
+	if(ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS) return -1;
+	return m_aiTurnLastGoldGift[ePlayer];
+}
+
+void CvMinorCivAI::SetTurnLastGoldGiftFromMajor(PlayerTypes ePlayer, int iTurn)
+{
+	PRECONDITION(ePlayer >= 0, "ePlayer is expected to be non-negative (invalid Index)");
+	PRECONDITION(ePlayer < MAX_MAJOR_CIVS, "ePlayer is expected to be within maximum bounds (invalid Index)");
+	if(ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS) return;
+	m_aiTurnLastGoldGift[ePlayer] = iTurn;
+}
+
+/// Turns remaining before eMajor can gift gold to this City-State again (0 = allowed)
+int CvMinorCivAI::GetGoldGiftBlockedTurns(PlayerTypes eMajor) const
+{
+	int iTurnLastGift = GetTurnLastGoldGiftFromMajor(eMajor);
+	if (iTurnLastGift == -1)
+		return 0;
+
+	int iDelay = /*1*/ GD_INT_GET(MINOR_GOLD_GIFT_DELAY_TURNS);
+	if (iDelay < 1)
+		return 0;
+
+	iDelay *= GC.getGame().getGameSpeedInfo().getTrainPercent();
+	iDelay /= 100;
+	if (iDelay < 1)
+		iDelay = 1;
+
+	int iTurnsSinceGift = GC.getGame().getGameTurn() - iTurnLastGift;
+	if (iTurnsSinceGift >= iDelay)
+		return 0;
+
+	return iDelay - iTurnsSinceGift;
+}
 
 /// Major Civ gifted some Gold to this Minor
 void CvMinorCivAI::DoGoldGiftFromMajor(PlayerTypes ePlayer, int iGold)
 {
+	if (GetGoldGiftBlockedTurns(ePlayer) > 0)
+		return;
+
 	if(GET_PLAYER(ePlayer).GetTreasury()->GetGold() >= iGold)
 	{
 		int iFriendshipChange = GetFriendshipFromGoldGift(ePlayer, iGold);
@@ -17441,6 +17484,7 @@ void CvMinorCivAI::DoGoldGiftFromMajor(PlayerTypes ePlayer, int iGold)
 		GET_PLAYER(ePlayer).GetTreasury()->ChangeGold(-iGold);
 		
 		ChangeNumGoldGifted(ePlayer, iGold);
+		SetTurnLastGoldGiftFromMajor(ePlayer, GC.getGame().getGameTurn());
 		
 		ChangeFriendshipWithMajor(ePlayer, iFriendshipChange);
 

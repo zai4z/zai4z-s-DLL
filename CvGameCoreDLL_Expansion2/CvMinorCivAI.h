@@ -769,6 +769,10 @@ public:
 	void SetNumGoldGifted(PlayerTypes ePlayer, int iValue);
 	void ChangeNumGoldGifted(PlayerTypes ePlayer, int iChange);
 
+	int GetTurnLastGoldGiftFromMajor(PlayerTypes ePlayer) const;
+	void SetTurnLastGoldGiftFromMajor(PlayerTypes ePlayer, int iTurn);
+	int GetGoldGiftBlockedTurns(PlayerTypes eMajor) const;
+
 	void DoGoldGiftFromMajor(PlayerTypes ePlayer, int iGold);
 	int GetFriendshipFromGoldGift(PlayerTypes eMajor, int iGold);
 
@@ -892,6 +896,7 @@ private:
 	int m_aiUnitSpawnCounter[MAX_MAJOR_CIVS];
 	int m_aiNumUnitsGifted[MAX_MAJOR_CIVS];
 	int m_aiNumGoldGifted[MAX_MAJOR_CIVS];
+	int m_aiTurnLastGoldGift[MAX_MAJOR_CIVS];
 	int m_aiTurnLastBullied[MAX_MAJOR_CIVS];
 	int m_aiTurnLastPledged[MAX_MAJOR_CIVS];
 	int m_aiTurnLastBrokePledge[MAX_MAJOR_CIVS];

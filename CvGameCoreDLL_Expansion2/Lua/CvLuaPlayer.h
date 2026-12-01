@@ -852,6 +852,7 @@ protected:
 	static int lGetCurrentScienceFriendshipBonusTimes100(lua_State* L);
 	static int lIsPeaceBlocked(lua_State* L);
 	static int lGetPeaceBlockedTurns(lua_State* L);
+	static int lGetGoldGiftBlockedTurns(lua_State* L);
 	static int lIsAllyAtWar(lua_State* L);
 	static int lIsMinorPermanentWar(lua_State* L);
 	static int lGetNumMinorCivsMet(lua_State* L);

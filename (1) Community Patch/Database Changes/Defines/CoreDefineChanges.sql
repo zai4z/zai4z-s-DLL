@@ -58,6 +58,8 @@ VALUES
 	('GOLDEN_AGE_THRESHOLD_CITY_MULTIPLIER', 1),
 -- Minimum war duration for aggressively attacked City-States (scales with game speed)
 	('WAR_MINOR_PEACE_BLOCKED_TURNS', 2),
+-- Duration of delay between next gold gift to city state
+	('MINOR_GOLD_GIFT_DELAY_TURNS', 1),
 -- City strength threshold used for Policy_YieldPerCityOverStrengthThreshold
 	('CITY_STRENGTH_THRESHOLD_FOR_BONUSES', 10),
 -- Number of turns a pledge of protection is blocked for after breaking it (scales with game speed)

@@ -3391,6 +3391,9 @@
 		<Row Tag="TXT_KEY_POP_CSTATE_BULLY_FACTOR_NO_CAPITAL">
 			<Text>No Capital City</Text>
 		</Row>
+		<Row Tag="TXT_KEY_POP_CSTATE_GOLD_STATUS_TT_BLOCK">
+			<Text>Must wait [COLOR_NEGATIVE_TEXT]{1_Num}[ENDCOLOR] {1_Num: plural 1?turn; other?turns;} to gift more gold!</Text>
+		</Row>
 		<!-- Quests -->
 		<Row Tag="TXT_KEY_CITY_STATE_QUEST_FIND_CITY_FORMAL">
 			<Text>They want you to find the city of {@1_CityName}.</Text>

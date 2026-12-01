@@ -769,12 +769,13 @@ function PopulateGiftChoices()
 	
 	-- Small Gold
 	local iNumGoldPlayerHas = pActivePlayer:GetGold();
+	local iGiftBlockedTurns = pPlayer:GetGoldGiftBlockedTurns(iActivePlayer);
 	
 	iGold = iGoldGiftSmall;
 	iLowestGold = iGold;
 	iFriendshipAmount = pPlayer:GetFriendshipFromGoldGift(iActivePlayer, iGold);
 	local buttonText = Locale.ConvertTextKey("TXT_KEY_POPUP_MINOR_GOLD_GIFT_AMOUNT", iGold, iFriendshipAmount);
-	if (iNumGoldPlayerHas < iGold) then
+	if (iNumGoldPlayerHas < iGold or iGiftBlockedTurns > 0) then
 		buttonText = "[COLOR_WARNING_TEXT]" .. buttonText .. "[ENDCOLOR]";
 		Controls.SmallGiftAnim:SetHide(true);
 	else
@@ -787,7 +788,7 @@ function PopulateGiftChoices()
 	iGold = iGoldGiftMedium;
 	iFriendshipAmount = pPlayer:GetFriendshipFromGoldGift(iActivePlayer, iGold);
 	local buttonText = Locale.ConvertTextKey("TXT_KEY_POPUP_MINOR_GOLD_GIFT_AMOUNT", iGold, iFriendshipAmount);
-	if (iNumGoldPlayerHas < iGold) then
+	if (iNumGoldPlayerHas < iGold or iGiftBlockedTurns > 0) then
 		buttonText = "[COLOR_WARNING_TEXT]" .. buttonText .. "[ENDCOLOR]";
 		Controls.MediumGiftAnim:SetHide(true);
 	else
@@ -800,7 +801,7 @@ function PopulateGiftChoices()
 	iGold = iGoldGiftLarge;
 	iFriendshipAmount = pPlayer:GetFriendshipFromGoldGift(iActivePlayer, iGold);
 	local buttonText = Locale.ConvertTextKey("TXT_KEY_POPUP_MINOR_GOLD_GIFT_AMOUNT", iGold, iFriendshipAmount);
-	if (iNumGoldPlayerHas < iGold) then
+	if (iNumGoldPlayerHas < iGold or iGiftBlockedTurns > 0) then
 		buttonText = "[COLOR_WARNING_TEXT]" .. buttonText .. "[ENDCOLOR]";
 		Controls.LargeGiftAnim:SetHide(true);
 	else
@@ -843,7 +844,12 @@ function PopulateGiftChoices()
 	local iFriendsAmount = GameDefines["FRIENDSHIP_THRESHOLD_FRIENDS"];
 	local iAlliesAmount = GameDefines["FRIENDSHIP_THRESHOLD_ALLIES"];
     local iFriendship = pPlayer:GetMinorCivFriendshipWithMajor(iActivePlayer);
-	local strInfoTT = Locale.ConvertTextKey("TXT_KEY_POP_CSTATE_GOLD_STATUS_TT", iFriendsAmount, iAlliesAmount, iFriendship);
+	local strInfoTT = "";
+	if iGiftBlockedTurns > 0 then
+		strInfoTT = Locale.ConvertTextKey("TXT_KEY_POP_CSTATE_GOLD_STATUS_TT_BLOCK", iGiftBlockedTurns);
+		strInfoTT = strInfoTT .. "[NEWLINE][NEWLINE]";
+	end
+	strInfoTT = strInfoTT .. Locale.ConvertTextKey("TXT_KEY_POP_CSTATE_GOLD_STATUS_TT", iFriendsAmount, iAlliesAmount, iFriendship);
 	strInfoTT = strInfoTT .. "[NEWLINE][NEWLINE]";
 	strInfoTT = strInfoTT .. Locale.ConvertTextKey("TXT_KEY_POP_CSTATE_GOLD_TT");
 	Controls.SmallGiftButton:SetToolTipString(strInfoTT);
@@ -861,7 +867,7 @@ function OnSmallGold ()
 	local pActivePlayer = Players[iActivePlayer];
 	local iNumGoldPlayerHas = pActivePlayer:GetGold();
 	
-	if (iNumGoldPlayerHas >= iGoldGiftSmall) then
+	if (iNumGoldPlayerHas >= iGoldGiftSmall and Players[g_iMinorCivID]:GetGoldGiftBlockedTurns(iActivePlayer) <= 0) then
 		Game.DoMinorGoldGift(g_iMinorCivID, iGoldGiftSmall);
 		m_iLastAction = kiGiftedGold;
 		OnCloseGive();
@@ -874,7 +880,7 @@ function OnMediumGold ()
 	local pActivePlayer = Players[iActivePlayer];
 	local iNumGoldPlayerHas = pActivePlayer:GetGold();
 	
-	if (iNumGoldPlayerHas >= iGoldGiftMedium) then
+	if (iNumGoldPlayerHas >= iGoldGiftMedium and Players[g_iMinorCivID]:GetGoldGiftBlockedTurns(iActivePlayer) <= 0) then
 		Game.DoMinorGoldGift(g_iMinorCivID, iGoldGiftMedium);
 		m_iLastAction = kiGiftedGold;
 		OnCloseGive();
@@ -887,7 +893,7 @@ function OnBigGold ()
 	local pActivePlayer = Players[iActivePlayer];
 	local iNumGoldPlayerHas = pActivePlayer:GetGold();
 	
-	if (iNumGoldPlayerHas >= iGoldGiftLarge) then
+	if (iNumGoldPlayerHas >= iGoldGiftLarge and Players[g_iMinorCivID]:GetGoldGiftBlockedTurns(iActivePlayer) <= 0) then
 		Game.DoMinorGoldGift(g_iMinorCivID, iGoldGiftLarge);
 		m_iLastAction = kiGiftedGold;
 		OnCloseGive();
