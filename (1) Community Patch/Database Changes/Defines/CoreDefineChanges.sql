@@ -48,6 +48,12 @@ VALUES
 	('RELIGION_MAXIMUM_FIXED_AMOUNT', 1), -- this number is added to the religion maximum (VP only)
 	('RELIGION_MAXIMUM_PER_PLAYER_DIVISOR', 200), -- the number of majors in the game * 100 / this number is added to the religion maximum (VP only)
 	('RELIGION_MAXIMUM_CAP', 8), -- cap on religion maximum (VP only)
+	-- Religous Victory
+	('CLOSE_TO_RELIGIOUS_VICTORY_MARGIN', 10),			-- AI treats you as close to winning within this many % of your threshold
+	('RELIGIOUS_VICTORY_HOLY_SITE_REDUCTION', 3),		-- threshold % reduction per Holy Site you own
+	('RELIGIOUS_VICTORY_MAX_HOLY_SITE_REDUCTION', 30),	-- cap on the Holy Site reduction
+	('RELIGIOUS_VICTORY_ERA_REDUCTION', 2),			-- threshold % reduction per game era passed (most advanced player's era)
+	('RELIGIOUS_VICTORY_TRANSCEND_TURNS', 25),		-- Transcend turns at Standard speed (scaled by game speed TrainPercent)
 -- Tourism
 	('TOURISM_MODIFIER_SHARED_RELIGION', 25), -- percentage
 	('TOURISM_MODIFIER_SHARED_RELIGION_MAX', 0), -- maximum base percentage allowed (0 is no max)

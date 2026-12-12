@@ -787,12 +787,35 @@
     <File md5="843D7699FF75E54BD4DDB3C5FA02851F" import="1">Core Files/Overrides/SelectCivilization.lua</File>
     <File md5="352496DB8FAFE591D7DF1A9A50221180" import="1">Core Files/Overrides/SelectCivilization.xml</File>
     <File md5="186C0728471859ADE6A105BAC8B08BE3" import="1">Core Files/Overrides/UniqueBonuses.lua</File>
+    <File md5="186C0728471859ADE6A105BAC8B08BE3" import="1">Core Files/Overrides/AdvancedSetup.lua</File>
+    <File md5="186C0728471859ADE6A105BAC8B08BE3" import="1">Core Files/Overrides/EndGameMenu.lua</File>
+    <File md5="186C0728471859ADE6A105BAC8B08BE3" import="1">Core Files/Overrides/MPGameOptions.lua</File>
+    <File md5="186C0728471859ADE6A105BAC8B08BE3" import="1">Core Files/Overrides/VictoryProgress.lua</File>
+    <File md5="186C0728471859ADE6A105BAC8B08BE3" import="1">Core Files/Overrides/VictoryProgress.xml</File>
     <File md5="410809A384298F8335B1E4F1C5FC22F3" import="1">Maps/DLC_SP_Maps/Amazon.lua</File>
     <File md5="410809A384298F8335B1E4F1C5FC22F3" import="1">Maps/DLC_SP_Maps/ContinentsPlus.lua</File>
     <File md5="5629667BEDC8304DB0F6D6D8FCB84588" import="1">Maps/DLC_SP_Maps/Donut.lua</File>
     <File md5="C9837AE28C480828B49045BDA4547DFF" import="1">Maps/DLC_SP_Maps/PangaeaPlus.lua</File>
     <File md5="2702A67600180AC22EDA582CBBDDEFCC" import="1">Maps/DLC_SP_Maps/Sandstorm.lua</File>
     <File md5="D831E87B71B26B079C8E50318F70FC6B" import="0">Maps/DLC_SP_Maps/Civ5Maps_DLC_SP_Maps.xml</File>
+	
+    <File md5="D831E87B71B26B079C8E50318F70FC6B" import="1">NewContent/messiah.dds</File>
+    <File md5="D831E87B71B26B079C8E50318F70FC6B" import="1">NewContent/messiah.fxsxml</File>
+    <File md5="D831E87B71B26B079C8E50318F70FC6B" import="1">NewContent/messiah.gr2</File>
+    <File md5="D831E87B71B26B079C8E50318F70FC6B" import="1">NewContent/NewContentFlagIcons.dds</File>
+    <File md5="D831E87B71B26B079C8E50318F70FC6B" import="1">NewContent/NewContentIcons_45.dds</File>
+    <File md5="D831E87B71B26B079C8E50318F70FC6B" import="1">NewContent/NewContentIcons_64.dds</File>
+    <File md5="D831E87B71B26B079C8E50318F70FC6B" import="1">NewContent/NewContentIcons_80.dds</File>
+    <File md5="D831E87B71B26B079C8E50318F70FC6B" import="1">NewContent/NewContentIcons_128.dds</File>
+    <File md5="D831E87B71B26B079C8E50318F70FC6B" import="1">NewContent/NewContentIcons_256.dds</File>
+    <File md5="D831E87B71B26B079C8E50318F70FC6B" import="1">NewContent/NewContentMissionIcons_45.dds</File>
+    <File md5="D831E87B71B26B079C8E50318F70FC6B" import="1">NewContent/NewContentMissionIcons_64.dds</File>
+    <File md5="D831E87B71B26B079C8E50318F70FC6B" import="1">NewContent/ReligiousVictory.mp3</File>
+    <File md5="D831E87B71B26B079C8E50318F70FC6B" import="1">NewContent/SV_Messiah.dds</File>
+    <File md5="D831E87B71B26B079C8E50318F70FC6B" import="1">NewContent/Victory_Religious.dds</File>
+    <File md5="D831E87B71B26B079C8E50318F70FC6B" import="1">NewContent/VictoryConditionReligious_128.dds</File>
+    <File md5="D831E87B71B26B079C8E50318F70FC6B" import="0">NewContent/NewContent.sql</File>
+    <File md5="D831E87B71B26B079C8E50318F70FC6B" import="0">NewContent/NewContent.xml</File>
   </Files>
   <Actions>
     <OnGetDLLPath>
@@ -960,6 +983,8 @@
       <UpdateDatabase>Database Changes\Remapper.sql</UpdateDatabase>
       <UpdateDatabase>Database Changes/Misc/NotificationsChanges.sql</UpdateDatabase>
       <UpdateDatabase>Maps/DLC_SP_Maps/Civ5Maps_DLC_SP_Maps.xml</UpdateDatabase>
+      <UpdateDatabase>NewContent/NewContent.sql</UpdateDatabase>
+      <UpdateDatabase>NewContent/NewContent.xml</UpdateDatabase>
     </OnModActivated>
   </Actions>
   <EntryPoints>

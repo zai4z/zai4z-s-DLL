@@ -597,6 +597,7 @@ void CvHomelandAI::AssignHomelandMoves()
 	PlotWorkerMoves();
 	PlotMissionaryMoves();
 	PlotInquisitorMoves();
+	PlotMessiahMoves();
 
 	// Flee if in danger
 	PlotMovesToSafety();
@@ -2191,6 +2192,29 @@ void CvHomelandAI::PlotSSPartMoves()
 	if(m_CurrentMoveUnits.size() > 0)
 	{
 		ExecuteSSPartMoves();
+	}
+}
+
+/// Find moves for Religious Victory units (Transcend as soon as possible)
+void CvHomelandAI::PlotMessiahMoves()
+{
+	ClearCurrentMoveUnits(AI_HOMELAND_MOVE_MESSIAH);
+
+	// Loop through all recruited units
+	for (list<int>::iterator it = m_CurrentTurnUnits.begin(); it != m_CurrentTurnUnits.end(); ++it)
+	{
+		CvUnit* pUnit = m_pPlayer->getUnit(*it);
+		if (pUnit && (pUnit->AI_getUnitAIType() == UNITAI_MESSIAH || pUnit->getUnitInfo().IsReligiousVictory()))
+		{
+			CvHomelandUnit unit;
+			unit.SetID(pUnit->GetID());
+			m_CurrentMoveUnits.push_back(unit);
+		}
+	}
+
+	if (m_CurrentMoveUnits.size() > 0)
+	{
+		ExecuteMessiahMoves();
 	}
 }
 
@@ -5531,6 +5555,86 @@ void CvHomelandAI::ExecuteSSPartMoves()
 		}
 
 		UnitProcessed(pUnit->GetID());
+	}
+}
+
+/// Religious Victory unit: Transcend right away, or move to the nearest tile where it can and Transcend there
+void CvHomelandAI::ExecuteMessiahMoves()
+{
+	for (CHomelandUnitArray::iterator it = m_CurrentMoveUnits.begin(); it != m_CurrentMoveUnits.end(); ++it)
+	{
+		CvUnit* pUnit = m_pPlayer->getUnit(it->GetID());
+		if (!pUnit)
+			continue;
+
+		// Already transcending: don't move, or it resets
+		if (pUnit->IsTranscending())
+		{
+			pUnit->PushMission(CvTypes::getMISSION_SKIP());
+			UnitProcessed(pUnit->GetID());
+			continue;
+		}
+
+		// Try right here
+		if (pUnit->canTranscend(pUnit->plot()))
+		{
+			pUnit->PushMission(CvTypes::getMISSION_TRANSCEND());
+			UnitProcessed(pUnit->GetID());
+			continue;
+		}
+
+		// Religious Victory no longer possible? Leave it to the generic civilian moves (e.g. moving to safety)
+		if (!pUnit->canTranscend(pUnit->plot(), true))
+			continue;
+
+		// Find the closest reachable tile where we could end the turn, preferring our own safe territory
+		CvPlot* pBestPlot = NULL;
+		int iBestScore = INT_MAX;
+		const int iRange = 5;
+		for (int iDX = -iRange; iDX <= iRange; iDX++)
+		{
+			for (int iDY = -iRange; iDY <= iRange; iDY++)
+			{
+				CvPlot* pLoopPlot = plotXYWithRangeCheck(pUnit->getX(), pUnit->getY(), iDX, iDY, iRange);
+				if (!pLoopPlot || pLoopPlot == pUnit->plot())
+					continue;
+
+				if (!pUnit->canEndTurnAtPlot(pLoopPlot))
+					continue;
+
+				int iTurns = INT_MAX;
+				if (!pUnit->GeneratePath(pLoopPlot, CvUnit::MOVEFLAG_NO_ENEMY_TERRITORY | CvUnit::MOVEFLAG_ABORT_IF_NEW_ENEMY_REVEALED, iRange, &iTurns))
+					continue;
+
+				int iScore = iTurns * 100 + plotDistance(*pUnit->plot(), *pLoopPlot);
+				if (pLoopPlot->getOwner() != m_pPlayer->GetID())
+					iScore += 50;
+				if (pUnit->GetDanger(pLoopPlot) > 0)
+					iScore += 200;
+
+				if (iScore < iBestScore)
+				{
+					iBestScore = iScore;
+					pBestPlot = pLoopPlot;
+				}
+			}
+		}
+
+		if (pBestPlot)
+		{
+			if (GC.getLogging() && GC.getAILogging())
+			{
+				CvString strLogString;
+				strLogString.Format("Moving %s to %d,%d to Transcend", pUnit->getUnitInfo().GetDescription(), pBestPlot->getX(), pBestPlot->getY());
+				LogHomelandMessage(strLogString);
+			}
+
+			ExecuteMoveToTarget(pUnit, pBestPlot, CvUnit::MOVEFLAG_NO_ENEMY_TERRITORY | CvUnit::MOVEFLAG_ABORT_IF_NEW_ENEMY_REVEALED);
+			if (pUnit->plot() == pBestPlot && pUnit->canTranscend(pUnit->plot()))
+				pUnit->PushMission(CvTypes::getMISSION_TRANSCEND());
+
+			UnitProcessed(pUnit->GetID());
+		}
 	}
 }
 

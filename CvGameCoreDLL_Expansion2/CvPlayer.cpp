@@ -13841,6 +13841,13 @@ bool CvPlayer::canTrainUnit(UnitTypes eUnit, bool bContinue, bool bTestVisible, 
 		return false;
 	}
 
+	// Religious Victory unit: majors only, and only while Religious Victory is possible (purchase rules are in CvCity::IsCanPurchase)
+	if (pUnitInfo.IsReligiousVictory())
+	{
+		if (!isMajorCiv() || !GC.getGame().GetGameReligions()->IsReligiousVictoryEnabled())
+			return false;
+	}
+
 	// Should we check whether this Unit has been blocked out by the civ XML?
 	if(!bIgnoreUniqueUnitStatus)
 	{
@@ -42314,6 +42321,7 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 	GetPlayerPolicies()->ChangesNumericModifier(POLICYMOD_TOURISM_MOD_SHARED_IDEOLOGY, pkPolicyInfo->GetSharedIdeologyTourismModifier() * iChange);
 	GetPlayerPolicies()->ChangesNumericModifier(POLICYMOD_TRADE_MISSION_GOLD_MODIFIER, pkPolicyInfo->GetTradeMissionGoldModifier() * iChange);
 	GetPlayerPolicies()->ChangesNumericModifier(POLICYMOD_FAITH_COST_MODIFIER, pkPolicyInfo->GetFaithCostModifier() * iChange);
+	GetPlayerPolicies()->ChangesNumericModifier(POLICYMOD_RELIGIOUS_VICTORY_UNIT_FAITH_MODIFIER, pkPolicyInfo->GetReligiousVictoryUnitFaithModifier() * iChange);
 	GetPlayerPolicies()->ChangesNumericModifier(POLICYMOD_CULTURAL_PLUNDER_MULTIPLIER, pkPolicyInfo->GetCulturalPlunderMultiplier() * iChange);
 	GetPlayerPolicies()->ChangesNumericModifier(POLICYMOD_STEAL_TECH_SLOWER_MODIFIER, pkPolicyInfo->GetStealTechSlowerModifier() * iChange);
 	GetPlayerPolicies()->ChangesNumericModifier(POLICYMOD_STEAL_TECH_FASTER_MODIFIER, pkPolicyInfo->GetStealTechFasterModifier() * iChange);

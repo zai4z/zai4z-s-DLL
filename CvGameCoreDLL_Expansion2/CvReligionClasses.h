@@ -222,6 +222,26 @@ public:
 	int GetNumCitiesFollowing(ReligionTypes eReligion) const;
 	int GetNumDomesticCitiesFollowing(ReligionTypes eReligion, PlayerTypes ePlayer) const;
 
+	// Religious Victory
+	VictoryTypes GetReligiousVictoryType() const;
+	bool IsReligiousVictoryEnabled() const;
+	ReligionTypes GetReligiousVictoryReligion(PlayerTypes ePlayer) const;
+	void GetReligiousVictoryCityCounts(ReligionTypes eReligion, int& iCitiesFollowing, int& iTotalCities) const;
+	int GetReligiousVictorySpread(ReligionTypes eReligion) const;
+	EraTypes GetReligiousVictoryEra() const;
+	int GetReligiousVictoryThreshold(PlayerTypes ePlayer) const;
+	bool IsReligiousVictoryThresholdMet(PlayerTypes ePlayer) const;
+	bool IsCloseToReligiousVictory(PlayerTypes ePlayer) const;
+	CvCity* GetReligiousVictoryHolyCity(PlayerTypes ePlayer) const;
+	UnitTypes GetReligiousVictoryUnit(PlayerTypes ePlayer) const;
+	bool HasReligiousVictoryUnit(PlayerTypes ePlayer) const;
+	int GetReligiousVictoryUnitFaithCost(UnitTypes eUnit, PlayerTypes ePlayer = NO_PLAYER) const;
+	int GetTranscendTurnsRequired() const;
+	bool CanPurchaseReligiousVictoryUnit(PlayerTypes ePlayer, const CvCity* pCity, bool bTestThreshold) const;
+	bool IsSavingForReligiousVictoryUnit(PlayerTypes ePlayer) const;
+	void DoReligiousVictoryThresholdCheck(CvPlayer& kPlayer);
+	void DoReligiousVictoryUnitBornNotifications(const CvUnit* pUnit);
+
 	bool HasCreatedReligion(PlayerTypes ePlayer, bool bIgnoreLocal = false) const;
 	bool HasAddedReformationBelief(PlayerTypes ePlayer) const;
 	bool IsCityStateFriendOfReligionFounder(ReligionTypes eReligion, PlayerTypes ePlayer);
@@ -322,6 +342,14 @@ public:
 	{
 		return m_bFoundingReligion;
 	};
+	bool IsReligiousVictoryThresholdNotified() const
+	{
+		return m_bReligiousVictoryThresholdNotified;
+	};
+	void SetReligiousVictoryThresholdNotified(bool bNewValue)
+	{
+		m_bReligiousVictoryThresholdNotified = bNewValue;
+	};
 	void SetFoundingReligion(bool bNewValue)
 	{
 		m_bFoundingReligion = bNewValue;
@@ -372,6 +400,7 @@ private:
 	ReligionTypes m_eStateReligion; //this is our founded religion > the religion whose holy city we control with the most domestic followers > m_eMajorityReligion
 	ReligionTypes m_eStateReligionOverride; //to be set from lua
 	bool m_bOwnsStateReligion; //do we own the holy city of our state religion
+	bool m_bReligiousVictoryThresholdNotified; //have we told this player the Religious Victory unit is unlocked?
 };
 
 FDataStream& operator>>(FDataStream&, CvPlayerReligions&);

@@ -67,6 +67,7 @@ CvUnitEntry::CvUnitEntry(void) :
 	m_iReligionSpreads(0),
 	m_iReligiousStrength(0),
 	m_bFoundReligion(false),
+	m_bReligiousVictory(false),
 	m_bRequiresEnhancedReligion(false),
 	m_bProhibitsSpread(false),
 	m_iBuilderStrength(0),
@@ -272,6 +273,7 @@ bool CvUnitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 	m_iReligionSpreads = kResults.GetInt("ReligionSpreads");
 	m_iReligiousStrength = kResults.GetInt("ReligiousStrength");
 	m_bFoundReligion = kResults.GetBool("FoundReligion");
+	m_bReligiousVictory = kResults.GetBool("ReligiousVictory");
 	m_bRequiresEnhancedReligion = kResults.GetBool("RequiresEnhancedReligion");
 	m_bProhibitsSpread = kResults.GetBool("ProhibitsSpread");
 	m_iBuilderStrength = kResults.GetInt("BuilderStrength");
@@ -915,6 +917,12 @@ int CvUnitEntry::GetBuilderStrength() const
 bool CvUnitEntry::IsFoundReligion() const
 {
 	return m_bFoundReligion;
+}
+
+/// Is this the Religious Victory unit? (locked until the threshold is met, bought in the holy city, can Transcend)
+bool CvUnitEntry::IsReligiousVictory() const
+{
+	return m_bReligiousVictory;
 }
 
 /// Can this Unit only be bought for a religion that has been enhanced?

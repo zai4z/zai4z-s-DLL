@@ -449,6 +449,14 @@ public:
 
 	bool canGetFreeLuxury() const;
 	bool createFreeLuxury();
+
+	// Religious Victory
+	bool canTranscend(const CvPlot* pPlot, bool bTestVisible = false) const;
+	bool transcend();
+	bool IsTranscending() const;
+	int GetTranscendTurns() const;
+	void ResetTranscend();
+	void DoTranscendTurn();
 	int CreateFreeLuxuryCheckCopy();
 	int CreateFreeLuxuryCheck();
 
@@ -2240,6 +2248,7 @@ protected:
 	bool m_bConvertOnFullHP;
 	bool m_bConvertOnDamage;
 	int m_iDamageThreshold;
+	int m_iTranscendTurns; // 0 = not transcending, otherwise 1 + turns spent transcending
 	UnitTypes m_eConvertDamageOrFullHPUnit;
 	int m_iNumberOfCultureBombs;
 	int m_iNearbyHealEnemyTerritory;
@@ -2673,6 +2682,7 @@ SYNC_ARCHIVE_VAR(int, m_iConvertEnemyUnitToBarbarian)
 SYNC_ARCHIVE_VAR(bool, m_bConvertOnFullHP)
 SYNC_ARCHIVE_VAR(bool, m_bConvertOnDamage)
 SYNC_ARCHIVE_VAR(int, m_iDamageThreshold)
+SYNC_ARCHIVE_VAR(int, m_iTranscendTurns)
 SYNC_ARCHIVE_VAR(UnitTypes, m_eConvertDamageOrFullHPUnit)
 SYNC_ARCHIVE_VAR(int, m_iNumberOfCultureBombs)
 SYNC_ARCHIVE_VAR(int, m_iNearbyHealEnemyTerritory)

@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+	<Victories>
+		<Row>
+			<Type>VICTORY_RELIGIOUS</Type>
+			<Description>TXT_KEY_VICTORY_RELIGIOUS</Description>
+			<VictoryStatement>TXT_KEY_VICTORY_RELIGIOUS_BANG</VictoryStatement>
+			<VictoryBackground>Victory_Religious.dds</VictoryBackground>
+			<WinsGame>true</WinsGame>
+			<Audio>AS2D_VICTORY_SPEECH_RELIGIOUS_VICTORY</Audio>
+		</Row>
+	</Victories>
+
+	<Audio_Sounds>
+		<Row>
+			<SoundID>SND_VICTORY_SPEECH_RELIGIOUS_VICTORY</SoundID>
+			<Filename>ReligiousVictory</Filename>
+			<LoadType>DynamicResident</LoadType>
+		</Row>
+	</Audio_Sounds>
+	<Audio_2DSounds>
+		<Row>
+			<ScriptID>AS2D_VICTORY_SPEECH_RELIGIOUS_VICTORY</ScriptID>
+			<SoundID>SND_VICTORY_SPEECH_RELIGIOUS_VICTORY</SoundID>
+			<SoundType>GAME_SPEECH</SoundType>
+			<MinVolume>70</MinVolume>
+			<MaxVolume>70</MaxVolume>
+			<TaperSoundtrackVolume>0.75</TaperSoundtrackVolume>
+		</Row>
+	</Audio_2DSounds>
+
+	<UnitClasses>
+		<Row>
+			<Type>UNITCLASS_MESSIAH</Type>
+			<Description>TXT_KEY_UNIT_MESSIAH</Description>
+			<DefaultUnit>UNIT_MESSIAH</DefaultUnit>
+			<MaxPlayerInstances>1</MaxPlayerInstances>
+		</Row>
+	</UnitClasses>
+	<Units>
+		<Row>
+			<Class>UNITCLASS_MESSIAH</Class>
+			<Type>UNIT_MESSIAH</Type>
+			<Cost>-1</Cost>
+			<FaithCost>10000</FaithCost>
+			<ReligiousVictory>true</ReligiousVictory>
+			<RequiresEnhancedReligion>1</RequiresEnhancedReligion>
+			<Moves>1</Moves>
+			<Domain>DOMAIN_LAND</Domain>
+			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_HIGH</CivilianAttackPriority>
+			<DefaultUnitAI>UNITAI_MESSIAH</DefaultUnitAI>
+			<Description>TXT_KEY_UNIT_MESSIAH</Description>
+			<Civilopedia>TXT_KEY_UNIT_MESSIAH_TEXT</Civilopedia>
+			<Strategy>TXT_KEY_UNIT_MESSIAH_STRATEGY</Strategy>
+			<Help>TXT_KEY_UNIT_MESSIAH_HELP</Help>
+			<UnitArtInfo>ART_DEF_UNIT_MESSIAH</UnitArtInfo>
+			<UnitFlagAtlas>NEW_CONTENT_FLAG_ATLAS</UnitFlagAtlas>
+			<UnitFlagIconOffset>0</UnitFlagIconOffset>
+			<IconAtlas>NEW_CONTENT_ATLAS</IconAtlas>
+			<PortraitIndex>0</PortraitIndex>
+		</Row>
+	</Units>
+	<Unit_Flavors>
+		<Row>
+			<UnitType>UNIT_MESSIAH</UnitType>
+			<FlavorType>FLAVOR_RELIGION</FlavorType>
+			<Flavor>150</Flavor>
+		</Row>
+	</Unit_Flavors>
+	<Unit_AITypes>
+		<Row>
+			<UnitType>UNIT_MESSIAH</UnitType>
+			<UnitAIType>UNITAI_MESSIAH</UnitAIType>
+		</Row>
+	</Unit_AITypes>
+
+	<IconTextureAtlases>
+		<Row>
+			<Atlas>NEW_CONTENT_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>NewContentIcons_256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>NEW_CONTENT_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>NewContentIcons_128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>NEW_CONTENT_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>NewContentIcons_80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>NEW_CONTENT_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>NewContentIcons_64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>NEW_CONTENT_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>NewContentIcons_45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+
+		<Row>
+			<Atlas>NEW_CONTENT_MISSION_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>NewContentMissionIcons_64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>NEW_CONTENT_MISSION_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>NewContentMissionIcons_45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+
+		<Row>
+			<Atlas>NEW_CONTENT_FLAG_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>NewContentFlagIcons.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+	</IconTextureAtlases>
+
+	<IconFontTextures>
+		<Row>
+			<IconFontTexture>ICON_FONT_TEXTURE_RELIGIOUS</IconFontTexture>
+			<IconFontTextureFile>CommunityFontIconAtlas</IconFontTextureFile>
+		</Row>
+	</IconFontTextures>
+	<IconFontMapping>
+		<Row>
+			<IconName>ICON_VICTORY_RELIGIOUS</IconName>
+			<IconMapping>33</IconMapping>
+			<IconFontTexture>ICON_FONT_TEXTURE_RELIGIOUS</IconFontTexture>
+		</Row>
+	</IconFontMapping>
+
+	<ArtDefine_UnitInfos>
+		<Row>
+			<Type>ART_DEF_UNIT_MESSIAH</Type>
+			<DamageStates>1</DamageStates>
+		</Row>
+	</ArtDefine_UnitInfos>
+	
+	<ArtDefine_UnitInfoMemberInfos>
+		<Row>
+			<UnitInfoType>ART_DEF_UNIT_MESSIAH</UnitInfoType>
+			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_MESSIAH</UnitMemberInfoType>
+			<NumMembers>1</NumMembers>
+		</Row>
+	</ArtDefine_UnitInfoMemberInfos>
+	
+	<ArtDefine_StrategicView>
+		<Row>
+			<StrategicViewType>ART_DEF_UNIT_MESSIAH</StrategicViewType>
+			<TileType>Unit</TileType>
+			<Asset>SV_Messiah.dds</Asset>
+		</Row>
+	</ArtDefine_StrategicView>
+
+	<Language_en_US>
+		<Update>
+			<Where Tag="TXT_KEY_BELIEF_MESSIAH_SHORT"/>
+			<Set Text="Messengers of the Gods"/>
+		</Update>
+
+		<Row Tag="TXT_KEY_VICTORY_RELIGIOUS">
+			<Text>Religious</Text>
+		</Row>
+		<Row Tag="TXT_KEY_VICTORY_RELIGIOUS_BANG">
+			<Text>Religious Victory!</Text>
+		</Row>
+		<Row Tag="TXT_KEY_VICTORYSCREEN_RELIGIOUS">
+			<Text>[ICON_VICTORY_RELIGIOUS] Religious</Text>
+		</Row>
+		<Row Tag="TXT_KEY_VP_RELIGIOUS_VICTORY_DISABLED">
+			<Text>Religious Victory is disabled.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NO_RELIGIONS_FOUNDED">
+			<Text>No Religions Have Been Founded Yet</Text>
+		</Row>
+		<Row Tag="TXT_KEY_VICTORY_FLAVOR_RELIGIOUS">
+			<Text>You have achieved victory through the strength of Faith! Through unwavering devotion, you have united the people beneath the light of a higher purpose. Your teachings have spread across distant lands, heralding the return of the Messiah and a new age of divine providence!</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_UNIT_MESSIAH">
+			<Text>Messiah</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_MESSIAH_HELP">
+			<Text>Game winning unit for the Religious Victory. May only be purchased with [ICON_PEACE] Faith in the Holy City of the [ICON_RELIGION] Religion you founded, once it is dominant over the world. Your Religion must have been Enhanced. Use its Transcend action and protect it until it completes to win. Cannot be captured or gifted.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_MESSIAH_TEXT">
+			<Text>The Messiah is a religious and historical concept found in several world religions, generally referring to a divinely chosen figure destined to bring salvation, peace, justice or a new era for humanity. The term originates from the Hebrew word Mashiach, meaning "the anointed one".[NEWLINE][NEWLINE]In Judaism, the Messiah is traditionally expected to be a future human leader who will restore Israel and establish an era of peace. In Christianity, Jesus Christ is regarded as the Messiah and the Son of God, whose life, death and resurrection fulfil biblical prophecies. In Islam, Jesus (Isa), known as Al-Masih, is recognised as the Messiah and an important prophet, while the Mahdi is expected to appear as a guided leader before the Day of Judgement.[NEWLINE][NEWLINE]Other religious traditions contain comparable beliefs. Hinduism anticipates Kalki, the future avatar of Vishnu, who will restore righteousness. Buddhism speaks of Maitreya, the future Buddha who will bring renewed spiritual enlightenment. Zoroastrianism anticipates the Saoshyant, a saviour figure associated with the final triumph of good over evil.[NEWLINE][NEWLINE]Although these traditions differ in their beliefs, the Messiah represents a recurring human hope for redemption, justice, spiritual renewal and the triumph of good over evil.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_MESSIAH_STRATEGY">
+			<Text>Once you buy this unit all other players are alerted. Don't expect them to just sit around while you claim victory!</Text>
+		</Row>
+		<Row Tag="TXT_KEY_D_RV">
+			<Text>a Dominant Religion</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_MISSION_TRANSCEND">
+			<Text>Transcend</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MISSION_TRANSCEND_HELP">
+			<Text>Begin to Transcend. If the Messiah stays on this tile until the mission completes, you win a Religious Victory. Moving the Messiah resets the mission.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MISSION_TRANSCEND_PROGRESS">
+			<Text>Transcending: {1_Num}/{2_Num} turns</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MISSION_TRANSCEND_HELP_DISABLED">
+			<Text>The Messiah must be able to stay on this tile, and it must not already be Transcending.</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_NOTIFICATION_MESSIAH_AVAILABLE">
+			<Text>Your [ICON_RELIGION] Religion is dominant over the world! The {1_Unit} may now be purchased with [ICON_PEACE] Faith in {2_City}.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_MESSIAH_AVAILABLE_NO_HOLY_CITY">
+			<Text>Your [ICON_RELIGION] Religion is dominant over the world! Retake your Holy City to purchase the {1_Unit} with [ICON_PEACE] Faith.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MESSIAH_AVAILABLE">
+			<Text>{1_Unit} Available</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_MESSIAH_BORN">
+			<Text>{1_Civ} has brought forth the {2_Unit}! If it Transcends, they will win a Religious Victory.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_MESSIAH_BORN_YOU">
+			<Text>The {1_Unit} has been born! Use its Transcend action and protect it until it completes to win a Religious Victory.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_MESSIAH_BORN_UNKNOWN">
+			<Text>An unknown civilization has brought forth the {1_Unit}! If it Transcends, they will win a Religious Victory.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MESSIAH_BORN">
+			<Text>{1_Unit} Born</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_VP_RELIGIOUS_TRANSCENDING">
+			<Text>[ICON_BULLET]{1_Player}'s {2_Unit} is Transcending: {3_Turns}/{4_Total} turns</Text>
+		</Row>
+		<Row Tag="TXT_KEY_VP_RELIGIOUS_STATUS">
+			<Text>{1_ReligiousIcon} {2_Religion}[NEWLINE]Owner: {5_Player}[NEWLINE]Spread: {3_Spread}%[NEWLINE]They need {4_Denominator}% to be dominant.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_VP_RELIGIOUS_STATUS_UNMET">
+			<Text>{1_ReligiousIcon} {2_Religion}[NEWLINE]Owner: Unknown[NEWLINE]Spread: {3_Spread}%[NEWLINE]They need {4_Denominator}% to be dominant.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_VP_RELIGIOUS_STATUS_PLAYER">
+			<Text>{1_ReligiousIcon} {2_Religion}[NEWLINE]Owner: {5_Player}[NEWLINE]Spread: {3_Spread}%[NEWLINE]You need {4_Denominator}% to be dominant.</Text>
+		</Row>
+	</Language_en_US>
+</GameData>

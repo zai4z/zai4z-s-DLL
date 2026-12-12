@@ -1657,6 +1657,9 @@ void getUnitAIString(CvString& strString, UnitAITypes eUnitAI)
 	case UNITAI_SUBMARINE:
 		strString = "submarine";
 		break;
+	case UNITAI_MESSIAH:
+		strString = "messiah";
+		break;
 
 	default:
 		strString = CvString::format("unknown(%d)", eUnitAI);

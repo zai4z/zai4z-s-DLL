@@ -365,6 +365,10 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(CanCreatePantheon);
 	Method(OwnsReligion);
 	Method(GetOwnedReligion);
+	Method(GetReligiousVictoryReligion);
+	Method(GetReligiousVictoryThreshold);
+	Method(IsReligiousVictoryThresholdMet);
+	Method(IsCloseToReligiousVictory);
 	Method(GetReligionCreatedByPlayer);
 	Method(GetOriginalReligionCreatedByPlayer);
 	Method(GetFoundedReligionEnemyCityCombatMod);
@@ -4265,6 +4269,35 @@ int CvLuaPlayer::lHasCreatedReligion(lua_State* L)
 	const bool bResult = pkPlayer->GetReligions()->HasCreatedReligion(bIgnoreLocal);
 	lua_pushboolean(L, bResult);
 
+	return 1;
+}
+//------------------------------------------------------------------------------
+int CvLuaPlayer::lGetReligiousVictoryReligion(lua_State* L)
+{
+	CvPlayerAI* pkPlayer = GetInstance(L);
+	lua_pushinteger(L, GC.getGame().GetGameReligions()->GetReligiousVictoryReligion(pkPlayer->GetID()));
+	return 1;
+}
+//------------------------------------------------------------------------------
+// int Player:GetReligiousVictoryThreshold() -- % of world cities this player's religion must be the majority in
+int CvLuaPlayer::lGetReligiousVictoryThreshold(lua_State* L)
+{
+	CvPlayerAI* pkPlayer = GetInstance(L);
+	lua_pushinteger(L, GC.getGame().GetGameReligions()->GetReligiousVictoryThreshold(pkPlayer->GetID()));
+	return 1;
+}
+//------------------------------------------------------------------------------
+int CvLuaPlayer::lIsReligiousVictoryThresholdMet(lua_State* L)
+{
+	CvPlayerAI* pkPlayer = GetInstance(L);
+	lua_pushboolean(L, GC.getGame().GetGameReligions()->IsReligiousVictoryThresholdMet(pkPlayer->GetID()));
+	return 1;
+}
+//------------------------------------------------------------------------------
+int CvLuaPlayer::lIsCloseToReligiousVictory(lua_State* L)
+{
+	CvPlayerAI* pkPlayer = GetInstance(L);
+	lua_pushboolean(L, GC.getGame().GetGameReligions()->IsCloseToReligiousVictory(pkPlayer->GetID()));
 	return 1;
 }
 //------------------------------------------------------------------------------

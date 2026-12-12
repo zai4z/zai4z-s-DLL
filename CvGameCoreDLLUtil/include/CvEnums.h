@@ -1871,6 +1871,7 @@ enum CLOSED_ENUM UnitAITypes
 	UNITAI_WRITER,					// great person
 	UNITAI_MUSICIAN,				// great person
 	UNITAI_REFUGEE,					// refugee to return to an owned city
+	UNITAI_MESSIAH,					// religious victory unit (Transcends to win)
 	UNITAI_DIPLOMAT,				// great diplomat
 	UNITAI_MESSENGER,				// non-great diplomatic unit
 	// New UNITAI for MOD_AI_UNIT_PRODUCTION
@@ -2683,6 +2684,7 @@ enum CLOSED_ENUM AIHomelandMove
 	AI_HOMELAND_MOVE_MESSENGER,
 	AI_HOMELAND_MOVE_SECONDARY_SETTLER,
 	AI_HOMELAND_MOVE_OPPORTUNITY_ATTACK,
+	AI_HOMELAND_MOVE_MESSIAH,
 
 	NUM_AI_HOMELAND_MOVES ENUM_META_VALUE,
 };

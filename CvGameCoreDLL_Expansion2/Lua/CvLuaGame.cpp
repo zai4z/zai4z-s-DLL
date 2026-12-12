@@ -377,6 +377,12 @@ void CvLuaGame::RegisterMembers(lua_State* L)
 
 	Method(GetBeliefsInReligion);
 	Method(GetNumReligionsStillToFound);
+	Method(IsReligiousVictoryEnabled);
+	Method(GetReligiousVictorySpread);
+	Method(GetReligiousVictoryCityCounts);
+	Method(GetReligiousVictoryEra);
+	Method(GetTranscendTurnsRequired);
+	Method(GetReligiousVictoryUnit);
 	Method(BeliefIsInReligion);
 	Method(GetNumReligionsFounded);
 	Method(GetHolyCityForReligion);
@@ -2886,6 +2892,51 @@ int CvLuaGame::lBeliefIsInReligion(lua_State* L)
 		return 1;
 	}
 	lua_pushboolean(L, false);
+	return 1;
+}
+//------------------------------------------------------------------------------
+int CvLuaGame::lIsReligiousVictoryEnabled(lua_State* L)
+{
+	lua_pushboolean(L, GC.getGame().GetGameReligions()->IsReligiousVictoryEnabled());
+	return 1;
+}
+//------------------------------------------------------------------------------
+// int Game.GetReligiousVictorySpread(eReligion) -- % of all world cities with this religion as majority
+int CvLuaGame::lGetReligiousVictorySpread(lua_State* L)
+{
+	const ReligionTypes eReligion = (ReligionTypes)lua_tointeger(L, 1);
+	lua_pushinteger(L, GC.getGame().GetGameReligions()->GetReligiousVictorySpread(eReligion));
+	return 1;
+}
+//------------------------------------------------------------------------------
+// int, int Game.GetReligiousVictoryCityCounts(eReligion) -- cities following, total cities in the world
+int CvLuaGame::lGetReligiousVictoryCityCounts(lua_State* L)
+{
+	const ReligionTypes eReligion = (ReligionTypes)lua_tointeger(L, 1);
+	int iFollowing = 0;
+	int iTotal = 0;
+	GC.getGame().GetGameReligions()->GetReligiousVictoryCityCounts(eReligion, iFollowing, iTotal);
+	lua_pushinteger(L, iFollowing);
+	lua_pushinteger(L, iTotal);
+	return 2;
+}
+//------------------------------------------------------------------------------
+int CvLuaGame::lGetReligiousVictoryEra(lua_State* L)
+{
+	lua_pushinteger(L, GC.getGame().GetGameReligions()->GetReligiousVictoryEra());
+	return 1;
+}
+//------------------------------------------------------------------------------
+int CvLuaGame::lGetTranscendTurnsRequired(lua_State* L)
+{
+	lua_pushinteger(L, GC.getGame().GetGameReligions()->GetTranscendTurnsRequired());
+	return 1;
+}
+//------------------------------------------------------------------------------
+int CvLuaGame::lGetReligiousVictoryUnit(lua_State* L)
+{
+	const PlayerTypes ePlayer = (PlayerTypes)lua_tointeger(L, 1);
+	lua_pushinteger(L, GC.getGame().GetGameReligions()->GetReligiousVictoryUnit(ePlayer));
 	return 1;
 }
 //------------------------------------------------------------------------------

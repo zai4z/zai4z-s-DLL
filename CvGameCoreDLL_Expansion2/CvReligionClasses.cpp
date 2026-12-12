@@ -575,6 +575,9 @@ void CvGameReligions::DoPlayerTurn(CvPlayer& kPlayer)
 	int iFaithAtStartTimes100 = kPlayer.GetFaithTimes100();
 	const PlayerTypes ePlayer = kPlayer.GetID();
 
+	// Has the Religious Victory unit just become available (or unavailable) to this player?
+	DoReligiousVictoryThresholdCheck(kPlayer);
+
 	int iFaithPerTurnTimes100 = kPlayer.GetTotalFaithPerTurnTimes100();
 	if(iFaithPerTurnTimes100 > 0)
 	{
@@ -639,7 +642,9 @@ void CvGameReligions::DoPlayerTurn(CvPlayer& kPlayer)
 		{
 		case NO_AUTOMATIC_FAITH_PURCHASE:
 		case FAITH_PURCHASE_SAVE_PROPHET:
-			CheckSpawnGreatProphet(kPlayer);
+			// Faith is reserved for the Religious Victory unit once it is unlocked
+			if (!IsSavingForReligiousVictoryUnit(ePlayer))
+				CheckSpawnGreatProphet(kPlayer);
 			break;
 		default:
 			break;
@@ -2184,6 +2189,363 @@ int CvGameReligions::GetNumDomesticCitiesFollowing(ReligionTypes eReligion, Play
 	return iRtnValue;
 }
 
+//=====================================
+// Religious Victory
+//=====================================
+
+/// The VICTORY_RELIGIOUS row (NO_VICTORY if the database doesn't have it)
+VictoryTypes CvGameReligions::GetReligiousVictoryType() const
+{
+	static const VictoryTypes eVictory = (VictoryTypes)GC.getInfoTypeForString("VICTORY_RELIGIOUS", true);
+	return eVictory;
+}
+
+/// Is Religious Victory possible in this game? (ticked in setup and religion is not disabled)
+bool CvGameReligions::IsReligiousVictoryEnabled() const
+{
+	VictoryTypes eVictory = GetReligiousVictoryType();
+	if (eVictory == NO_VICTORY)
+		return false;
+
+	if (GC.getGame().isOption(GAMEOPTION_NO_RELIGION))
+		return false;
+
+	// Not part of Randomized Victories: always disabled with that option
+	if (GC.getGame().isOption(GAMEOPTION_RANDOMIZED_VICTORIES))
+		return false;
+
+	return GC.getGame().isVictoryValid(eVictory);
+}
+
+/// The religion this player is trying to win with (the one they founded)
+ReligionTypes CvGameReligions::GetReligiousVictoryReligion(PlayerTypes ePlayer) const
+{
+	if (ePlayer == NO_PLAYER || ePlayer >= MAX_MAJOR_CIVS)
+		return NO_RELIGION;
+
+	ReligionTypes eReligion = GetReligionCreatedByPlayer(ePlayer, false);
+	return eReligion > RELIGION_PANTHEON ? eReligion : NO_RELIGION;
+}
+
+/// How many cities in the world have this religion as their majority, out of all cities in the world
+void CvGameReligions::GetReligiousVictoryCityCounts(ReligionTypes eReligion, int& iCitiesFollowing, int& iTotalCities) const
+{
+	iCitiesFollowing = 0;
+	iTotalCities = 0;
+
+	for (int iI = 0; iI < MAX_PLAYERS; iI++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (!kPlayer.isAlive())
+			continue;
+
+		int iLoop = 0;
+		for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+		{
+			iTotalCities++;
+			if (eReligion > RELIGION_PANTHEON && pLoopCity->GetCityReligions()->GetReligiousMajority() == eReligion)
+				iCitiesFollowing++;
+		}
+	}
+}
+
+/// Percentage (0-100, rounded down) of all cities in the world that follow this religion
+int CvGameReligions::GetReligiousVictorySpread(ReligionTypes eReligion) const
+{
+	int iCitiesFollowing = 0;
+	int iTotalCities = 0;
+	GetReligiousVictoryCityCounts(eReligion, iCitiesFollowing, iTotalCities);
+	if (iTotalCities <= 0)
+		return 0;
+
+	return iCitiesFollowing * 100 / iTotalCities;
+}
+
+/// The current game era for Religious Victory purposes (era of the most advanced major civ)
+EraTypes CvGameReligions::GetReligiousVictoryEra() const
+{
+	int iHighestEra = 0;
+	for (int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+	{
+		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
+		if (kPlayer.isAlive() && kPlayer.isMajorCiv())
+			iHighestEra = max(iHighestEra, (int)kPlayer.GetCurrentEra());
+	}
+	return (EraTypes)iHighestEra;
+}
+
+/// Percentage of world cities this player's religion must be the majority in to unlock the Religious Victory unit
+int CvGameReligions::GetReligiousVictoryThreshold(PlayerTypes ePlayer) const
+{
+	int iThreshold = 100;
+
+	// Reduced for every Holy Site in our territory (capped)
+	if (ePlayer != NO_PLAYER)
+	{
+		static const ImprovementTypes eHolySite = (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_HOLY_SITE", true);
+		if (eHolySite != NO_IMPROVEMENT)
+		{
+			int iReduction = GET_PLAYER(ePlayer).getImprovementCount(eHolySite) * /*3*/ GD_INT_GET(RELIGIOUS_VICTORY_HOLY_SITE_REDUCTION);
+			iThreshold -= min(iReduction, /*30*/ GD_INT_GET(RELIGIOUS_VICTORY_MAX_HOLY_SITE_REDUCTION));
+		}
+	}
+
+	// Reduced for every era that has passed (game era = most advanced major civ)
+	iThreshold -= (int)GetReligiousVictoryEra() * /*2*/ GD_INT_GET(RELIGIOUS_VICTORY_ERA_REDUCTION);
+
+	return range(iThreshold, 1, 100);
+}
+
+/// Is this player's founded religion the majority in enough of the world's cities?
+bool CvGameReligions::IsReligiousVictoryThresholdMet(PlayerTypes ePlayer) const
+{
+	if (!IsReligiousVictoryEnabled())
+		return false;
+
+	ReligionTypes eReligion = GetReligiousVictoryReligion(ePlayer);
+	if (eReligion == NO_RELIGION)
+		return false;
+
+	int iCitiesFollowing = 0;
+	int iTotalCities = 0;
+	GetReligiousVictoryCityCounts(eReligion, iCitiesFollowing, iTotalCities);
+	if (iTotalCities <= 0)
+		return false;
+
+	return iCitiesFollowing * 100 >= GetReligiousVictoryThreshold(ePlayer) * iTotalCities;
+}
+
+/// Is this player within CLOSE_TO_RELIGIOUS_VICTORY_MARGIN percentage points of their threshold?
+bool CvGameReligions::IsCloseToReligiousVictory(PlayerTypes ePlayer) const
+{
+	if (!IsReligiousVictoryEnabled() || GC.getGame().getWinner() != NO_TEAM)
+		return false;
+
+	ReligionTypes eReligion = GetReligiousVictoryReligion(ePlayer);
+	if (eReligion == NO_RELIGION)
+		return false;
+
+	int iCitiesFollowing = 0;
+	int iTotalCities = 0;
+	GetReligiousVictoryCityCounts(eReligion, iCitiesFollowing, iTotalCities);
+	if (iTotalCities <= 0)
+		return false;
+
+	int iCloseThreshold = GetReligiousVictoryThreshold(ePlayer) - /*10*/ GD_INT_GET(CLOSE_TO_RELIGIOUS_VICTORY_MARGIN);
+	return iCitiesFollowing * 100 >= iCloseThreshold * iTotalCities;
+}
+
+/// The holy city of this player's founded religion, if they own it (the only place the Religious Victory unit can be bought)
+CvCity* CvGameReligions::GetReligiousVictoryHolyCity(PlayerTypes ePlayer) const
+{
+	ReligionTypes eReligion = GetReligiousVictoryReligion(ePlayer);
+	if (eReligion == NO_RELIGION)
+		return NULL;
+
+	const CvReligion* pReligion = GetReligion(eReligion, ePlayer);
+	if (!pReligion)
+		return NULL;
+
+	CvCity* pHolyCity = pReligion->GetHolyCity();
+	if (!pHolyCity || pHolyCity->getOwner() != ePlayer)
+		return NULL;
+
+	return pHolyCity;
+}
+
+/// The Religious Victory unit this player would get (respects unique unit replacements)
+UnitTypes CvGameReligions::GetReligiousVictoryUnit(PlayerTypes ePlayer) const
+{
+	if (ePlayer == NO_PLAYER)
+		return NO_UNIT;
+
+	const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+	for (int iI = 0; iI < GC.getNumUnitInfos(); iI++)
+	{
+		const UnitTypes eUnit = static_cast<UnitTypes>(iI);
+		CvUnitEntry* pkUnitInfo = GC.getUnitInfo(eUnit);
+		if (!pkUnitInfo || !pkUnitInfo->IsReligiousVictory())
+			continue;
+
+		const UnitClassTypes eUnitClass = (UnitClassTypes)pkUnitInfo->GetUnitClassType();
+		if (eUnitClass == NO_UNITCLASS)
+			continue;
+
+		if ((UnitTypes)kPlayer.getCivilizationInfo().getCivilizationUnits(eUnitClass) == eUnit)
+			return eUnit;
+	}
+	return NO_UNIT;
+}
+
+/// Does this player already have a Religious Victory unit on the map?
+bool CvGameReligions::HasReligiousVictoryUnit(PlayerTypes ePlayer) const
+{
+	if (ePlayer == NO_PLAYER)
+		return false;
+
+	int iLoop = 0;
+	for (const CvUnit* pLoopUnit = GET_PLAYER(ePlayer).firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = GET_PLAYER(ePlayer).nextUnit(&iLoop))
+	{
+		if (pLoopUnit->getUnitInfo().IsReligiousVictory() && !pLoopUnit->isDelayedDeath())
+			return true;
+	}
+	return false;
+}
+
+/// Faith cost of the Religious Victory unit: base cost scaled by game speed and Policies.ReligiousVictoryUnitFaithModifier only
+/// (no beliefs, other policies, traits or difficulty)
+int CvGameReligions::GetReligiousVictoryUnitFaithCost(UnitTypes eUnit, PlayerTypes ePlayer) const
+{
+	CvUnitEntry* pkUnitInfo = GC.getUnitInfo(eUnit);
+	if (!pkUnitInfo || pkUnitInfo->GetFaithCost() <= 0)
+		return 0;
+
+	int iCost = pkUnitInfo->GetFaithCost();
+	iCost *= GC.getGame().getGameSpeedInfo().getTrainPercent();
+	iCost /= 100;
+
+	// Policies with ReligiousVictoryUnitFaithModifier (e.g. -25 = 25% cheaper)
+	if (ePlayer != NO_PLAYER)
+	{
+		int iModifier = GET_PLAYER(ePlayer).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_RELIGIOUS_VICTORY_UNIT_FAITH_MODIFIER);
+		if (iModifier != 0)
+		{
+			iCost *= max(0, 100 + iModifier);
+			iCost /= 100;
+		}
+	}
+
+	// Make the number not be funky
+	int iDivisor = max(1, /*10*/ GD_INT_GET(GOLD_PURCHASE_VISIBLE_DIVISOR));
+	iCost /= iDivisor;
+	iCost *= iDivisor;
+
+	return iCost;
+}
+
+/// Turns the Transcend mission takes, scaled by game speed
+int CvGameReligions::GetTranscendTurnsRequired() const
+{
+	int iTurns = /*25*/ GD_INT_GET(RELIGIOUS_VICTORY_TRANSCEND_TURNS) * GC.getGame().getGameSpeedInfo().getTrainPercent();
+	iTurns = (iTurns + 50) / 100;
+	return max(1, iTurns);
+}
+
+/// Can this player buy the Religious Victory unit in this city? (bTestThreshold = false only checks the city, so the unit can be shown greyed out)
+bool CvGameReligions::CanPurchaseReligiousVictoryUnit(PlayerTypes ePlayer, const CvCity* pCity, bool bTestThreshold) const
+{
+	if (!pCity || !IsReligiousVictoryEnabled() || GC.getGame().getWinner() != NO_TEAM)
+		return false;
+
+	// Only in the holy city of our founded religion
+	if (GetReligiousVictoryHolyCity(ePlayer) != pCity)
+		return false;
+
+	if (bTestThreshold && !IsReligiousVictoryThresholdMet(ePlayer))
+		return false;
+
+	return true;
+}
+
+/// Should this player hold on to their faith so they can buy the Religious Victory unit?
+bool CvGameReligions::IsSavingForReligiousVictoryUnit(PlayerTypes ePlayer) const
+{
+	if (ePlayer == NO_PLAYER || ePlayer >= MAX_MAJOR_CIVS)
+		return false;
+
+	if (GetReligiousVictoryUnit(ePlayer) == NO_UNIT || GetReligiousVictoryHolyCity(ePlayer) == NULL)
+		return false;
+
+	if (!IsReligiousVictoryThresholdMet(ePlayer))
+		return false;
+
+	return !HasReligiousVictoryUnit(ePlayer);
+}
+
+/// Tell a player when the Religious Victory unit becomes available to them
+void CvGameReligions::DoReligiousVictoryThresholdCheck(CvPlayer& kPlayer)
+{
+	if (!kPlayer.isMajorCiv() || !kPlayer.isAlive())
+		return;
+
+	const PlayerTypes ePlayer = kPlayer.GetID();
+	bool bMet = GC.getGame().getWinner() == NO_TEAM && IsReligiousVictoryThresholdMet(ePlayer);
+	if (bMet == kPlayer.GetReligions()->IsReligiousVictoryThresholdNotified())
+		return;
+
+	// Reset when we drop below, so we're told again if we cross it again
+	kPlayer.GetReligions()->SetReligiousVictoryThresholdNotified(bMet);
+	if (!bMet)
+		return;
+
+	UnitTypes eUnit = GetReligiousVictoryUnit(ePlayer);
+	CvUnitEntry* pkUnitInfo = (eUnit != NO_UNIT) ? GC.getUnitInfo(eUnit) : NULL;
+	if (!pkUnitInfo)
+		return;
+
+	CvNotifications* pNotifications = kPlayer.GetNotifications();
+	if (pNotifications)
+	{
+		CvCity* pHolyCity = GetReligiousVictoryHolyCity(ePlayer);
+		CvString strBuffer;
+		if (pHolyCity)
+			strBuffer = GetLocalizedText("TXT_KEY_NOTIFICATION_MESSIAH_AVAILABLE", pkUnitInfo->GetTextKey(), pHolyCity->getNameKey());
+		else
+			strBuffer = GetLocalizedText("TXT_KEY_NOTIFICATION_MESSIAH_AVAILABLE_NO_HOLY_CITY", pkUnitInfo->GetTextKey());
+		CvString strSummary = GetLocalizedText("TXT_KEY_NOTIFICATION_SUMMARY_MESSIAH_AVAILABLE", pkUnitInfo->GetTextKey());
+
+		int iX = pHolyCity ? pHolyCity->getX() : -1;
+		int iY = pHolyCity ? pHolyCity->getY() : -1;
+		pNotifications->Add((NotificationTypes)FStringHash("NOTIFICATION_MESSIAH_AVAILABLE"), strBuffer, strSummary, iX, iY, eUnit);
+	}
+}
+
+/// Tell everyone that a Religious Victory unit has been born (like a spaceship part)
+void CvGameReligions::DoReligiousVictoryUnitBornNotifications(const CvUnit* pUnit)
+{
+	if (!pUnit)
+		return;
+
+	const PlayerTypes eOwner = pUnit->getOwner();
+	CvPlayer& kOwner = GET_PLAYER(eOwner);
+	const UnitTypes eUnit = pUnit->getUnitType();
+	const char* szUnitKey = pUnit->getUnitInfo().GetTextKey();
+
+	CvString strReplay = GetLocalizedText("TXT_KEY_NOTIFICATION_MESSIAH_BORN", kOwner.getCivilizationShortDescriptionKey(), szUnitKey);
+	GC.getGame().addReplayMessage(REPLAY_MESSAGE_MAJOR_EVENT, eOwner, strReplay, pUnit->getX(), pUnit->getY());
+
+	for (int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+	{
+		const PlayerTypes ePlayer = static_cast<PlayerTypes>(iI);
+		CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+		if (!kPlayer.isAlive() && !kPlayer.isObserver())
+			continue;
+
+		CvNotifications* pNotifications = kPlayer.GetNotifications();
+		if (!pNotifications)
+			continue;
+
+		CvString strBuffer;
+		CvString strSummary = GetLocalizedText("TXT_KEY_NOTIFICATION_SUMMARY_MESSIAH_BORN", szUnitKey);
+		if (ePlayer == eOwner)
+		{
+			strBuffer = GetLocalizedText("TXT_KEY_NOTIFICATION_MESSIAH_BORN_YOU", szUnitKey);
+			pNotifications->Add((NotificationTypes)FStringHash("NOTIFICATION_MESSIAH_BORN"), strBuffer, strSummary, pUnit->getX(), pUnit->getY(), eUnit, eOwner);
+		}
+		else if (GET_TEAM(kPlayer.getTeam()).isHasMet(kOwner.getTeam()))
+		{
+			strBuffer = GetLocalizedText("TXT_KEY_NOTIFICATION_MESSIAH_BORN", kOwner.getCivilizationShortDescriptionKey(), szUnitKey);
+			bool bVisible = pUnit->plot() && pUnit->plot()->isRevealed(kPlayer.getTeam());
+			pNotifications->Add((NotificationTypes)FStringHash("NOTIFICATION_MESSIAH_BORN"), strBuffer, strSummary, bVisible ? pUnit->getX() : -1, bVisible ? pUnit->getY() : -1, eUnit, eOwner);
+		}
+		else
+		{
+			strBuffer = GetLocalizedText("TXT_KEY_NOTIFICATION_MESSIAH_BORN_UNKNOWN", szUnitKey);
+			pNotifications->Add((NotificationTypes)FStringHash("NOTIFICATION_MESSIAH_BORN"), strBuffer, strSummary, -1, -1, eUnit, NO_PLAYER);
+		}
+	}
+}
+
 /// Has this player created a religion?
 bool CvGameReligions::HasCreatedReligion(PlayerTypes ePlayer, bool bIgnoreLocal) const
 {
@@ -3332,7 +3694,8 @@ CvPlayerReligions::CvPlayerReligions(void):
 	m_eStateReligion(NO_RELIGION),
 	m_bOwnsStateReligion(false),
 	m_iNumProphetsSpawned(0),
-	m_bFoundingReligion(false)
+	m_bFoundingReligion(false),
+	m_bReligiousVictoryThresholdNotified(false)
 {
 }
 
@@ -3367,6 +3730,7 @@ void CvPlayerReligions::Reset()
 	m_eStateReligionOverride = NO_RELIGION;
 	m_eStateReligion = NO_RELIGION;
 	m_bOwnsStateReligion = false;
+	m_bReligiousVictoryThresholdNotified = false;
 }
 
 ///
@@ -3381,6 +3745,7 @@ void CvPlayerReligions::Serialize(PlayerReligions& playerReligions, Visitor& vis
 	visitor(playerReligions.m_eStateReligion);
 	visitor(playerReligions.m_bOwnsStateReligion);
 	visitor(playerReligions.m_iFaithAtLastNotifyTimes100);
+	visitor(playerReligions.m_bReligiousVictoryThresholdNotified);
 }
 
 /// Serialization read
@@ -5933,6 +6298,25 @@ void CvReligionAI::DoTurn()
 	// Only AI players use this function for now
 	if (m_pPlayer->isHuman(ISHUMAN_AI_FAITH_SPENDING))
 		return;
+
+	// Religious Victory: once our threshold is met, save all our faith and buy the Religious Victory unit as soon as we can
+	CvGameReligions* pGameReligions = GC.getGame().GetGameReligions();
+	if (pGameReligions->IsSavingForReligiousVictoryUnit(m_pPlayer->GetID()))
+	{
+		UnitTypes eVictoryUnit = pGameReligions->GetReligiousVictoryUnit(m_pPlayer->GetID());
+		CvCity* pHolyCity = pGameReligions->GetReligiousVictoryHolyCity(m_pPlayer->GetID());
+		if (pHolyCity && eVictoryUnit != NO_UNIT && pHolyCity->IsCanPurchase(/*bTestPurchaseCost*/ true, /*bTestTrainable*/ true, eVictoryUnit, NO_BUILDING, NO_PROJECT, YIELD_FAITH))
+		{
+			CvUnit* pVictoryUnit = pHolyCity->PurchaseUnit(eVictoryUnit, YIELD_FAITH);
+			if (pVictoryUnit && GC.getLogging() && GC.getAILogging())
+			{
+				CvString strLogString;
+				strLogString.Format("Bought Religious Victory unit in %s", pHolyCity->getName().GetCString());
+				m_pPlayer->GetHomelandAI()->LogHomelandMessage(strLogString);
+			}
+		}
+		return;
+	}
 
 	//buy inquisitors in unprotected cities if an enemy prophet is near or buy missionaries to spread our faith
 	bool bSpreadingOrDefending = DoFaithPurchases() || DoReligionDefenseInCities();

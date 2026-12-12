@@ -135,6 +135,7 @@ public:
 	int GetCityConnectionTradeRouteGoldModifier() const;
 	int GetTradeMissionGoldModifier() const;
 	int GetFaithCostModifier() const;
+	int GetReligiousVictoryUnitFaithModifier() const;
 	int GetCulturalPlunderMultiplier() const;
 	int GetStealTechSlowerModifier() const;
 	int GetStealTechFasterModifier() const;
@@ -552,6 +553,7 @@ private:
 	int m_iCityConnectionTradeRouteGoldModifier;
 	int m_iTradeMissionGoldModifier;
 	int m_iFaithCostModifier;
+	int m_iReligiousVictoryUnitFaithModifier;
 	int m_iCulturalPlunderMultiplier;
 	int m_iStealTechSlowerModifier;
 	int m_iStealTechFasterModifier;
@@ -1011,6 +1013,7 @@ enum CLOSED_ENUM PolicyModifierType
     POLICYMOD_TRADE_ROUTE_TOURISM_MODIFIER,
 	POLICYMOD_OPEN_BORDERS_TOURISM_MODIFIER,
     POLICYMOD_CONVERSION_MODIFIER,
+	POLICYMOD_RELIGIOUS_VICTORY_UNIT_FAITH_MODIFIER,
 	NUM_POLICY_MODIFIER_TYPE
 };
 

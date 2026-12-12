@@ -9140,6 +9140,12 @@ bool CvGame::testVictory(VictoryTypes eVictory, TeamTypes eTeam, bool* pbEndScor
 		return false;
 	}
 
+	// Religious Victory is only won by completing the Transcend mission (CvUnit::DoTranscendTurn)
+	if (eVictory == GC.getGame().GetGameReligions()->GetReligiousVictoryType())
+	{
+		return false;
+	}
+
 	bool bValid = isVictoryValid(eVictory);
 	if(pbEndScore)
 	{

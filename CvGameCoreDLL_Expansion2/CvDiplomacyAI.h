@@ -187,6 +187,7 @@ public:
 	bool IsCloseToDiploVictory() const;
 	bool IsCloseToSpaceshipVictory() const;
 	bool IsCloseToCultureVictory() const;
+	bool IsCloseToReligiousVictory() const;
 
 	// ------------------------------------
 	// Opinion & Approach

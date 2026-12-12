@@ -414,6 +414,9 @@ protected:
 	static int lGetLastMoveTurn(lua_State* L);
 
 	static int lGetDamage(lua_State* L);
+	static int lCanTranscend(lua_State* L);
+	static int lIsTranscending(lua_State* L);
+	static int lGetTranscendTurns(lua_State* L);
 	static int lSetDamage(lua_State* L);
 	static int lChangeDamage(lua_State* L);
 

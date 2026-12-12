@@ -11888,6 +11888,12 @@ int CvCity::GetFaithPurchaseCost(UnitTypes eUnit, bool bIncludeBeliefDiscounts)
 		return iCost;
 	}
 
+	// Religious Victory unit: scales with game speed and its own policy modifier only
+	if (pkUnitInfo->IsReligiousVictory())
+	{
+		return GC.getGame().GetGameReligions()->GetReligiousVictoryUnitFaithCost(eUnit, getOwner());
+	}
+
 	ReligionTypes eFoundedReligion = kPlayer.GetReligions()->GetOwnedReligion();
 	ReligionTypes eFollowingReligion = kPlayer.GetReligions()->GetStateReligion();
 	ReligionTypes eCityReligion = GetCityReligions()->GetReligiousMajority();
@@ -30491,6 +30497,34 @@ bool CvCity::IsCanPurchase(const std::vector<int>& vPreExistingBuildings, bool b
 		// Unit
 		if (eUnitType != NO_UNIT)
 		{
+			// Religious Victory unit: only in our founded religion's holy city, only once the threshold is met
+			if (GC.getUnitInfo(eUnitType)->IsReligiousVictory())
+			{
+				CvGameReligions* pReligions = GC.getGame().GetGameReligions();
+				if (!pReligions->CanPurchaseReligiousVictoryUnit(getOwner(), this, bTestPurchaseCost))
+					return false;
+
+				if (GC.getUnitInfo(eUnitType)->IsRequiresEnhancedReligion())
+				{
+					const CvReligion* pReligion = pReligions->GetReligion(pReligions->GetReligiousVictoryReligion(getOwner()), getOwner());
+					if (!pReligion || !pReligion->m_bEnhanced)
+						return false;
+				}
+
+				// Production cost is -1, so ignore it here
+				if (!canTrain(eUnitType, false, !bTestTrainable, true /*bIgnoreCost*/, true /*bWillPurchase*/))
+					return false;
+
+				iFaithCost = GetFaithPurchaseCost(eUnitType, true);
+				if (iFaithCost < 1)
+					return false;
+
+				if (bTestPurchaseCost && iFaithCost > GET_PLAYER(getOwner()).GetFaithTimes100() / 100)
+					return false;
+
+				return true;
+			}
+
 			iFaithCost = GetFaithPurchaseCost(eUnitType, true);
 			if (iFaithCost < 1)
 				return false;

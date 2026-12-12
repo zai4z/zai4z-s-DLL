@@ -246,6 +246,14 @@ g_NameTable[ NotificationTypes.NOTIFICATION_CITY_CHOOSE_FATE ] = "ChooseCityFate
 g_NameTable[ NotificationTypes.NOTIFICATION_ESPIONAGE_OUTCOME] = "EspionageOutcome";
 
 g_NameTable[ NotificationTypes.NOTIFICATION_PRODUCTION_COST_MODIFIERS_FROM_RESOURCES ] = "BonusResource";
+
+-- Religious Victory
+if NotificationTypes.NOTIFICATION_MESSIAH_AVAILABLE ~= nil then
+	g_NameTable[ NotificationTypes.NOTIFICATION_MESSIAH_AVAILABLE ] = "GreatPerson";
+end
+if NotificationTypes.NOTIFICATION_MESSIAH_BORN ~= nil then
+	g_NameTable[ NotificationTypes.NOTIFICATION_MESSIAH_BORN ] = "ProjectConstructed";
+end
 --END
 ------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------
@@ -340,6 +348,30 @@ function OnNotificationAdded( Id, type, toolTip, strSummary, iGameValue, iExtraG
 			else
 				CivIconHookup( 22, 45, instance.CivIcon, instance.CivIconBG, instance.CivIconShadow, false, true );
 				instance.ProjectSmallCivFrame:SetHide(true);				
+			end
+		elseif NotificationTypes.NOTIFICATION_MESSIAH_BORN ~= nil and type == NotificationTypes.NOTIFICATION_MESSIAH_BORN then
+			-- Religious Victory unit born: unit portrait plus the owner's civ icon (like a spaceship part)
+			if iGameValue ~= -1 then
+				local eIconPlayer = (iExtraGameData ~= -1) and iExtraGameData or ePlayer;
+				local portraitOffset, portraitAtlas = UI.GetUnitPortraitIcon(iGameValue, eIconPlayer);
+				if portraitOffset ~= -1 then
+					IconHookup( portraitOffset, 80, portraitAtlas, instance.ProjectConstructedAlphaAnim );
+				end
+			end
+			if iExtraGameData ~= -1 then
+				CivIconHookup( iExtraGameData, 45, instance.CivIcon, instance.CivIconBG, instance.CivIconShadow, false, true );
+				instance.ProjectSmallCivFrame:SetHide(false);
+			else
+				CivIconHookup( 22, 45, instance.CivIcon, instance.CivIconBG, instance.CivIconShadow, false, true );
+				instance.ProjectSmallCivFrame:SetHide(true);
+			end
+		elseif NotificationTypes.NOTIFICATION_MESSIAH_AVAILABLE ~= nil and type == NotificationTypes.NOTIFICATION_MESSIAH_AVAILABLE then
+			-- Religious Victory unit can now be bought: show the unit
+			if iGameValue ~= -1 then
+				local portraitOffset, portraitAtlas = UI.GetUnitPortraitIcon(iGameValue, ePlayer);
+				if portraitOffset ~= -1 then
+					IconHookup( portraitOffset, 80, portraitAtlas, instance.UnitImage );
+				end
 			end
 		elseif type == NotificationTypes.NOTIFICATION_DISCOVERED_LUXURY_RESOURCE 
 		or type == NotificationTypes.NOTIFICATION_DISCOVERED_STRATEGIC_RESOURCE 

@@ -818,6 +818,7 @@ void CvUnitMission::ContinueMission(CvUnit* hUnit, int iSteps)
 				kMissionData.eMissionType == CvTypes::getMISSION_GIVE_POLICIES() ||
 				kMissionData.eMissionType == CvTypes::getMISSION_ONE_SHOT_TOURISM() ||
 				kMissionData.eMissionType == CvTypes::getMISSION_FREE_LUXURY() ||
+				kMissionData.eMissionType == CvTypes::getMISSION_TRANSCEND() ||
 				kMissionData.eMissionType == CvTypes::getMISSION_CHANGE_ADMIRAL_PORT())
 			{
 				bDone = true;
@@ -1357,6 +1358,13 @@ bool CvUnitMission::CanStartMission(CvUnit* hUnit, int iMission, int iData1, int
 	else if (iMission == CvTypes::getMISSION_FREE_LUXURY())
 	{
 		if (hUnit->canGetFreeLuxury())
+		{
+			return true;
+		}
+	}
+	else if (iMission == CvTypes::getMISSION_TRANSCEND())
+	{
+		if (hUnit->canTranscend(pPlot, bTestVisible))
 		{
 			return true;
 		}
@@ -1901,6 +1909,13 @@ void CvUnitMission::StartMission(CvUnit* hUnit)
 			else if (pkQueueData->eMissionType == CvTypes::getMISSION_FREE_LUXURY())
 			{
 				if(hUnit->createFreeLuxury())
+				{
+					bAction = true;
+				}
+			}
+			else if (pkQueueData->eMissionType == CvTypes::getMISSION_TRANSCEND())
+			{
+				if (hUnit->transcend())
 				{
 					bAction = true;
 				}

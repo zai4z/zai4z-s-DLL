@@ -363,6 +363,12 @@ protected:
 	static int lGetBeliefsInReligion(lua_State* L);
 	static int lGetNumReligionsFounded(lua_State* L);
 	static int lGetNumReligionsStillToFound(lua_State* L);
+	static int lIsReligiousVictoryEnabled(lua_State* L);
+	static int lGetReligiousVictorySpread(lua_State* L);
+	static int lGetReligiousVictoryCityCounts(lua_State* L);
+	static int lGetReligiousVictoryEra(lua_State* L);
+	static int lGetTranscendTurnsRequired(lua_State* L);
+	static int lGetReligiousVictoryUnit(lua_State* L);
 	static int lBeliefIsInReligion(lua_State* L);
 	static int lGetHolyCityForReligion(lua_State* L);
 	static int lGetReligionName(lua_State* L);

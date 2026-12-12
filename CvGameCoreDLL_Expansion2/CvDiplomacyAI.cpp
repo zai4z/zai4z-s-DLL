@@ -3276,7 +3276,7 @@ bool CvDiplomacyAI::IsCloseToAnyVictoryCondition() const
 	if (GC.getGame().getWinner() != NO_TEAM)
 		return false;
 
-	if (IsCloseToWorldConquest() || IsCloseToDiploVictory() || IsCloseToSpaceshipVictory() || IsCloseToCultureVictory())
+	if (IsCloseToWorldConquest() || IsCloseToDiploVictory() || IsCloseToSpaceshipVictory() || IsCloseToCultureVictory() || IsCloseToReligiousVictory())
 	{
 		return true;
 	}
@@ -3306,6 +3306,12 @@ bool CvDiplomacyAI::IsCloseToSpaceshipVictory() const
 bool CvDiplomacyAI::IsCloseToCultureVictory() const
 {
 	return GetCultureVictoryProgress() >= /*60*/ GD_INT_GET(CLOSE_TO_CULTURE_VICTORY_THRESHOLD);
+}
+
+/// Is this player close to a religious victory? (within CLOSE_TO_RELIGIOUS_VICTORY_MARGIN % of their threshold)
+bool CvDiplomacyAI::IsCloseToReligiousVictory() const
+{
+	return GC.getGame().GetGameReligions()->IsCloseToReligiousVictory(GetID());
 }
 
 //	-----------------------------------------------------------------------------------------------
@@ -15149,11 +15155,13 @@ void CvDiplomacyAI::SelectBestApproachTowardsMajorCiv(PlayerTypes ePlayer, bool 
 	bool bCloseToDiploVictory = IsCloseToDiploVictory();
 	bool bCloseToScienceVictory = IsCloseToSpaceshipVictory();
 	bool bCloseToCultureVictory = IsCloseToCultureVictory();
-	bool bCloseToAnyVictory = bCloseToWorldConquest || bCloseToDiploVictory || bCloseToScienceVictory || bCloseToCultureVictory;
+	bool bCloseToReligiousVictory = IsCloseToReligiousVictory();
+	bool bCloseToAnyVictory = bCloseToWorldConquest || bCloseToDiploVictory || bCloseToScienceVictory || bCloseToCultureVictory || bCloseToReligiousVictory;
 	bool bTheyAreCloseToWorldConquest = pTheirDiplo->IsCloseToWorldConquest();
 	bool bTheyAreCloseToDiploVictory = pTheirDiplo->IsCloseToDiploVictory();
 	bool bTheyAreCloseToScienceVictory = pTheirDiplo->IsCloseToSpaceshipVictory();
 	bool bTheyAreCloseToCultureVictory = pTheirDiplo->IsCloseToCultureVictory();
+	bool bTheyAreCloseToReligiousVictory = pTheirDiplo->IsCloseToReligiousVictory();
 
 	// Possessions
 	int iNumOurTechs = GET_TEAM(GetTeam()).GetTeamTechs()->GetNumTechsKnown();
@@ -18586,6 +18594,13 @@ void CvDiplomacyAI::SelectBestApproachTowardsMajorCiv(PlayerTypes ePlayer, bool 
 		{
 			vApproachScores[CIV_APPROACH_WAR] += vApproachBias[CIV_APPROACH_WAR] * 5;
 			vApproachScores[CIV_APPROACH_HOSTILE] += vApproachBias[CIV_APPROACH_HOSTILE] * 5;
+		}
+		if (bTheyAreCloseToReligiousVictory)
+		{
+			// Less concerned if most of our own cities already follow their religion
+			int iReligiousScore = GetPlayer()->GetReligions()->HasOthersReligionInMostCities(ePlayer) ? 2 : 5;
+			vApproachScores[CIV_APPROACH_WAR] += vApproachBias[CIV_APPROACH_WAR] * iReligiousScore;
+			vApproachScores[CIV_APPROACH_HOSTILE] += vApproachBias[CIV_APPROACH_HOSTILE] * iReligiousScore;
 		}
 		// Are we both close to a victory condition?
 		if (bCloseToAnyVictory)

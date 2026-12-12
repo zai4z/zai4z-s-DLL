@@ -413,6 +413,9 @@ void CvLuaUnit::PushMethods(lua_State* L, int t)
 	Method(GetLastMoveTurn);
 
 	Method(GetDamage);
+	Method(CanTranscend);
+	Method(IsTranscending);
+	Method(GetTranscendTurns);
 	Method(SetDamage);
 	Method(ChangeDamage);
 	Method(GetMoves);
@@ -4752,6 +4755,30 @@ int CvLuaUnit::lGetLastMoveTurn(lua_State* L)
 
 	const int iResult = pkUnit->getLastMoveTurn();
 	lua_pushinteger(L, iResult);
+	return 1;
+}
+//------------------------------------------------------------------------------
+//bool CanTranscend(bTestVisible = false);
+int CvLuaUnit::lCanTranscend(lua_State* L)
+{
+	CvUnit* pkUnit = GetInstance(L);
+	const bool bTestVisible = luaL_optbool(L, 2, false);
+	lua_pushboolean(L, pkUnit->canTranscend(pkUnit->plot(), bTestVisible));
+	return 1;
+}
+//------------------------------------------------------------------------------
+int CvLuaUnit::lIsTranscending(lua_State* L)
+{
+	CvUnit* pkUnit = GetInstance(L);
+	lua_pushboolean(L, pkUnit->IsTranscending());
+	return 1;
+}
+//------------------------------------------------------------------------------
+//int GetTranscendTurns(); -- turns spent transcending so far
+int CvLuaUnit::lGetTranscendTurns(lua_State* L)
+{
+	CvUnit* pkUnit = GetInstance(L);
+	lua_pushinteger(L, pkUnit->GetTranscendTurns());
 	return 1;
 }
 //------------------------------------------------------------------------------

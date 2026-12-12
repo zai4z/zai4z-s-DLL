@@ -70,6 +70,7 @@ public:
 	int GetReligionSpreads() const;
 	int GetReligiousStrength() const;
 	bool IsFoundReligion() const;
+	bool IsReligiousVictory() const;
 	bool IsRequiresEnhancedReligion() const;
 	bool IsProhibitsSpread() const;
 	bool IsRemoveHeresy() const;
@@ -270,6 +271,7 @@ private:
 	int m_iReligionSpreads;
 	int m_iReligiousStrength;
 	bool m_bFoundReligion;
+	bool m_bReligiousVictory;
 	bool m_bRequiresEnhancedReligion;
 	bool m_bProhibitsSpread;
 	bool m_bRemoveHeresy;

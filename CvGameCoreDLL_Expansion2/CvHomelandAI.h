@@ -305,6 +305,7 @@ private:
 	void PlotMissionaryMoves();
 	void PlotInquisitorMoves();
 	void PlotSSPartMoves();
+	void PlotMessiahMoves();
 	void PlotTreasureMoves();
 	void PlotRefugeeMoves();
 	void PlotTradeUnitMoves();
@@ -336,6 +337,7 @@ private:
 	void ExecuteMissionaryMoves();
 	void ExecuteInquisitorMoves();
 	void ExecuteSSPartMoves();
+	void ExecuteMessiahMoves();
 	void ExecuteTreasureMoves();
 	void ExecuteRefugeeMoves();
 	void ExecuteTradeUnitMoves();

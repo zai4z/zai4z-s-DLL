@@ -345,3 +345,6 @@ ALTER TABLE PolicyBranchTypes ADD NumPolicyRequirement integer DEFAULT -1;
 
 -- A font icon for an ideology
 ALTER TABLE PolicyBranchTypes ADD FontIcon text;
+
+-- % change to the Faith cost of the Religious Victory unit (Units.ReligiousVictory), e.g. -25 = 25% cheaper
+ALTER TABLE Policies ADD ReligiousVictoryUnitFaithModifier integer DEFAULT 0;

@@ -127,6 +127,7 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_iCityConnectionTradeRouteGoldModifier(0),
 	m_iTradeMissionGoldModifier(0),
 	m_iFaithCostModifier(0),
+	m_iReligiousVictoryUnitFaithModifier(0),
 	m_iCulturalPlunderMultiplier(0),
 	m_iStealTechSlowerModifier(0),
 	m_iStealTechFasterModifier(0),
@@ -593,6 +594,7 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iCityConnectionTradeRouteGoldModifier = kResults.GetInt("CityConnectionTradeRouteGoldModifier");
 	m_iTradeMissionGoldModifier = kResults.GetInt("TradeMissionGoldModifier");
 	m_iFaithCostModifier = kResults.GetInt("FaithCostModifier");
+	m_iReligiousVictoryUnitFaithModifier = kResults.GetInt("ReligiousVictoryUnitFaithModifier");
 	m_iCulturalPlunderMultiplier = kResults.GetInt("CulturalPlunderMultiplier");
 	m_iStealTechSlowerModifier = kResults.GetInt("StealTechSlowerModifier");
 	m_iStealTechFasterModifier = kResults.GetInt("StealTechFasterModifier");
@@ -1926,6 +1928,12 @@ int CvPolicyEntry::GetTradeMissionGoldModifier() const
 int CvPolicyEntry::GetFaithCostModifier() const
 {
 	return m_iFaithCostModifier;
+}
+
+/// % change to the Faith cost of the Religious Victory unit (e.g. -25 = 25% cheaper)
+int CvPolicyEntry::GetReligiousVictoryUnitFaithModifier() const
+{
+	return m_iReligiousVictoryUnitFaithModifier;
 }
 
 /// How much culture do we get for each point of culture in the sacked city?

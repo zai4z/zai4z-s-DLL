@@ -1303,6 +1303,21 @@ function TipHandler( control )
 			end
 		end
 
+	-- Religious Victory: show progress while the Messiah is Transcending
+	elseif (action.Type == "MISSION_TRANSCEND") then
+		if (bFirstEntry) then
+			bFirstEntry = false;
+		elseif (not bFirstEntry) then
+			strToolTip = strToolTip .. "[NEWLINE]";
+		end
+
+		strToolTip = strToolTip .. "[NEWLINE]" .. Locale.ConvertTextKey(action.Help);
+
+		if (unit:IsTranscending()) then
+			strToolTip = strToolTip .. "[NEWLINE]----------------[NEWLINE]";
+			strToolTip = strToolTip .. Locale.ConvertTextKey("TXT_KEY_MISSION_TRANSCEND_PROGRESS", unit:GetTranscendTurns(), Game.GetTranscendTurnsRequired());
+		end
+
     -- Help text
     elseif (action.Help and action.Help ~= "") then
 		

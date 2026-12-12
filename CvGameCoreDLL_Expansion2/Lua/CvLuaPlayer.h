@@ -343,6 +343,10 @@ protected:
 	static int lCanCreatePantheon(lua_State* L);
 	static int lHasCreatedReligion(lua_State* L);
 	static int lGetOwnedReligion(lua_State* L);
+	static int lGetReligiousVictoryReligion(lua_State* L);
+	static int lGetReligiousVictoryThreshold(lua_State* L);
+	static int lIsReligiousVictoryThresholdMet(lua_State* L);
+	static int lIsCloseToReligiousVictory(lua_State* L);
 	static int lOwnsReligion(lua_State* L);
 	static int lGetReligionCreatedByPlayer(lua_State* L);
 	static int lGetOriginalReligionCreatedByPlayer(lua_State* L);

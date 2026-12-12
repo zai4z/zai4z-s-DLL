@@ -1,4 +1,8 @@
--- TODO: Documentation
+-- unit is locked until the threshold cities is passed
+-- must be purchased in the founding religion's holy city 
+-- is the only unit to have the mission to Transcend 
+-- faith cost scales with game speed only
+ALTER TABLE Units ADD ReligiousVictory boolean DEFAULT 0;
 
 -- Any trade unit with this tag 1) stops getting auto-plundered when moving onto enemy units, 2) has a chance to avoid being plundered, scaling with era and plunderer's attack strength
 -- Attack strength is affected by promotions/terrain etc. Ranged attackers will use their melee strength, unsuccessful plunders will do nothing and finish unit moves

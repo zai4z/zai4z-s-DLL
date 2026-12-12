@@ -468,6 +468,7 @@ CvUnit::CvUnit() :
 	, m_bConvertOnFullHP()
 	, m_bConvertOnDamage()
 	, m_iDamageThreshold()
+	, m_iTranscendTurns()
 	, m_eConvertDamageOrFullHPUnit()
 	, m_iNumberOfCultureBombs()
 	, m_iNearbyHealEnemyTerritory()
@@ -1249,6 +1250,10 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 	if(bSetupGraphical)
 		setupGraphical();
 
+	// A Religious Victory unit has been born: tell the world
+	if (m_pUnitInfo->IsReligiousVictory())
+		GC.getGame().GetGameReligions()->DoReligiousVictoryUnitBornNotifications(this);
+
 	if (MOD_EVENTS_UNIT_CREATED)
 		GAMEEVENTINVOKE_HOOK(GAMEEVENT_UnitCreated, getOwner(), GetID(), getUnitType(), getX(), getY());
 }
@@ -1453,6 +1458,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_bConvertOnFullHP = false;
 	m_bConvertOnDamage = false;
 	m_iDamageThreshold = 0;
+	m_iTranscendTurns = 0;
 	m_eConvertDamageOrFullHPUnit = NO_UNIT;
 	m_iNumberOfCultureBombs = 0;
 	m_iNearbyHealEnemyTerritory = 0;
@@ -2795,6 +2801,10 @@ bool CvUnit::getCaptureDefinition(CvUnitCaptureDefinition* pkCaptureDef, PlayerT
 			kCaptureDef.eCaptureUnitType = getCaptureUnitType(kCaptureDef.eCapturingPlayer);
 	}
 
+	// The Religious Victory unit is never captured: it dies instead
+	if (m_pUnitInfo->IsReligiousVictory())
+		kCaptureDef.eCaptureUnitType = NO_UNIT;
+
 	CvPlot* pkPlot = plot();
 	if(pkPlot)
 	{
@@ -3106,6 +3116,14 @@ void CvUnit::doTurn()
 	{
 		SetActivityType(ACTIVITY_AWAKE);
 	}
+	// Religious Victory: progress the Transcend mission (may end the game)
+	if (IsTranscending())
+	{
+		DoTranscendTurn();
+		if (GC.getGame().getWinner() != NO_TEAM)
+			return;
+	}
+
 	for (int iPlayerLoop = 0; iPlayerLoop < MAX_MAJOR_CIVS; iPlayerLoop++)
 	{
 		ChangeNumTimesAttackedThisTurn((PlayerTypes)iPlayerLoop, (-1 * GetNumTimesAttackedThisTurn((PlayerTypes)iPlayerLoop)));
@@ -6120,6 +6138,10 @@ bool CvUnit::canGift(bool bTestVisible, bool bTestTransport) const
 
 	// No zombies or damaged units
 	if (isDelayedDeath() || getDamage() > 0)
+		return false;
+
+	// The Religious Victory unit can't be given away
+	if (m_pUnitInfo->IsReligiousVictory())
 		return false;
 
 	// Must be a valid tile to gift from
@@ -9510,6 +9532,97 @@ bool CvUnit::createGreatWork()
 
 	return false;
 }
+/// Can this unit start the Transcend mission here? (Religious Victory unit only)
+bool CvUnit::canTranscend(const CvPlot* pPlot, bool bTestVisible) const
+{
+	VALIDATE_OBJECT();
+	if (!m_pUnitInfo->IsReligiousVictory())
+		return false;
+
+	CvGameReligions* pReligions = GC.getGame().GetGameReligions();
+	if (!pReligions->IsReligiousVictoryEnabled())
+		return false;
+
+	if (bTestVisible)
+		return true;
+
+	if (IsTranscending() || isDelayedDeath() || GC.getGame().getWinner() != NO_TEAM)
+		return false;
+
+	if (!pPlot)
+		pPlot = plot();
+
+	// Must be able to stay on this tile (the threshold only gates buying the unit, not Transcending)
+	return pPlot && pPlot == plot() && canEndTurnAtPlot(pPlot);
+}
+
+/// Begin the Transcend mission. Any movement or death cancels it.
+bool CvUnit::transcend()
+{
+	VALIDATE_OBJECT();
+	if (!canTranscend(plot()))
+		return false;
+
+	m_iTranscendTurns = 1;
+	finishMoves();
+	SetActivityType(ACTIVITY_SLEEP);
+
+	if (GC.getLogging() && GC.getAILogging())
+	{
+		CvString strLogString;
+		strLogString.Format("%s started Transcending at %d,%d (%d turns)", getName().GetCString(), getX(), getY(), GC.getGame().GetGameReligions()->GetTranscendTurnsRequired());
+		GET_PLAYER(getOwner()).GetHomelandAI()->LogHomelandMessage(strLogString);
+	}
+	return true;
+}
+
+bool CvUnit::IsTranscending() const
+{
+	return m_iTranscendTurns > 0;
+}
+
+/// Turns spent transcending so far
+int CvUnit::GetTranscendTurns() const
+{
+	return max(0, m_iTranscendTurns - 1);
+}
+
+void CvUnit::ResetTranscend()
+{
+	m_iTranscendTurns = 0;
+}
+
+/// Advance the Transcend mission; on completion, the owner wins
+void CvUnit::DoTranscendTurn()
+{
+	if (!IsTranscending())
+		return;
+
+	CvGameReligions* pReligions = GC.getGame().GetGameReligions();
+	if (!m_pUnitInfo->IsReligiousVictory() || !pReligions->IsReligiousVictoryEnabled() || GC.getGame().getWinner() != NO_TEAM)
+	{
+		ResetTranscend();
+		return;
+	}
+
+	m_iTranscendTurns++;
+
+	// Keep it asleep so it doesn't ask for orders (but leave it awake if it's in danger, so the player is warned)
+	if (GetActivityType() == ACTIVITY_AWAKE && !isProjectedToDieNextTurn())
+		SetActivityType(ACTIVITY_SLEEP);
+
+	if (GetTranscendTurns() < pReligions->GetTranscendTurnsRequired())
+		return;
+
+	ResetTranscend();
+
+	// Completed: win, even if our religion has dropped below the threshold since it started
+	GC.getGame().setWinner(getTeam(), pReligions->GetReligiousVictoryType());
+
+	// The Messiah has transcended: remove it from the map (delayed, as we are in the middle of its turn)
+	kill(true);
+}
+
 bool CvUnit::canGetFreeLuxury() const
 {
 	if(plot()->getOwner() == getOwner())
@@ -14299,6 +14412,10 @@ UnitTypes CvUnit::getCaptureUnitType(PlayerTypes eCapturingPlayer) const
 {
 	VALIDATE_OBJECT();
 	if (eCapturingPlayer == NO_PLAYER)
+		return NO_UNIT;
+
+	// The Religious Victory unit is never captured
+	if (m_pUnitInfo->IsReligiousVictory())
 		return NO_UNIT;
 
 	CvPlayer& kCapturingPlayer = GET_PLAYER(eCapturingPlayer);
@@ -19985,6 +20102,9 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 	//avoid recursion with jump to valid plot
 	if (at(iX, iY))
 		return;
+
+	// Any movement (or removal from the map) cancels the Transcend mission
+	ResetTranscend();
 
 	ASSERT(!isFighting());
 	ASSERT((iX == INVALID_PLOT_COORD) || (GC.getMap().plot(iX, iY)->getX() == iX));
@@ -28540,6 +28660,7 @@ void CvUnit::Serialize(Unit& unit, Visitor& visitor)
 	visitor(unit.m_bConvertOnFullHP);
 	visitor(unit.m_bConvertOnDamage);
 	visitor(unit.m_iDamageThreshold);
+	visitor(unit.m_iTranscendTurns);
 	visitor(unit.m_eConvertDamageOrFullHPUnit);
 	visitor(unit.m_iNumberOfCultureBombs);
 	visitor(unit.m_iNearbyHealEnemyTerritory);
