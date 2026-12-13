@@ -618,6 +618,11 @@ function AddSmallButtonsToTechButton(buttonStack, kTechInfo, iButtonCount, iText
 		if iButtonIndex > iButtonCount then return iButtonCount end
 	end
 
+	if kTechInfo.InstantTradeRecall then
+		GenerateNextButtonCustom(L("TXT_KEY_ABLTY_INSTANT_TRADE_RECALL"), "UNIT_ACTION_CHANGE_HOME_CITY", 0);
+		if iButtonIndex > iButtonCount then return iButtonCount end
+	end
+
 	if kTechInfo.InfluenceSpreadModifier ~= 0 then
 		GenerateNextButtonCustom(GetSignedTooltip("TXT_KEY_TECH_HELP_TOURISM_MODIFIER", kTechInfo.InfluenceSpreadModifier), "UNIT_ACTION_ATLAS", 53);
 		if iButtonIndex > iButtonCount then return iButtonCount end

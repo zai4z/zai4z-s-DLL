@@ -1055,6 +1055,18 @@ bool CvTeam::IsCorporationsEnabled() const
 {
 	return m_iCorporationsEnabledCount > 0;
 }
+/// Does this team have a tech that lets international trade routes be recalled immediately?
+bool CvTeam::IsInstantTradeRecall() const
+{
+	for (int iI = 0; iI < GC.getNumTechInfos(); iI++)
+	{
+		const TechTypes eTech = static_cast<TechTypes>(iI);
+		const CvTechEntry* pkTechInfo = GC.getTechInfo(eTech);
+		if (pkTechInfo && pkTechInfo->IsInstantTradeRecall() && GetTeamTechs()->HasTech(eTech))
+			return true;
+	}
+	return false;
+}
 void CvTeam::changeCorporationsEnabledCount(int iChange)
 {
 	if(iChange > 0 && m_iCorporationsEnabledCount == 0)

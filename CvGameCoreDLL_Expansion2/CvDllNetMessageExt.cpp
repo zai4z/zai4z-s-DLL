@@ -68,6 +68,11 @@ namespace NetMessageExt
 					Response::DoLiberateVassal(eMaster, eVassal);
 					break;
 				}
+				case 2000: // numbered well clear of the codes used upstream (1006+)
+				{
+					Response::DoRecallTradeUnit(ePlayer, iArg1);
+					break;
+				}
 			}
 			return true;
 		}
@@ -112,6 +117,10 @@ namespace NetMessageExt
 		{
 			PlayerTypes eMasterPlayer = GET_TEAM(eMaster).getLeaderID();
 			gDLL->sendMoveGreatWorks(eMasterPlayer, static_cast<int>(eMaster), static_cast<int>(eVassal), -1, -1, -1, 1005);
+		}
+		void DoRecallTradeUnit(PlayerTypes ePlayer, int iUnitID)
+		{
+			gDLL->sendMoveGreatWorks(ePlayer, iUnitID, -1, -1, -1, -1, 2000);
 		}
 	}
 
@@ -212,6 +221,34 @@ namespace NetMessageExt
 					GET_PLAYER(eVassalPlayer).GetDiplomacyAI()->DoLiberatedFromVassalage(eMaster, false);
 				}
 			}
+		}
+		void DoRecallTradeUnit(PlayerTypes ePlayer, int iUnitID)
+		{
+			if (ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS)
+				return;
+
+			CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+			CvUnit* pUnit = kPlayer.getUnit(iUnitID);
+			if (!pUnit || !pUnit->isTrade())
+				return;
+
+			CvGameTrade* pTrade = GC.getGame().GetGameTrade();
+			int iRouteIndex = pTrade->GetIndexFromUnitID(iUnitID, ePlayer);
+			if (iRouteIndex < 0 || pTrade->IsTradeRouteIndexEmpty(iRouteIndex))
+				return;
+
+			// Already recalled, or finished and about to be cleaned up
+			const TradeConnection& kConnection = pTrade->GetTradeConnection(iRouteIndex);
+			if (kConnection.m_bTradeUnitRecalled || kConnection.m_iCircuitsCompleted >= kConnection.m_iCircuitsToComplete)
+				return;
+
+			// Internal routes end on the next turn, and so do international ones with an InstantTradeRecall tech.
+			// Other international routes end when the unit gets home.
+			const bool bInternal = kConnection.m_eOriginOwner == kConnection.m_eDestOwner;
+			if (bInternal || GET_TEAM(kPlayer.getTeam()).IsInstantTradeRecall())
+				pTrade->EndTradeRoute(iRouteIndex);
+			else
+				pTrade->RecallUnit(iRouteIndex, false);
 		}
 	}
 }

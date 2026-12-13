@@ -792,6 +792,12 @@
     <File md5="186C0728471859ADE6A105BAC8B08BE3" import="1">Core Files/Overrides/MPGameOptions.lua</File>
     <File md5="186C0728471859ADE6A105BAC8B08BE3" import="1">Core Files/Overrides/VictoryProgress.lua</File>
     <File md5="186C0728471859ADE6A105BAC8B08BE3" import="1">Core Files/Overrides/VictoryProgress.xml</File>
+    <File md5="186C0728471859ADE6A105BAC8B08BE3" import="1">Core Files/Overrides/ChooseInternationalTradeRoutePopup.lua</File>
+    <File md5="186C0728471859ADE6A105BAC8B08BE3" import="1">Core Files/Overrides/ChooseInternationalTradeRoutePopup.xml</File>
+    <File md5="186C0728471859ADE6A105BAC8B08BE3" import="1">Core Files/Overrides/ChooseTradeUnitNewHome.lua</File>
+    <File md5="186C0728471859ADE6A105BAC8B08BE3" import="1">Core Files/Overrides/ChooseTradeUnitNewHome.xml</File>
+    <File md5="186C0728471859ADE6A105BAC8B08BE3" import="1">Core Files/Overrides/TradeRouteOverview.lua</File>
+    <File md5="186C0728471859ADE6A105BAC8B08BE3" import="1">Core Files/Overrides/TradeRouteOverview.xml</File>
     <File md5="410809A384298F8335B1E4F1C5FC22F3" import="1">Maps/DLC_SP_Maps/Amazon.lua</File>
     <File md5="410809A384298F8335B1E4F1C5FC22F3" import="1">Maps/DLC_SP_Maps/ContinentsPlus.lua</File>
     <File md5="5629667BEDC8304DB0F6D6D8FCB84588" import="1">Maps/DLC_SP_Maps/Donut.lua</File>

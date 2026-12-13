@@ -110,6 +110,8 @@ public:
 	bool IsCorporationsEnabled() const;
 	void changeCorporationsEnabledCount(int iChange);
 
+	bool IsInstantTradeRecall() const;
+
 	int getAliveCount() const;
 	void changeAliveCount(int iChange);
 

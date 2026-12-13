@@ -71,6 +71,7 @@ CvTechEntry::CvTechEntry(void):
 	m_bBombardIndirect(false),
 	m_ppiTechYieldChanges(NULL),
 	m_bCorporationsEnabled(false),
+	m_bInstantTradeRecall(false),
 	m_iEurekaPerMillion(0),
 	m_bVassalageTradingAllowed(false),
 	m_pabFreePromotion(NULL)
@@ -140,6 +141,7 @@ bool CvTechEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 	m_iExtraBombardRange = kResults.GetInt("ExtraBombardRange");
 	m_bBombardIndirect = kResults.GetBool("BombardIndirect");
 	m_bCorporationsEnabled = kResults.GetBool("CorporationsEnabled");
+	m_bInstantTradeRecall = kResults.GetBool("InstantTradeRecall");
 	m_iEurekaPerMillion = kResults.GetInt("EurekaPerMillion");
 
 	//References
@@ -581,6 +583,12 @@ bool CvTechEntry::IsBombardIndirect() const
 bool CvTechEntry::IsCorporationsEnabled() const
 {
 	return m_bCorporationsEnabled;
+}
+
+/// Can international trade routes be recalled immediately, as if they are internal?
+bool CvTechEntry::IsInstantTradeRecall() const
+{
+	return m_bInstantTradeRecall;
 }
 
 int CvTechEntry::GetEurekaPerMillion() const

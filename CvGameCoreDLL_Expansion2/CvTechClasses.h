@@ -102,6 +102,7 @@ public:
 	int GetExtraBombardRange() const;
 	bool IsBombardIndirect() const;
 	bool IsCorporationsEnabled() const;
+	bool IsInstantTradeRecall() const;
 	int GetEurekaPerMillion() const;
 
 private:
@@ -165,6 +166,7 @@ private:
 	int m_iExtraBombardRange;
 	bool m_bBombardIndirect;
 	bool m_bCorporationsEnabled;
+	bool m_bInstantTradeRecall;
 	int m_iEurekaPerMillion;
 	bool m_bVassalageTradingAllowed;
 };

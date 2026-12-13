@@ -17,6 +17,7 @@
 #include "../CvMinorCivAI.h"
 #include "../CvPlayerAI.h"
 #include "../CvUnitCombat.h"
+#include "../CvDllNetMessageExt.h"
 
 #pragma warning(disable:4800 ) //forcing value to bool 'true' or 'false'
 
@@ -274,6 +275,7 @@ void CvLuaUnit::PushMethods(lua_State* L, int t)
 	Method(IsRecalledTrader);
 	Method(RecallTrader);
 	Method(EndTrader);
+	Method(SendRecallTrader);
 
 	Method(GetBaseRangedCombatStrength);
 	Method(SetBaseRangedCombatStrength);
@@ -3275,6 +3277,18 @@ int CvLuaUnit::lEndTrader(lua_State* L)
 			pkTrades->EndTradeRoute(iRouteIndex);
 		}
 	}
+
+	return 0;
+}
+
+//------------------------------------------------------------------------------
+// Multiplayer safe recall for use by the UI. RecallTrader and EndTrader change the game state on the local machine only.
+int CvLuaUnit::lSendRecallTrader(lua_State* L)
+{
+	CvUnit* pkUnit = GetInstance(L);
+
+	if (pkUnit->isTrade() && pkUnit->getOwner() == GC.getGame().getActivePlayer())
+		NetMessageExt::Send::DoRecallTradeUnit(pkUnit->getOwner(), pkUnit->GetID());
 
 	return 0;
 }

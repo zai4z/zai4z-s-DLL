@@ -19,6 +19,7 @@ namespace NetMessageExt
 		void SetDisableAutomaticFaithPurchase(PlayerTypes ePlayer, bool bValue);
 		void DoApplyVassalTax(TeamTypes eMaster, PlayerTypes eVassal, int iPercent);
 		void DoLiberateVassal(TeamTypes eMaster, TeamTypes eVassal);
+		void DoRecallTradeUnit(PlayerTypes ePlayer, int iUnitID);
 		//void RefreshTradeRouteCache(PlayerTypes ePlayer);
 	}
 
@@ -32,6 +33,7 @@ namespace NetMessageExt
 		void SetDisableAutomaticFaithPurchase(PlayerTypes ePlayer, bool bValue);
 		void DoApplyVassalTax(TeamTypes eMaster, PlayerTypes eVassal, int iPercent);
 		void DoLiberateVassal(TeamTypes eMaster, TeamTypes eVassal);
+		void DoRecallTradeUnit(PlayerTypes ePlayer, int iUnitID);
 		//void RefreshTradeRouteCache(PlayerTypes ePlayer);
 	}
 }

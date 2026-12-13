@@ -385,6 +385,7 @@ local WriteAbilities = (function()
 		{ 'BridgeBuilding',                 'TXT_KEY_ABLTY_BRIDGE_STRING' },
 		{ 'MapVisible',                     'TXT_KEY_REVEALS_ENTIRE_MAP' },
 		{ 'InternationalTradeRoutesChange', 'TXT_KEY_ADDITIONAL_INTERNATIONAL_TRADE_ROUTE' },
+		{ 'InstantTradeRecall',             'TXT_KEY_ABLTY_INSTANT_TRADE_RECALL' },
 		FillAbilityTradeRouteRangeExtend,
 
 		{ 'InfluenceSpreadModifier', 'TXT_KEY_DOUBLE_TOURISM' },

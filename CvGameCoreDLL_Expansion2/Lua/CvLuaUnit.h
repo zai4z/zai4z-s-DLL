@@ -269,6 +269,7 @@ protected:
 	LUAAPIEXTN(IsRecalledTrader, bool);
 	LUAAPIEXTN(RecallTrader, void, bImmediate);
 	LUAAPIEXTN(EndTrader, void);
+	LUAAPIEXTN(SendRecallTrader, void);
 
 	static int lGetBaseRangedCombatStrength(lua_State* L);
 	LUAAPIEXTN(SetBaseRangedCombatStrength, void, int);
