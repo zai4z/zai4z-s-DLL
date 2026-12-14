@@ -5127,6 +5127,12 @@ bool CvUnit::canMoveInto(const CvPlot& plot, int iMoveFlags) const
 			{
 				return false;
 			}
+
+			//stored missiles can stay where they are even if there is an enemy unit on top of them
+			if (at(plot.getX(), plot.getY()) && IsInMissileStorage())
+			{
+				return true;
+			}
 		}
 	}
 	else
@@ -5223,7 +5229,7 @@ bool CvUnit::canMoveInto(const CvPlot& plot, int iMoveFlags) const
 				{
 					CvUnit* loopUnit = plot.getUnitByIndex(iUnitLoop);
 
-					if(loopUnit && !loopUnit->isDelayedDeath() && GET_TEAM(getTeam()).isAtWar(loopUnit->getTeam()))
+					if(loopUnit && !loopUnit->isDelayedDeath() && !loopUnit->IsInMissileStorage() && GET_TEAM(getTeam()).isAtWar(loopUnit->getTeam()))
 					{
 						bEnemyUnitPresent = true;
 						if(!loopUnit->IsDead() && loopUnit->isInCombat())
@@ -5587,6 +5593,21 @@ bool CvUnit::EmergencyRebase()
 		if (canRebaseAt(pLoopUnit->getX(), pLoopUnit->getY(), true) && HomelandAIHelpers::ScoreAirBase(pLoopUnit->plot(), getOwner(), true, GetRange()) > 0)
 		{
 			rebase(pLoopUnit->getX(), pLoopUnit->getY(), true);
+			return true;
+		}
+	}
+
+	// last resort, try our improvements
+	const PlotIndexContainer& vPlots = GET_PLAYER(getOwner()).GetPlots();
+	for (PlotIndexContainer::const_iterator it = vPlots.begin(); it != vPlots.end(); ++it)
+	{
+		CvPlot* pLoopPlot = GC.getMap().plotByIndexUnchecked(*it);
+		if (!CanUseAirBaseImprovement(pLoopPlot))
+			continue;
+
+		if (canRebaseAt(pLoopPlot->getX(), pLoopPlot->getY(), true) && HomelandAIHelpers::ScoreAirBase(pLoopPlot, getOwner(), true, GetRange()) > 0)
+		{
+			rebase(pLoopPlot->getX(), pLoopPlot->getY(), true);
 			return true;
 		}
 	}
@@ -8335,7 +8356,7 @@ bool CvUnit::canAirlift(const CvPlot* pPlot) const
 	return (getAirliftFromPlot(pPlot) != NULL);
 }
 
-const CvPlot* CvUnit::getAirliftToPlot(const CvPlot* pPlot, bool bIncludeCities) const
+const CvPlot* CvUnit::getAirliftToPlot(const CvPlot* pPlot) const
 {
 	if (MOD_EVENTS_AIRLIFT)
 	{
@@ -8355,9 +8376,6 @@ const CvPlot* CvUnit::getAirliftToPlot(const CvPlot* pPlot, bool bIncludeCities)
 			return pPlot;
 		}
 	}
-
-	if (!bIncludeCities)
-		return NULL;
 
 	CvCity* pEndCity = pPlot->getPlotCity();
 	if (pEndCity == NULL)
@@ -8470,7 +8488,7 @@ bool CvUnit::canAirliftAt(const CvPlot* pPlot, int iX, int iY) const
 		return false;
 	}
 
-	const CvPlot* pToPlot = getAirliftToPlot(pTargetPlot, pFromPlot->isCity());
+	const CvPlot* pToPlot = getAirliftToPlot(pTargetPlot);
 	if(pToPlot == NULL)
 		return false;
 
@@ -10057,6 +10075,24 @@ bool CvUnit::canRebase(bool bIgnoreMovementPoints) const
 	return true;
 }
 
+/// Does this plot have a working improvement which can hold this kind of air unit? Ignores range, capacity and enemies
+bool CvUnit::CanUseAirBaseImprovement(const CvPlot* pPlot) const
+{
+	if (!pPlot || getDomainType() != DOMAIN_AIR)
+		return false;
+
+	if (pPlot->getImprovementType() == NO_IMPROVEMENT || pPlot->IsImprovementPillaged() || !pPlot->IsFriendlyTerritory(getOwner()))
+		return false;
+
+	const CvImprovementEntry* pkEntry = GC.getImprovementInfo(pPlot->getImprovementType());
+	if (!pkEntry || !pkEntry->IsAllowsRebaseTo())
+		return false;
+
+	// Missile storage only takes missiles, all other improvements take anything but missiles
+	const bool bIsMissile = getSpecialUnitType() == (SpecialUnitTypes)GC.getInfoTypeForString("SPECIALUNIT_MISSILE");
+	return bIsMissile == pkEntry->IsMissileStorage();
+}
+
 int CvUnit::getRebaseRange() const
 {
 	if (canRebase())
@@ -10160,19 +10196,24 @@ bool CvUnit::canRebaseAt(int iXDest, int iYDest, bool bIgnoreMovementPoints) con
 	// No City or Unit at the target to rebase to
 	if(!bCityToRebase && !bUnitToRebase)
 	{
+		// Missiles which are already in storage don't care about enemy units in the tile, but no new ones can arrive
+		const bool bIgnoreEnemies = plot() == pToPlot && IsInMissileStorage();
+
 		// Is there a friendly improvement that AllowsRebaseTo
-		ImprovementTypes eImprovement = pToPlot->getImprovementType();
-		if (eImprovement != NO_IMPROVEMENT)
+		if (CanUseAirBaseImprovement(pToPlot) && (bIgnoreEnemies || !pToPlot->isVisibleEnemyUnit(getOwner())))
 		{
-			CvImprovementEntry *pkEntry = GC.getImprovementInfo(eImprovement);
-			if (pkEntry && pkEntry->IsAllowsRebaseTo() && !pToPlot->IsImprovementPillaged() && pToPlot->IsFriendlyTerritory(getOwner()) && !pToPlot->isVisibleEnemyUnit(getOwner()))
-			{
-				// Check the loading limit for this improvement
-				if (pToPlot->countNumAirUnits(getTeam()) < (/*3 in CP, 1 in VP*/ GD_INT_GET(BASE_CITY_AIR_STACKING) / 2))
-				{
-					return true;
-				}
-			}
+			int iUnitsThere = pToPlot->countNumAirUnits(getTeam());
+			//don't count ourselves!
+			if (plot() == pToPlot)
+				iUnitsThere -= getUnitInfo().GetAirUnitCap();
+
+			// Check the loading limit for this improvement, missile storage holds twice as many
+			int iMaxUnits = /*6 in CP, 2 in VP*/ GD_INT_GET(BASE_CITY_AIR_STACKING);
+			if (GC.getImprovementInfo(pToPlot->getImprovementType())->IsMissileStorage())
+				iMaxUnits *= 2;
+
+			if (iUnitsThere < iMaxUnits)
+				return true;
 		}
 
 		if (MOD_EVENTS_REBASE)
@@ -10366,6 +10407,11 @@ bool CvUnit::canPillage(const CvPlot* pPlot) const
 		if (pPlot->getImprovementType() != NO_IMPROVEMENT)
 		{
 			CvImprovementEntry* pImprovementInfo = GC.getImprovementInfo(pPlot->getImprovementType());
+			if (pImprovementInfo->IsNoPillage())
+			{
+				return false;
+			}
+
 			if (pImprovementInfo->IsPermanent())
 			{
 				return MOD_BALANCE_PILLAGE_PERMANENT_IMPROVEMENTS;
@@ -15933,7 +15979,30 @@ bool CvUnit::canCoexistWithEnemyUnit(TeamTypes eTeam) const
 	if(isInvisible(eTeam, false))
 		return true;
 
+	// Stored missiles are not affected by enemy units entering the tile
+	if (IsInMissileStorage())
+		return true;
+
 	return false;
+}
+
+//	--------------------------------------------------------------------------------
+/// Is this a missile based on an intact improvement with MissileStorage?
+bool CvUnit::IsInMissileStorage() const
+{
+	VALIDATE_OBJECT();
+	if (getDomainType() != DOMAIN_AIR || isCargo())
+		return false;
+
+	const CvPlot* pPlot = plot();
+	if (!pPlot || pPlot->getImprovementType() == NO_IMPROVEMENT || pPlot->IsImprovementPillaged())
+		return false;
+
+	const CvImprovementEntry* pkEntry = GC.getImprovementInfo(pPlot->getImprovementType());
+	if (!pkEntry || !pkEntry->IsAllowsRebaseTo() || !pkEntry->IsMissileStorage())
+		return false;
+
+	return getSpecialUnitType() == (SpecialUnitTypes)GC.getInfoTypeForString("SPECIALUNIT_MISSILE");
 }
 
 //	--------------------------------------------------------------------------------

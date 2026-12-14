@@ -3236,6 +3236,73 @@ static Likelyhood GetPlotTheftLikelyhood(const CvPlayer* pPlayer, const CvPlot* 
 	}
 }
 
+/// Is this a good place for a new improvement which can hold air units (AllowsRebaseTo)?
+static bool IsGoodPlotForAirBaseImprovement(const CvPlayer* pPlayer, const CvPlot* pPlot, BuildTypes eBuild)
+{
+	if (pPlot->getOwner() != pPlayer->GetID())
+		return false;
+
+	// Don't plan ahead for this
+	TechTypes eRequiredTech = (TechTypes)GC.getBuildInfo(eBuild)->getTechPrereq();
+	if (eRequiredTech != NO_TECH && !GET_TEAM(pPlayer->getTeam()).GetTeamTechs()->HasTech(eRequiredTech))
+		return false;
+
+	// Don't waste valuable resources
+	ResourceTypes eResource = pPlot->getResourceType(pPlayer->getTeam());
+	if (eResource != NO_RESOURCE)
+	{
+		if (eResource == (ResourceTypes)GD_INT_GET(ARTIFACT_RESOURCE) || eResource == (ResourceTypes)GD_INT_GET(HIDDEN_ARTIFACT_RESOURCE))
+			return false;
+
+		ResourceUsageTypes eUsage = GC.getResourceInfo(eResource)->getResourceUsage();
+		if (eUsage == RESOURCEUSAGE_STRATEGIC || eUsage == RESOURCEUSAGE_LUXURY)
+			return false;
+	}
+
+	// Don't replace great person improvements, landmarks or other air bases
+	if (pPlot->getImprovementType() != NO_IMPROVEMENT)
+	{
+		static const ImprovementTypes eLandmark = (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_LANDMARK");
+		const CvImprovementEntry* pkOldImprovement = GC.getImprovementInfo(pPlot->getImprovementType());
+		if (pPlot->getImprovementType() == eLandmark || pkOldImprovement->IsCreatedByGreatPerson() || pkOldImprovement->IsAllowsRebaseTo())
+			return false;
+	}
+
+	// Must be at least 4 tiles away from our cities
+	for (int iI = 0; iI < RING3_PLOTS; iI++)
+	{
+		const CvPlot* pLoopPlot = iterateRingPlots(pPlot, iI);
+		if (pLoopPlot && pLoopPlot->isCity() && pLoopPlot->getOwner() == pPlayer->GetID())
+			return false;
+	}
+
+	return true;
+}
+
+/// How much do we want an improvement which can hold air units (AllowsRebaseTo)?
+static int GetAirBaseImprovementValue(const CvPlayer* pPlayer, ImprovementTypes eImprovement)
+{
+	// Try to get a mix of the different types (e.g. airbases and missile silos)
+	int iNumOwned = 0;
+	const PlotIndexContainer& vPlots = pPlayer->GetPlots();
+	for (PlotIndexContainer::const_iterator it = vPlots.begin(); it != vPlots.end(); ++it)
+	{
+		if (GC.getMap().plotByIndexUnchecked(*it)->getImprovementType() == eImprovement)
+			iNumOwned++;
+	}
+
+	// Small tie breaker, because no-two-adjacent improvements with the same score in the same plot rule each other out
+	int iTypeIndex = 0;
+	for (int iI = 0; iI < (int)eImprovement; iI++)
+	{
+		CvImprovementEntry* pkLoopImprovement = GC.getImprovementInfo((ImprovementTypes)iI);
+		if (pkLoopImprovement && pkLoopImprovement->IsAllowsRebaseTo())
+			iTypeIndex++;
+	}
+
+	return 2000 - min(iNumOwned, 10) * 50 - iTypeIndex;
+}
+
 pair<int,int> CvBuilderTaskingAI::ScorePlotBuild(CvPlot* pPlot, ImprovementTypes eImprovement, BuildTypes eBuild, const SBuilderState& sState)
 {
 	const CvBuildInfo* pkBuildInfo = eBuild != NO_BUILD ? GC.getBuildInfo(eBuild) : NULL;
@@ -3288,6 +3355,17 @@ pair<int,int> CvBuilderTaskingAI::ScorePlotBuild(CvPlot* pPlot, ImprovementTypes
 
 	if (pOwningCity && pOwningCity->IsRazing())
 		return make_pair(-1, 0);
+
+	// Improvements which can hold air units. Very valuable, but only in the right place. Existing ones should be kept (or repaired)
+	if (pkImprovementInfo && pkImprovementInfo->IsAllowsRebaseTo())
+	{
+		if (!bIsBuild || bIsRepair)
+			iSecondaryScore += 2000;
+		else if (IsGoodPlotForAirBaseImprovement(m_pPlayer, pPlot, eBuild))
+			iSecondaryScore += GetAirBaseImprovementValue(m_pPlayer, eImprovement);
+		else
+			return make_pair(-1, 0);
+	}
 
 	// Give a small bonus for claiming tiles
 	if (bIsTileClaim && pPlot->getOwner() != m_pPlayer->GetID())

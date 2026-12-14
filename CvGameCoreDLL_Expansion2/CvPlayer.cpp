@@ -17993,7 +17993,7 @@ void CvPlayer::DoYieldsFromKill(CvUnit* pAttackingUnit, CvUnit* pDefendingUnit, 
 		if (pPlot && IsAtWarWith(pPlot->getOwner()) && !pPlot->isCity() && pPlot->getImprovementType() != NO_IMPROVEMENT && !pPlot->IsImprovementPillaged())
 		{
 			CvImprovementEntry* pImprovementInfo = GC.getImprovementInfo(pPlot->getImprovementType());
-			if (pImprovementInfo->IsNoFollowUp())
+			if (pImprovementInfo->IsNoFollowUp() && !pImprovementInfo->IsNoPillage())
 			{
 				pPlot->SetImprovementPillaged(true, false);
 			}

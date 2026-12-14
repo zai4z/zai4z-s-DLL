@@ -5804,6 +5804,23 @@ void CvHomelandAI::ExecuteAircraftMoves()
 		scoreLookup[pTarget->GetPlotIndex()] = iScore;
 	}
 
+	//check our improvements which can hold air units
+	const PlotIndexContainer& vOwnedPlots = m_pPlayer->GetPlots();
+	for (PlotIndexContainer::const_iterator it = vOwnedPlots.begin(); it != vOwnedPlots.end(); ++it)
+	{
+		CvPlot* pLoopPlot = GC.getMap().plotByIndexUnchecked(*it);
+		if (pLoopPlot->getImprovementType() == NO_IMPROVEMENT || pLoopPlot->IsImprovementPillaged())
+			continue;
+
+		CvImprovementEntry* pkImprovementInfo = GC.getImprovementInfo(pLoopPlot->getImprovementType());
+		if (!pkImprovementInfo || !pkImprovementInfo->IsAllowsRebaseTo())
+			continue;
+
+		int iScore = HomelandAIHelpers::ScoreAirBase(pLoopPlot, m_pPlayer->GetID(), false, iAssumedRange);
+		vPotentialBases.push_back( SPlotWithScore( pLoopPlot, iScore ) );
+		scoreLookup[pLoopPlot->GetPlotIndex()] = iScore;
+	}
+
 	//then decide what to do with our units
 	//combat-ready units want to go to the hotspots
 	//healing units want to go to the backwaters
@@ -5843,7 +5860,9 @@ void CvHomelandAI::ExecuteAircraftMoves()
 		CvUnit* pUnit = vHealingUnits[i];
 
 		//do we need to move (to make space for combat ready units ...)
-		if (scoreLookup[pUnit->plot()->GetPlotIndex()]>0)
+		//also leave improvements which are not safe anymore
+		const bool bInImprovement = !pUnit->plot()->isCity() && !pUnit->isCargo();
+		if (bInImprovement || scoreLookup[pUnit->plot()->GetPlotIndex()]>0)
 		{
 			CvPlot* pNewBase = NULL;
 
@@ -5935,7 +5954,8 @@ void CvHomelandAI::ExecuteAircraftMoves()
 				continue;
 
 			//make sure the unit fits the destination (ie missile to cruiser, fighter to carrier)
-			if (!pUnit->canRebase() || !pUnit->canLoad(*(it->pPlot)))
+			const bool bImprovement = pUnit->CanUseAirBaseImprovement(it->pPlot);
+			if (!pUnit->canRebase() || !(bImprovement || pUnit->canLoad(*(it->pPlot))))
 				continue;
 
 			//apparently we're already in the best possible base?
@@ -5955,7 +5975,7 @@ void CvHomelandAI::ExecuteAircraftMoves()
 				pNewBase = it->pPlot;
 				break;
 			}
-			else
+			else if (!bImprovement) //the pathfinder only knows cities and carriers
 			{
 				//need to use the pathfinder
 				SPathFinderUserData data(pUnit, 0, 6);
@@ -7046,6 +7066,10 @@ bool HomelandAIHelpers::IsGoodUnitMix(CvPlot* pBasePlot, CvUnit* pUnit)
 	if (!pBasePlot)
 		return false;
 
+	// Missile storage only holds missiles, so there is nothing to mix
+	if (pBasePlot->getImprovementType() != NO_IMPROVEMENT && pUnit->CanUseAirBaseImprovement(pBasePlot) && GC.getImprovementInfo(pBasePlot->getImprovementType())->IsMissileStorage())
+		return true;
+
 	int iOffensive = 0;
 	int iDefensive = 0;
 
@@ -7097,6 +7121,8 @@ int HomelandAIHelpers::ScoreAirBase(CvPlot* pBasePlot, PlayerTypes ePlayer, bool
 
 	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
 
+	CvImprovementEntry* pkImprovementInfo = pBasePlot->getImprovementType() != NO_IMPROVEMENT ? GC.getImprovementInfo(pBasePlot->getImprovementType()) : NULL;
+
 	int iBaseScore = 1;
 	if (pBasePlot->isCity())
 	{
@@ -7121,6 +7147,45 @@ int HomelandAIHelpers::ScoreAirBase(CvPlot* pBasePlot, PlayerTypes ePlayer, bool
 		iBaseScore += pLandZone ? pLandZone->GetBorderScore(NO_DOMAIN) : 0;
 		CvTacticalDominanceZone* pWaterZone = pTactMap->GetZoneByCity(pCity,true);
 		iBaseScore += pWaterZone ? pWaterZone->GetBorderScore(NO_DOMAIN) : 0;
+	}
+	else if (pkImprovementInfo && pkImprovementInfo->IsAllowsRebaseTo())
+	{
+		if (pBasePlot->IsImprovementPillaged())
+			return -1;
+
+		CvCity* pOwningCity = pBasePlot->getOwningCity();
+
+		//if the city falls we lose the improvement as well
+		if (pOwningCity && pOwningCity->isInDangerOfFalling() && !bDesperate)
+			return -1;
+
+		if (pkImprovementInfo->IsMissileStorage())
+		{
+			//enemy units cannot hurt stored missiles. prefer storage over an equally good city to keep the city slots free
+			iBaseScore++;
+		}
+		else if (!bDesperate)
+		{
+			//aircraft are lost if an enemy unit enters the plot
+			CvUnit* pDefender = pBasePlot->getBestDefender(ePlayer);
+			if (pDefender)
+			{
+				if (pDefender->isProjectedToDieNextTurn())
+					return -1;
+			}
+			else if (!kPlayer.GetPossibleAttackers(*pBasePlot, kPlayer.getTeam()).empty())
+				return -1;
+		}
+
+		//same as for the city which owns the plot
+		if (pOwningCity && pOwningCity->getOwner() == ePlayer)
+		{
+			CvTacticalAnalysisMap* pTactMap = kPlayer.GetTacticalAI()->GetTacticalAnalysisMap();
+			CvTacticalDominanceZone* pLandZone = pTactMap->GetZoneByCity(pOwningCity,false);
+			iBaseScore += pLandZone ? pLandZone->GetBorderScore(NO_DOMAIN) : 0;
+			CvTacticalDominanceZone* pWaterZone = pTactMap->GetZoneByCity(pOwningCity,true);
+			iBaseScore += pWaterZone ? pWaterZone->GetBorderScore(NO_DOMAIN) : 0;
+		}
 	}
 	else //carrier outside of city
 	{

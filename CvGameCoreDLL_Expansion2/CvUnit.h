@@ -415,7 +415,7 @@ public:
 	int GetDanger(const CvPlot* pAtPlot, const UnitIdContainer& unitsToIgnore, int iExtraDamage) const;
 
 	const CvPlot* getAirliftFromPlot(const CvPlot* pPlot) const;
-	const CvPlot* getAirliftToPlot(const CvPlot* pPlot, bool bIncludeCities) const;
+	const CvPlot* getAirliftToPlot(const CvPlot* pPlot) const;
 
 	bool canAirlift(const CvPlot* pPlot) const;
 	bool canAirliftAt(const CvPlot* pPlot, int iX, int iY) const;
@@ -471,6 +471,7 @@ public:
 
 	int getRebaseRange() const;
 	bool canRebase(bool bIgnoreMovementPoints = false) const;
+	bool CanUseAirBaseImprovement(const CvPlot* pPlot) const;
 	bool canRebaseAt(int iXDest, int iYDest, bool bIgnoreMovementPoints = false) const;
 	bool rebase(int iX, int iY, bool bForced = false);
 
@@ -665,6 +666,7 @@ public:
 	bool isGivesPolicies() const;
 	bool isBlastTourism() const;
 	bool canCoexistWithEnemyUnit(TeamTypes eTeam) const;
+	bool IsInMissileStorage() const;
 
 	bool isMustSetUpToRangedAttack() const;
 	int getMustSetUpToRangedAttackCount() const;

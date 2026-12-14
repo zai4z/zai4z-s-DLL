@@ -96,6 +96,7 @@ CvImprovementEntry::CvImprovementEntry(void):
 	m_iImprovementPillage(NO_IMPROVEMENT),
 	m_iImprovementUpgrade(NO_IMPROVEMENT),
 	m_bAllowsRebaseTo(false),
+	m_bMissileStorage(false),
 	m_bAllowsAirliftFrom(false),
 	m_bAllowsAirliftTo(false),
 	m_bBlockTileSteal(false),
@@ -128,6 +129,7 @@ CvImprovementEntry::CvImprovementEntry(void):
 	m_bBarbarianCamp(false),
 	m_bGoody(false),
 	m_bPermanent(false),
+	m_bNoPillage(false),
 	m_bOutsideBorders(false),
 	m_bInAdjacentFriendly(false),
 	m_bIgnoreOwnership(false),
@@ -275,6 +277,7 @@ bool CvImprovementEntry::CacheResults(Database::Results& kResults, CvDatabaseUti
 	m_iAdditionalUnits = kResults.GetInt("AdditionalUnits");
 #endif
 	m_bAllowsRebaseTo = kResults.GetBool("AllowsRebaseTo");
+	m_bMissileStorage = kResults.GetBool("MissileStorage");
 	m_bAllowsAirliftFrom = kResults.GetBool("AllowsAirliftFrom");
 	m_bAllowsAirliftTo = kResults.GetBool("AllowsAirliftTo");
 	m_bBlockTileSteal = kResults.GetBool("BlockTileSteal");
@@ -308,6 +311,7 @@ bool CvImprovementEntry::CacheResults(Database::Results& kResults, CvDatabaseUti
 	m_bBarbarianCamp = kResults.GetBool("BarbarianCamp");
 	m_bGoody = kResults.GetBool("Goody");
 	m_bPermanent = kResults.GetBool("Permanent");
+	m_bNoPillage = kResults.GetBool("NoPillage");
 	m_iTilesPerGoody = kResults.GetInt("TilesPerGoody");
 	m_iFeatureGrowthProbability = kResults.GetInt("FeatureGrowth");
 	m_iUpgradeTime = kResults.GetInt("UpgradeTime");
@@ -1134,6 +1138,12 @@ bool CvImprovementEntry::IsAllowsRebaseTo() const
 	return m_bAllowsRebaseTo;
 }
 
+/// If this improvement allows rebasing, is it for missiles only? (otherwise missiles are not allowed)
+bool CvImprovementEntry::IsMissileStorage() const
+{
+	return m_bMissileStorage;
+}
+
 bool CvImprovementEntry::IsAllowsAirliftFrom() const
 {
 	return m_bAllowsAirliftFrom;
@@ -1321,6 +1331,12 @@ bool CvImprovementEntry::IsGoody() const
 bool CvImprovementEntry::IsPermanent() const
 {
 	return m_bPermanent;
+}
+
+/// Is this immune to being pillaged by units and nukes? (unlike permanent improvements it can be replaced)
+bool CvImprovementEntry::IsNoPillage() const
+{
+	return m_bNoPillage;
 }
 
 /// Does this improvement need to be built outside of a civ's borders?

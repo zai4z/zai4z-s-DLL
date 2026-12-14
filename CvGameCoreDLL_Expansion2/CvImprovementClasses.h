@@ -102,6 +102,7 @@ public:
 	bool IsNoFollowUp() const;
 
 	bool IsAllowsRebaseTo() const;
+	bool IsMissileStorage() const;
 	bool IsAllowsAirliftFrom() const;
 	bool IsAllowsAirliftTo() const;
 
@@ -136,6 +137,7 @@ public:
 	bool IsBarbarianCamp() const;
 	bool IsGoody() const;
 	bool IsPermanent() const;
+	bool IsNoPillage() const;
 	bool IsOutsideBorders() const;
 	bool IsInAdjacentFriendly() const;
 	bool IsIgnoreOwnership() const;
@@ -281,6 +283,7 @@ protected:
 	bool m_bNoFollowUp;
 
 	bool m_bAllowsRebaseTo;
+	bool m_bMissileStorage;
 	bool m_bAllowsAirliftFrom;
 	bool m_bAllowsAirliftTo;
 
@@ -315,6 +318,7 @@ protected:
 	bool m_bBarbarianCamp;
 	bool m_bGoody;
 	bool m_bPermanent;
+	bool m_bNoPillage;
 	bool m_bOutsideBorders;
 	bool m_bInAdjacentFriendly;
 	bool m_bIgnoreOwnership;

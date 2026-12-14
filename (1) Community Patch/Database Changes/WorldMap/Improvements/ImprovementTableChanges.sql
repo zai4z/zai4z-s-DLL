@@ -92,9 +92,17 @@ ALTER TABLE Improvements ADD MountainsMakesValid integer DEFAULT 0;
 ALTER TABLE Improvements ADD MakesPassable integer DEFAULT 0;
 
 -- GLOBAL_RELOCATION (integrated)
-ALTER TABLE Improvements ADD AllowsRebaseTo integer DEFAULT 0;
-ALTER TABLE Improvements ADD AllowsAirliftFrom integer DEFAULT 0;
-ALTER TABLE Improvements ADD AllowsAirliftTo integer DEFAULT 0;
+ALTER TABLE Improvements ADD AllowsRebaseTo boolean DEFAULT 0;
+ALTER TABLE Improvements ADD AllowsAirliftFrom boolean DEFAULT 0;
+ALTER TABLE Improvements ADD AllowsAirliftTo boolean DEFAULT 0;
+
+-- Improvement only stores missiles (units with Special = SPECIALUNIT_MISSILE). Requires AllowsRebaseTo
+-- Improvements with AllowsRebaseTo but without this accept all aircraft except missiles
+-- Missiles are immune to enemy units moving onto this tile
+ALTER TABLE Improvements ADD MissileStorage boolean DEFAULT 0;
+
+-- Improvement cannot be pillaged by units or nukes. Unlike Permanent, it can still be replaced by another improvement
+ALTER TABLE Improvements ADD NoPillage boolean DEFAULT 0;
 
 -- Improvement requires a resource in the tile to be buildable
 ALTER TABLE Improvements ADD RequiresResource boolean DEFAULT 0;

@@ -5268,10 +5268,16 @@ bool CvTacticalAI::ShouldRebase(CvUnit* pUnit) const
 	else
 	{
 		CvUnit *pCarrier = pUnit->getTransportUnit();
-		if (pCarrier && pCarrier->isProjectedToDieNextTurn())
-			return true;
+		if (pCarrier)
+		{
+			if (pCarrier->isProjectedToDieNextTurn())
+				return true;
 
-		if (pUnit->shouldHeal(true) && pCarrier->GetDanger(pUnitPlot)>0)
+			if (pUnit->shouldHeal(true) && pCarrier->GetDanger(pUnitPlot)>0)
+				return true;
+		}
+		// Not on a carrier, must be an improvement. Is it still safe?
+		else if (HomelandAIHelpers::ScoreAirBase(pUnitPlot, m_pPlayer->GetID(), false, pUnit->GetRange()) < 0)
 			return true;
 	}
 
