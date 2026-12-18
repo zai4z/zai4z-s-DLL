@@ -44,6 +44,8 @@ local tTreeIconOverrides = {
 	IMPROVEMENT_KASBAH           = 24,
 	IMPROVEMENT_FEITORIA         = 25,
 	IMPROVEMENT_CHATEAU          = 27,
+	IMPROVEMENT_AIRBASE          = 29,
+	IMPROVEMENT_MISSILE_SILO     = 30,
 };
 
 local tNukeModifierTextKeys = {

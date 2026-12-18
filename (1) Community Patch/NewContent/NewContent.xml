@@ -74,6 +74,19 @@
 		</Row>
 	</Unit_AITypes>
 
+	<Civilization_UnitClassOverrides>
+		<Row>
+			<CivilizationType>CIVILIZATION_BARBARIAN</CivilizationType>
+			<UnitClassType>UNITCLASS_MESSIAH</UnitClassType>
+			<UnitType/>
+		</Row>
+		<Row>
+			<CivilizationType>CIVILIZATION_MINOR</CivilizationType>
+			<UnitClassType>UNITCLASS_MESSIAH</UnitClassType>
+			<UnitType/>
+		</Row>
+	</Civilization_UnitClassOverrides>
+
 	<IconTextureAtlases>
 		<Row>
 			<Atlas>NEW_CONTENT_ATLAS</Atlas>
