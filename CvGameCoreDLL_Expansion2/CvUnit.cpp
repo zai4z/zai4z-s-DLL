@@ -4706,9 +4706,9 @@ bool CvUnit::canEnterTerrain(const CvPlot& enterPlot, int iMoveFlags) const
 
 	// Part 1 : Domain specific exclusions -----------------------------------------------
 
-	// Air can go anywhere - provided it's a city or a carrier
+	// Air can go anywhere - provided it's a city, a carrier or an improvement which can hold it
 	if (eDomain==DOMAIN_AIR)
-		return (enterPlot.isCity() && enterPlot.getPlotCity()->getOwner()==getOwner()) || canLoad(enterPlot);
+		return (enterPlot.isCity() && enterPlot.getPlotCity()->getOwner()==getOwner()) || canLoad(enterPlot) || CanUseAirBaseImprovement(&enterPlot);
 
 	// Immobile can go nowhere ... except where they are or cities
 	if (eDomain==DOMAIN_IMMOBILE || m_bImmobile)
