@@ -149,6 +149,7 @@ public:
 	bool IsAdjacentLake() const;
 	int GetGrantsVision() const;
 	bool IsNoTwoAdjacent() const;
+	bool IsCoastalAdjacent() const;
 	int GetXSameAdjacentMakesValid() const;
 	bool IsAdjacentLuxury() const;
 	bool IsAllowsWalkWater() const;
@@ -330,6 +331,7 @@ protected:
 	bool m_bAdjacentLake;
 	int m_iGrantsVision;
 	bool m_bNoTwoAdjacent;
+	bool m_bCoastalAdjacent;
 	int m_iXSameAdjacentMakesValid;
 	bool m_bAdjacentLuxury;
 	bool m_bAllowsWalkWater;

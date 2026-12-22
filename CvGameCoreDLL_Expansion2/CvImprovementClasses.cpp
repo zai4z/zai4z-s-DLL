@@ -143,6 +143,7 @@ CvImprovementEntry::CvImprovementEntry(void):
 	m_iMovesChange(0),
 	m_bRestoreMoves(false),
 	m_bNoTwoAdjacent(false),
+	m_bCoastalAdjacent(false),
 	m_iXSameAdjacentMakesValid(0),
 	m_bAdjacentLuxury(false),
 	m_bAllowsWalkWater(false),
@@ -344,6 +345,7 @@ bool CvImprovementEntry::CacheResults(Database::Results& kResults, CvDatabaseUti
 	m_iMovesChange = kResults.GetInt("MovesChange");
 	m_bRestoreMoves = kResults.GetBool("RestoreMoves");
 	m_bNoTwoAdjacent = kResults.GetBool("NoTwoAdjacent");
+	m_bCoastalAdjacent = kResults.GetBool("CoastalAdjacent");
 	m_iXSameAdjacentMakesValid = kResults.GetInt("XSameAdjacentMakesValid");
 	m_bAdjacentLuxury = kResults.GetBool("AdjacentLuxury");
 	m_bAllowsWalkWater = kResults.GetBool("AllowsWalkWater");
@@ -1385,6 +1387,12 @@ int CvImprovementEntry::GetGrantsVision() const
 bool CvImprovementEntry::IsNoTwoAdjacent() const
 {
 	return m_bNoTwoAdjacent;
+}
+
+/// Must this improvement be built next to water, without sharing an adjacent water tile with another one of the same type?
+bool CvImprovementEntry::IsCoastalAdjacent() const
+{
+	return m_bCoastalAdjacent;
 }
 
 int CvImprovementEntry::GetXSameAdjacentMakesValid() const

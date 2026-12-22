@@ -1512,6 +1512,37 @@ function TipHandler( control )
 					strDisabledString = strDisabledString .. Locale.ConvertTextKey("TXT_KEY_BUILD_BLOCKED_CANNOT_BE_ADJACENT", strImpRouteKey);
 				end
 			end
+
+			-- Trying to build something next to a water tile that another one is already next to?
+			if (pImprovement and pImprovement.CoastalAdjacent) then
+				local bSharesWater = false;
+
+				for loop, direction in ipairs(direction_types) do
+					local waterPlot = Map.PlotDirection(pPlot:GetX(), pPlot:GetY(), direction);
+					if (waterPlot ~= nil and waterPlot:IsWater()) then
+						for loop2, direction2 in ipairs(direction_types) do
+							local otherPlot = Map.PlotDirection(waterPlot:GetX(), waterPlot:GetY(), direction2);
+							if (otherPlot ~= nil and (otherPlot:GetX() ~= pPlot:GetX() or otherPlot:GetY() ~= pPlot:GetY())) then
+								if (otherPlot:GetImprovementType() == iImprovement or otherPlot:GetBuildProgress(iBuildID) > 0) then
+									bSharesWater = true;
+								end
+							end
+						end
+					end
+				end
+
+				if (bSharesWater) then
+					-- Add spacing for all entries after the first
+					if (bFirstEntry) then
+						bFirstEntry = false;
+					elseif (not bFirstEntry) then
+						strDisabledString = strDisabledString .. "[NEWLINE]";
+					end
+
+					strDisabledString = strDisabledString .. "[NEWLINE]";
+					strDisabledString = strDisabledString .. Locale.ConvertTextKey("TXT_KEY_BUILD_BLOCKED_SHARES_WATER", strImpRouteKey);
+				end
+			end
 			
 			-- Build blocked by a feature here?
 			if (pActivePlayer:IsBuildBlockedByFeature(iBuildID, iFeature)) then

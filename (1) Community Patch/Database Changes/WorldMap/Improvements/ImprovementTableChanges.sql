@@ -104,6 +104,10 @@ ALTER TABLE Improvements ADD MissileStorage boolean DEFAULT 0;
 -- Improvement cannot be pillaged by units or nukes. Unlike Permanent, it can still be replaced by another improvement
 ALTER TABLE Improvements ADD NoPillage boolean DEFAULT 0;
 
+-- Improvement must be built adjacent to a water tile (ocean, coast or lake)
+-- Two of these improvements can be adjacent, but they cannot both be adjacent to the same water tile
+ALTER TABLE Improvements ADD CoastalAdjacent boolean DEFAULT 0;
+
 -- Improvement requires a resource in the tile to be buildable
 ALTER TABLE Improvements ADD RequiresResource boolean DEFAULT 0;
 

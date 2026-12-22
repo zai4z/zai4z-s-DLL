@@ -3904,6 +3904,12 @@ void CvHomelandAI::ExecuteWorkerMoves()
 					}
 				}
 
+				// Prune directives to ensure we don't try to build two CoastalAdjacent improvements next to the same water plot
+				if (pkImprovementInfo && pkImprovementInfo->IsCoastalAdjacent() && eOtherDirective.m_eBuild == eDirective.m_eBuild && pOtherPlot->SharesAdjacentWaterPlot(pDirectivePlot))
+				{
+					continue;
+				}
+
 				// Reevaluating
 				if (eOtherImprovement != NO_IMPROVEMENT && bResourceStateChanged && !bDirectiveUpdated)
 				{

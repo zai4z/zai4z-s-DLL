@@ -171,6 +171,8 @@ public:
 	bool canHaveResource(ResourceTypes eResource, bool bIgnoreLatitude = false, bool bIgnoreCiv = false) const;
 	bool canHaveImprovement(ImprovementTypes eImprovement, PlayerTypes ePlayer = NO_PLAYER, bool bCheckAdjacency = false, bool bTestXAdjacent = false) const;
 	BuildTypes GetBuildTypeFromImprovement(ImprovementTypes eImprovement) const;
+	bool IsCoastalAdjacentSpacingValid(ImprovementTypes eImprovement, BuildTypes eBuild) const;
+	bool SharesAdjacentWaterPlot(const CvPlot* pOtherPlot) const;
 
 	bool CanSpawnResource(PlayerTypes ePlayer, bool bIgnoreTech = true, bool bIsLand=true) const;
 

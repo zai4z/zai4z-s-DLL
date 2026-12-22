@@ -2702,6 +2702,11 @@ bool CvPlot::canHaveImprovement(ImprovementTypes eImprovement, PlayerTypes ePlay
 		return false;
 	}
 
+	if (pkImprovementInfo->IsCoastalAdjacent() && !isAdjacentToWater())
+	{
+		return false;
+	}
+
 	if(pkImprovementInfo->IsCoastMakesValid() && (isWater() && !isLake()))
 	{
 		bValid = true;
@@ -2880,6 +2885,9 @@ bool CvPlot::canHaveImprovement(ImprovementTypes eImprovement, PlayerTypes ePlay
 	if (!bCheckAdjacency)
 		return true;
 
+	if (pkImprovementInfo->IsCoastalAdjacent() && !IsCoastalAdjacentSpacingValid(eImprovement, GetBuildTypeFromImprovement(eImprovement)))
+		return false;
+
 	bool bHasLuxuryRequirement = pkImprovementInfo->IsAdjacentLuxury();
 	bool bHasNoTwoAdjacencyRequirement = pkImprovementInfo->IsNoTwoAdjacent();
 	if (bHasLuxuryRequirement || bHasNoTwoAdjacencyRequirement)
@@ -2934,6 +2942,48 @@ bool CvPlot::canHaveImprovement(ImprovementTypes eImprovement, PlayerTypes ePlay
 	}
 
 	return true;
+}
+
+/// CoastalAdjacent: no other plot with this improvement (complete or partially built) may be adjacent to a water plot this plot is adjacent to
+bool CvPlot::IsCoastalAdjacentSpacingValid(ImprovementTypes eImprovement, BuildTypes eBuild) const
+{
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; ++iI)
+	{
+		CvPlot* pWaterPlot = plotDirection(getX(), getY(), ((DirectionTypes)iI));
+		if (!pWaterPlot || !pWaterPlot->isWater())
+			continue;
+
+		for (int iJ = 0; iJ < NUM_DIRECTION_TYPES; ++iJ)
+		{
+			CvPlot* pOtherPlot = plotDirection(pWaterPlot->getX(), pWaterPlot->getY(), ((DirectionTypes)iJ));
+			if (!pOtherPlot || pOtherPlot == this)
+				continue;
+
+			if (pOtherPlot->getImprovementType() == eImprovement)
+				return false;
+
+			if (eBuild != NO_BUILD && pOtherPlot->getBuildProgress(eBuild) > 0)
+				return false;
+		}
+	}
+
+	return true;
+}
+
+/// Is there a water plot adjacent to both this plot and the other plot?
+bool CvPlot::SharesAdjacentWaterPlot(const CvPlot* pOtherPlot) const
+{
+	if (!pOtherPlot || pOtherPlot == this)
+		return false;
+
+	for (int iI = 0; iI < NUM_DIRECTION_TYPES; ++iI)
+	{
+		CvPlot* pWaterPlot = plotDirection(getX(), getY(), ((DirectionTypes)iI));
+		if (pWaterPlot && pWaterPlot->isWater() && plotDistance(*pWaterPlot, *pOtherPlot) == 1)
+			return true;
+	}
+
+	return false;
 }
 
 BuildTypes CvPlot::GetBuildTypeFromImprovement(ImprovementTypes eImprovement) const
@@ -3089,6 +3139,12 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 				{
 					return false;
 				}
+			}
+
+			// Can't share an adjacent water plot with another one of the same type?
+			if (pkImprovement && pkImprovement->IsCoastalAdjacent() && !IsCoastalAdjacentSpacingValid(eImprovement, eBuild))
+			{
+				return false;
 			}
 
 			// Requirements on adjacent plots?
