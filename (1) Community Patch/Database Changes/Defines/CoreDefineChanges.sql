@@ -66,6 +66,8 @@ VALUES
 	('WAR_MINOR_PEACE_BLOCKED_TURNS', 2),
 -- Duration of delay between next gold gift to city state
 	('MINOR_GOLD_GIFT_DELAY_TURNS', 1),
+-- Higher divisor means less influence from gold gifts to city states (base 9.8, 13.07 is 25% less)
+	('GOLD_GIFT_FRIENDSHIP_DIVISOR', 13.07),
 -- City strength threshold used for Policy_YieldPerCityOverStrengthThreshold
 	('CITY_STRENGTH_THRESHOLD_FOR_BONUSES', 10),
 -- Number of turns a pledge of protection is blocked for after breaking it (scales with game speed)
