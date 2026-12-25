@@ -414,6 +414,8 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(GetExtraHappinessPerLuxury);
 	Method(GetHappinessFromReligion);
 	Method(GetHappinessFromNaturalWonders);
+	Method(GetHappinessFromImprovements);
+	Method(GetImprovementHappiness);
 	Method(GetHappinessFromLeagues);
 	Method(GetHappinessFromMilitaryUnits);
 
@@ -4656,6 +4658,20 @@ int CvLuaPlayer::lGetHappinessFromReligion(lua_State* L)
 int CvLuaPlayer::lGetHappinessFromNaturalWonders(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvPlayerAI::GetHappinessFromNaturalWonders);
+}
+
+//------------------------------------------------------------------------------
+//int GetHappinessFromImprovements() const;
+int CvLuaPlayer::lGetHappinessFromImprovements(lua_State* L)
+{
+	return BasicLuaMethod(L, &CvPlayerAI::GetHappinessFromImprovements);
+}
+
+//------------------------------------------------------------------------------
+//int GetImprovementHappiness(ImprovementTypes eImprovement) const;
+int CvLuaPlayer::lGetImprovementHappiness(lua_State* L)
+{
+	return BasicLuaMethod(L, &CvPlayerAI::GetImprovementHappiness);
 }
 
 //------------------------------------------------------------------------------

@@ -33,6 +33,9 @@ ALTER TABLE Improvements ADD ImprovementResourceQuantity integer DEFAULT 0;
 -- Improvement creates happiness for builder when finished.
 ALTER TABLE Improvements ADD HappinessOnConstruction integer DEFAULT 0;
 
+-- Happiness for the tile owner while the improvement is in their territory and not pillaged (does not need to be worked)
+ALTER TABLE Improvements ADD Happiness integer DEFAULT 0;
+
 -- Grants obsoletion tech to improvement (tie to build above for AI)
 ALTER TABLE Improvements ADD ObsoleteTech text REFERENCES Technologies (Type);
 

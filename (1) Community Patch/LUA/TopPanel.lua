@@ -670,6 +670,7 @@ function HappinessTipHandler( control )
 		local iTradeRouteHappiness = pPlayer:GetHappinessFromTradeRoutes();
 		local iReligionHappiness = pPlayer:GetHappinessFromReligion();
 		local iNaturalWonderHappiness = pPlayer:GetHappinessFromNaturalWonders();
+		local iImprovementHappiness = pPlayer:GetHappinessFromImprovements();
 		local iExtraHappinessPerCity = pPlayer:GetExtraHappinessPerCity() * pPlayer:GetNumCities();
 		local iMinorCivHappiness = pPlayer:GetHappinessFromMinorCivs();
 		local iLeagueHappiness = pPlayer:GetHappinessFromLeagues();
@@ -677,7 +678,7 @@ function HappinessTipHandler( control )
 		local iEventHappiness = pPlayer:GetEventHappiness();
 		--END
 	
-		local iHandicapHappiness = pPlayer:GetHappiness() - iPoliciesHappiness - iResourcesHappiness - iCityHappiness - iBuildingHappiness - iTradeRouteHappiness - iReligionHappiness - iNaturalWonderHappiness - iMinorCivHappiness - iExtraHappinessPerCity - iLeagueHappiness - iEventHappiness;
+		local iHandicapHappiness = pPlayer:GetHappiness() - iPoliciesHappiness - iResourcesHappiness - iCityHappiness - iBuildingHappiness - iTradeRouteHappiness - iReligionHappiness - iNaturalWonderHappiness - iImprovementHappiness - iMinorCivHappiness - iExtraHappinessPerCity - iLeagueHappiness - iEventHappiness;
 	
 		if (pPlayer:IsEmpireVeryUnhappy()) then
 		
@@ -694,7 +695,7 @@ function HappinessTipHandler( control )
 			strText = strText .. "[COLOR:255:60:60:255]" .. Locale.ConvertTextKey("TXT_KEY_TP_EMPIRE_UNHAPPY") .. "[/COLOR]";
 		end
 	
-		local iTotalHappiness = iPoliciesHappiness + iResourcesHappiness + iCityHappiness + iBuildingHappiness + iMinorCivHappiness + iHandicapHappiness + iTradeRouteHappiness + iReligionHappiness + iNaturalWonderHappiness + iExtraHappinessPerCity + iLeagueHappiness + iEventHappiness;
+		local iTotalHappiness = iPoliciesHappiness + iResourcesHappiness + iCityHappiness + iBuildingHappiness + iMinorCivHappiness + iHandicapHappiness + iTradeRouteHappiness + iReligionHappiness + iNaturalWonderHappiness + iImprovementHappiness + iExtraHappinessPerCity + iLeagueHappiness + iEventHappiness;
 	
 		strText = strText .. "[NEWLINE][NEWLINE]";
 		strText = strText .. "[COLOR:150:255:150:255]";
@@ -765,6 +766,10 @@ function HappinessTipHandler( control )
 		if (iNaturalWonderHappiness ~= 0) then
 			strText = strText .. "[NEWLINE]";
 			strText = strText .. "  [ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_TP_HAPPINESS_NATURAL_WONDERS", iNaturalWonderHappiness);
+		end
+		if (iImprovementHappiness ~= 0) then
+			strText = strText .. "[NEWLINE]";
+			strText = strText .. "  [ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_TP_HAPPINESS_IMPROVEMENTS", iImprovementHappiness);
 		end
 		if (iExtraHappinessPerCity ~= 0) then
 			strText = strText .. "[NEWLINE]";

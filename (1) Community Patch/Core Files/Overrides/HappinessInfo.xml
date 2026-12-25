@@ -96,6 +96,11 @@
 								<Label Offset="10,0" Font="TwCenMT18" Anchor="L,C" String="TXT_KEY_ADVISOR_DISCOVERED_NATURAL_WONDER_DISPLAY"/>
 								<Label Offset="10,0" Font="TwCenMT18" Anchor="R,C" ID="NaturalWondersValue"/>
 							</Box>
+							<!-- Improvements -->
+							<Box Size="270,24" Anchor="c,c" Color="0.0.0.0" ID="ImprovementsHappiness">
+								<Label Offset="10,0" Font="TwCenMT18" Anchor="L,C" String="TXT_KEY_HAPPINESS_IMPROVEMENTS"/>
+								<Label Offset="10,0" Font="TwCenMT18" Anchor="R,C" ID="ImprovementsHappinessValue"/>
+							</Box>
 							<!-- FreeCityHappiness -->
 							<Box Size="270,24" Anchor="c,c" Color="0.0.0.0" ID="FreeCityHappiness">
 								<Label Offset="10,0" Font="TwCenMT18" Anchor="L,C" String="TXT_KEY_FREE_HAPP_PER_CITY"/>

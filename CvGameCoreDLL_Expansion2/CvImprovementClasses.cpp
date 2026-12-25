@@ -84,6 +84,7 @@ CvImprovementEntry::CvImprovementEntry(void):
 	m_iLuxuryCopiesSiphonedFromMinor(0),
 	m_iImprovementLeagueVotes(0),
 	m_iHappinessOnConstruction(0),
+	m_iHappiness(0),
 	m_iImprovementResource(NO_RESOURCE),
 	m_iImprovementResourceQuantity(0),
 	m_iUnitFreePromotionImprovement(NO_PROMOTION),
@@ -360,6 +361,7 @@ bool CvImprovementEntry::CacheResults(Database::Results& kResults, CvDatabaseUti
 	const char* szCivilizationType = kResults.GetText("CivilizationType");
 	m_eRequiredCivilization = (CivilizationTypes)GC.getInfoTypeForString(szCivilizationType, true);
 	m_iHappinessOnConstruction = kResults.GetInt("HappinessOnConstruction");
+	m_iHappiness = kResults.GetInt("Happiness");
 	const char* szImprovementResource = kResults.GetText("ImprovementResource");
 	m_iImprovementResource = (ResourceTypes)GC.getInfoTypeForString(szImprovementResource, true);
 	m_iImprovementResourceQuantity = kResults.GetInt("ImprovementResourceQuantity");
@@ -1056,6 +1058,12 @@ int CvImprovementEntry::GetCityStateExtraVote() const
 int CvImprovementEntry::GetHappinessOnConstruction() const
 {
 	return m_iHappinessOnConstruction;
+}
+
+/// Happiness for the tile owner while this improvement is in their territory and not pillaged
+int CvImprovementEntry::GetHappiness() const
+{
+	return m_iHappiness;
 }
 // Does this improvement create a resource when construced?
 int CvImprovementEntry::GetResourceFromImprovement() const

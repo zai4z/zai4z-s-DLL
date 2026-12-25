@@ -277,6 +277,7 @@ public:
 	int GetNumFreeUnitsByClass(int i) const;
 	int GetTourismByUnitClassCreated(int i) const;
 	int GetImprovementCultureChanges(int i) const;
+	int GetImprovementHappiness(int i) const;
 
 	int GetHurryModifier(int i) const;
 	bool IsSpecialistValid(int i) const;
@@ -707,6 +708,7 @@ private:
 	int* m_piGreatWorkYieldChange;
 	int* m_piSpecialistExtraYield;
 	int* m_piImprovementCultureChange;
+	int* m_piImprovementHappiness;
 	bool* m_pabFreePromotion;
 	int* m_paiUnitCombatProductionModifiers;
 	int* m_paiUnitCombatFreeExperiences;
@@ -1066,6 +1068,7 @@ public:
 	int GetBuildingClassHappinessModifier(BuildingClassTypes eBuildingClass);
 
 	int GetImprovementCultureChange(ImprovementTypes eImprovement);
+	int GetImprovementHappiness(ImprovementTypes eImprovement) const;
 
 	bool HasPolicyEncouragingGarrisons() const;
 	bool HasPolicyGrantingReformationBelief() const;

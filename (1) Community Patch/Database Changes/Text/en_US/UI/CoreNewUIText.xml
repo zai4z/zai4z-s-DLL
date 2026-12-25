@@ -3620,6 +3620,12 @@
 		<Row Tag="TXT_KEY_BUILD_BLOCKED_SHARES_WATER">
 			<Text>{TXT_KEY_GRAMMAR_UPPER_A_AN &lt;&lt; {@1_ImprovementName}} cannot be constructed next to the same water tile as another {@1_ImprovementName} (that is either complete or partially built).</Text>
 		</Row>
+		<Row Tag="TXT_KEY_TP_HAPPINESS_IMPROVEMENTS">
+			<Text>{1_Num} from Improvements.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HAPPINESS_IMPROVEMENTS">
+			<Text>Improvements</Text>
+		</Row>
 	</Language_en_US>
 </GameData>
 

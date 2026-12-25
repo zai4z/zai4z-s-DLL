@@ -19817,6 +19817,9 @@ void CvPlayer::DoUpdateTotalHappiness()
 	// Increase from Natural Wonders
 	m_iHappiness += GetHappinessFromNaturalWonders();
 
+	// Increase from Improvements
+	m_iHappiness += GetHappinessFromImprovements();
+
 	// Friendship with Minors can provide Happiness
 	m_iHappiness += GetHappinessFromMinorCivs();
 
@@ -21443,6 +21446,57 @@ int CvPlayer::GetHappinessFromNaturalWonders() const
 	}
 
 	return iHappiness + GET_TEAM(getTeam()).GetNumLandmarksBuilt();
+}
+
+/// Happiness from all unpillaged improvements in our territory
+int CvPlayer::GetHappinessFromImprovements() const
+{
+	int iHappiness = 0;
+	vector<int> viHappiness(GC.getNumImprovementInfos(), 0);
+	bool bAnyHappiness = false;
+
+	for (int iI = 0; iI < GC.getNumImprovementInfos(); iI++)
+	{
+		ImprovementTypes eImprovement = (ImprovementTypes)iI;
+		int iCount = getImprovementCount(eImprovement);
+		if (iCount <= 0)
+			continue;
+
+		viHappiness[iI] = GetImprovementHappiness(eImprovement);
+		if (viHappiness[iI] != 0)
+		{
+			iHappiness += iCount * viHappiness[iI];
+			bAnyHappiness = true;
+		}
+	}
+
+	if (!bAnyHappiness)
+		return 0;
+
+	// The improvement count includes pillaged improvements, so take those away again
+	const PlotIndexContainer& aiPlots = GetPlots();
+	for (PlotIndexContainer::const_iterator it = aiPlots.begin(); it != aiPlots.end(); ++it)
+	{
+		const CvPlot* pPlot = GC.getMap().plotByIndex(*it);
+		if (!pPlot || pPlot->getOwner() != GetID() || !pPlot->IsImprovementPillaged())
+			continue;
+
+		ImprovementTypes eImprovement = pPlot->getImprovementType();
+		if (eImprovement != NO_IMPROVEMENT)
+			iHappiness -= viHappiness[eImprovement];
+	}
+
+	return iHappiness;
+}
+
+/// Happiness this player gets from each unpillaged improvement of this type in their territory
+int CvPlayer::GetImprovementHappiness(ImprovementTypes eImprovement) const
+{
+	CvImprovementEntry* pkImprovementInfo = GC.getImprovementInfo(eImprovement);
+	if (!pkImprovementInfo)
+		return 0;
+
+	return pkImprovementInfo->GetHappiness() + m_pPlayerPolicies->GetImprovementHappiness(eImprovement);
 }
 
 void CvPlayer::SetNaturalWonderOwned(FeatureTypes eFeature, bool bValue)

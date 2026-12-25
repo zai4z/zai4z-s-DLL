@@ -80,6 +80,7 @@ public:
 	int GetLuxuryCopiesSiphonedFromMinor() const;
 	int GetCityStateExtraVote() const;
 	int GetHappinessOnConstruction() const;
+	int GetHappiness() const;
 	int GetResourceFromImprovement() const;
 	int GetResourceQuantityFromImprovement() const;
 	int GetUnitFreePromotion() const;
@@ -264,6 +265,7 @@ protected:
 	int m_iLuxuryCopiesSiphonedFromMinor;
 	int m_iImprovementLeagueVotes;
 	int m_iHappinessOnConstruction;
+	int m_iHappiness;
 	int m_iImprovementResource;
 	int m_iImprovementResourceQuantity;
 	int m_iUnitFreePromotionImprovement;

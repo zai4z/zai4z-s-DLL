@@ -194,13 +194,14 @@ function UpdateScreen()
 	local iTradeRouteHappiness = pPlayer:GetHappinessFromTradeRoutes();
 	local iReligionHappiness = pPlayer:GetHappinessFromReligion();
 	local iNaturalWonderHappiness = pPlayer:GetHappinessFromNaturalWonders();
+	local iImprovementHappiness = pPlayer:GetHappinessFromImprovements();
 	local iExtraHappinessPerCity = pPlayer:GetExtraHappinessPerCity() * pPlayer:GetNumCities();
 	local iMinorCivHappiness = pPlayer:GetHappinessFromMinorCivs();
 	local iLeagueHappiness = pPlayer:GetHappinessFromLeagues();
 	
-	local iHandicapHappiness = pPlayer:GetHappiness() - iPoliciesHappiness - iResourcesHappiness - iBuildingHappiness - iCityHappiness - iTradeRouteHappiness - iReligionHappiness - iNaturalWonderHappiness - iMinorCivHappiness - iExtraHappinessPerCity - iLeagueHappiness;
+	local iHandicapHappiness = pPlayer:GetHappiness() - iPoliciesHappiness - iResourcesHappiness - iBuildingHappiness - iCityHappiness - iTradeRouteHappiness - iReligionHappiness - iNaturalWonderHappiness - iImprovementHappiness - iMinorCivHappiness - iExtraHappinessPerCity - iLeagueHappiness;
 
-	local iTotalHappiness = iPoliciesHappiness + iResourcesHappiness + iBuildingHappiness + iMinorCivHappiness + iHandicapHappiness + iTradeRouteHappiness + iReligionHappiness + iNaturalWonderHappiness + iExtraHappinessPerCity + iLeagueHappiness;
+	local iTotalHappiness = iPoliciesHappiness + iResourcesHappiness + iBuildingHappiness + iMinorCivHappiness + iHandicapHappiness + iTradeRouteHappiness + iReligionHappiness + iNaturalWonderHappiness + iImprovementHappiness + iExtraHappinessPerCity + iLeagueHappiness;
 	
 	-- Luxury Resource Details
 
@@ -371,6 +372,14 @@ function UpdateScreen()
 		Controls.NaturalWonders:SetHide(false);
 	else
 		Controls.NaturalWonders:SetHide(true);
+	end
+
+	-- Improvements
+	if (iImprovementHappiness ~= 0) then
+		Controls.ImprovementsHappinessValue:SetText(iImprovementHappiness);
+		Controls.ImprovementsHappiness:SetHide(false);
+	else
+		Controls.ImprovementsHappiness:SetHide(true);
 	end
 	
 	-- Free Happiness per City

@@ -261,6 +261,7 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_piCapitalYieldModifier(NULL),
 	m_piGreatWorkYieldChange(NULL),
 	m_piSpecialistExtraYield(NULL),
+	m_piImprovementHappiness(NULL),
 	m_pabFreePromotion(NULL),
 	m_paiUnitCombatProductionModifiers(NULL),
 	m_paiUnitCombatFreeExperiences(NULL),
@@ -403,6 +404,7 @@ CvPolicyEntry::~CvPolicyEntry(void)
 	SAFE_DELETE_ARRAY(m_piGreatWorkYieldChange);
 	SAFE_DELETE_ARRAY(m_piSpecialistExtraYield);
 	SAFE_DELETE_ARRAY(m_piImprovementCultureChange);
+	SAFE_DELETE_ARRAY(m_piImprovementHappiness);
 	SAFE_DELETE_ARRAY(m_pabFreePromotion);
 	SAFE_DELETE_ARRAY(m_paiUnitCombatProductionModifiers);
 	SAFE_DELETE_ARRAY(m_paiUnitCombatFreeExperiences);
@@ -1218,6 +1220,9 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 
 	//ImprovementCultureChanges
 	kUtility.PopulateArrayByValue(m_piImprovementCultureChange, "Improvements", "Policy_ImprovementCultureChanges", "ImprovementType", "PolicyType", szPolicyType, "CultureChange");
+
+	//ImprovementHappiness
+	kUtility.PopulateArrayByValue(m_piImprovementHappiness, "Improvements", "Policy_ImprovementHappiness", "ImprovementType", "PolicyType", szPolicyType, "Happiness");
 
 	kUtility.SetYields(m_piYieldForSpyID, "Policy_YieldForSpyID", "PolicyType", szPolicyType);
 	kUtility.SetYields(m_piYieldForLiberation, "Policy_YieldForLiberation", "PolicyType", szPolicyType);
@@ -3627,6 +3632,14 @@ int CvPolicyEntry::GetImprovementCultureChanges(int i) const
 	return m_piImprovementCultureChange[i];
 }
 
+/// Happiness from each improvement of a specific type
+int CvPolicyEntry::GetImprovementHappiness(int i) const
+{
+	PRECONDITION(i < GC.getNumImprovementInfos(), "Index out of bounds");
+	PRECONDITION(i > -1, "Index out of bounds");
+	return m_piImprovementHappiness ? m_piImprovementHappiness[i] : 0;
+}
+
 /// Yields whenever you identify a foreign spy
 int CvPolicyEntry::GetYieldForSpyID(int i) const
 {
@@ -4526,6 +4539,25 @@ int CvPlayerPolicies::GetReligionBuildingClassYieldModifier(BuildingClassTypes e
 
 	return rtnValue;
 }
+/// Get happiness from policies for each improvement of a specific type
+int CvPlayerPolicies::GetImprovementHappiness(ImprovementTypes eImprovement) const
+{
+	int iHappiness = 0;
+
+	for (int i = 0; i < m_pPolicies->GetNumPolicies(); i++)
+	{
+		// Do we have this policy?
+		if (m_pabHasPolicy[i] && !IsPolicyBlocked((PolicyTypes)i))
+		{
+			CvPolicyEntry* pkPolicyInfo = m_pPolicies->GetPolicyEntry(i);
+			if (pkPolicyInfo)
+				iHappiness += pkPolicyInfo->GetImprovementHappiness(eImprovement);
+		}
+	}
+
+	return iHappiness;
+}
+
 /// Get culture change from policies for a specific improvement
 int CvPlayerPolicies::GetImprovementCultureChange(ImprovementTypes eImprovement)
 {

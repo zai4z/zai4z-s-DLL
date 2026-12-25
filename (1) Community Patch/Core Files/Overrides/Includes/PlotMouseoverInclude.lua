@@ -411,6 +411,7 @@ function GetYieldString(plot)
 	end
 	
 	-- Happiness (should probably be calculated in CvPlayer)
+	local totalHappiness = 0;
 	local featureType = plot:GetFeatureType();
 	if(featureType ~= FeatureTypes.NO_FEATURE) then
 		local featureInfo = GameInfo.Features[featureType];
@@ -422,10 +423,22 @@ function GetYieldString(plot)
 				plotHappiness = math.floor(plotHappiness / 100);	
 			end
 			
-			if(plotHappiness > 0) then
-				strYield = strYield .. "[ICON_HAPPINESS_1] " .. plotHappiness .. " ";
-			end
+			totalHappiness = totalHappiness + plotHappiness;
 		end
+	end
+
+	-- Happiness from the improvement, using the tile owner's policies (or ours if nobody owns it)
+	local improvementType = plot:GetRevealedImprovementType(Game.GetActiveTeam(), false);
+	if(improvementType >= 0 and not plot:IsImprovementPillaged()) then
+		local ownerID = plot:GetRevealedOwner(Game.GetActiveTeam(), false);
+		if(ownerID < 0) then
+			ownerID = Game.GetActivePlayer();
+		end
+		totalHappiness = totalHappiness + Players[ownerID]:GetImprovementHappiness(improvementType);
+	end
+
+	if(totalHappiness > 0) then
+		strYield = strYield .. "[ICON_HAPPINESS_1] " .. totalHappiness .. " ";
 	end
 	
 	return strYield;

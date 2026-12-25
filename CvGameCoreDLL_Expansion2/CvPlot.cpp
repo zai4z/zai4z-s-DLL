@@ -7141,7 +7141,13 @@ void CvPlot::setOwner(PlayerTypes eNewValue, int iAcquiringCityID, bool bCheckUn
 
 		updateYield();
 
-		// Update happiness if there's a luxury or natural wonder here
+		// The old owner may have lost happiness from an improvement
+		if (eOldOwner != NO_PLAYER && eImprovement != NO_IMPROVEMENT && GET_PLAYER(eOldOwner).isAlive() && GET_PLAYER(eOldOwner).GetImprovementHappiness(eImprovement) != 0)
+		{
+			GET_PLAYER(eOldOwner).CalculateNetHappiness();
+		}
+
+		// Update happiness if there's a luxury, natural wonder or improvement with happiness here
 		if(isOwned())
 		{
 			bool bShouldUpdateHappiness = false;
@@ -7152,6 +7158,11 @@ void CvPlot::setOwner(PlayerTypes eNewValue, int iAcquiringCityID, bool bCheckUn
 				{
 					bShouldUpdateHappiness = true;
 				}
+			}
+
+			if (!bShouldUpdateHappiness && eImprovement != NO_IMPROVEMENT && GET_PLAYER(getOwner()).GetImprovementHappiness(eImprovement) != 0)
+			{
+				bShouldUpdateHappiness = true;
 			}
 
 			if(!bShouldUpdateHappiness && getResourceType(getTeam()) != NO_RESOURCE)
@@ -8927,6 +8938,18 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue, PlayerTypes eBuilder
 		}
 
 		updateYield();
+
+		// Update happiness if either improvement gives any
+		if (isOwned())
+		{
+			CvPlayer& kOwner = GET_PLAYER(getOwner());
+			if ((eOldImprovement != NO_IMPROVEMENT && kOwner.GetImprovementHappiness(eOldImprovement) != 0) ||
+				(eNewValue != NO_IMPROVEMENT && kOwner.GetImprovementHappiness(eNewValue) != 0))
+			{
+				kOwner.CalculateNetHappiness();
+			}
+		}
+
 		if(eBuilder != NO_PLAYER && getOwner() == eBuilder)
 		{
 			CvImprovementEntry* pOldImprovement = eOldImprovement != NO_IMPROVEMENT ? GC.getImprovementInfo(eOldImprovement) : NULL;
@@ -9220,6 +9243,12 @@ void CvPlot::SetImprovementPillaged(bool bPillaged, bool bEvents)
 			}
 		}
 		
+		// Pillaged improvements don't give happiness
+		if (isOwned() && getImprovementType() != NO_IMPROVEMENT && GET_PLAYER(getOwner()).GetImprovementHappiness(getImprovementType()) != 0)
+		{
+			GET_PLAYER(getOwner()).CalculateNetHappiness();
+		}
+
 		if (bEvents && MOD_EVENTS_TILE_IMPROVEMENTS)
 		{
 			GAMEEVENTINVOKE_HOOK(GAMEEVENT_TileImprovementChanged, getX(), getY(), getOwner(), getImprovementType(), getImprovementType(), IsImprovementPillaged());

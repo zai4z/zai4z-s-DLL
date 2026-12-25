@@ -386,6 +386,13 @@
 		<Column name="EraType" type="text" reference="Eras(Type)"/>
 	</Table>
 
+	<!-- POLICY: Happiness for each improvement of this type in your territory that is not pillaged (does not need to be worked). -->
+	<Table name="Policy_ImprovementHappiness">
+		<Column name="PolicyType" type="text" reference="Policies(Type)"/>
+		<Column name="ImprovementType" type="text" reference="Improvements(Type)"/>
+		<Column name="Happiness" type="integer" default="0"/>
+	</Table>
+
 	<!-- POLICY: Allows you to grant a yield when a city produces a unit. Yield below is % of unit's production (so higher production units make more!) -->	
 	<Table name="Policy_YieldFromUnitProduction">
 		<Column name="PolicyType" type="text" reference="Policies(Type)"/>

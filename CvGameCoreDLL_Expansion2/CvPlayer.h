@@ -674,6 +674,8 @@ public:
 	int GetHappinessFromResourceVariety() const;
 	int GetHappinessFromReligion();
 	int GetHappinessFromNaturalWonders() const;
+	int GetHappinessFromImprovements() const;
+	int GetImprovementHappiness(ImprovementTypes eImprovement) const;
 	void SetNaturalWonderOwned(FeatureTypes eFeature, bool bValue);
 
 	void ChangeUnitClassProductionModifier(UnitClassTypes eUnitClass, int iValue);
