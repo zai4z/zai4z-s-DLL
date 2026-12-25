@@ -12297,6 +12297,10 @@ int CvCity::GetFaithPurchaseCost(BuildingTypes eBuilding)
 	iMultiplier = (100 + GET_PLAYER(getOwner()).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_FAITH_COST_MODIFIER));
 	iCost = iCost * iMultiplier / 100;
 
+	// Cost of purchasing buildings modified? (also applies to Gold)
+	iMultiplier = (100 + GET_PLAYER(getOwner()).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_BUILDING_PURCHASE_COST_MODIFIER));
+	iCost = iCost * iMultiplier / 100;
+
 	// Adjust for game speed
 	iCost *= GC.getGame().getGameSpeedInfo().getConstructPercent();
 	iCost /= 100;
