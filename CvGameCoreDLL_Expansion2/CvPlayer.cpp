@@ -655,6 +655,7 @@ CvPlayer::CvPlayer() :
 	, m_aiRelicYieldBonus()
 	, m_aiReligionYieldRateModifier()
 	, m_aiGoldenAgeYieldMod()
+	, m_aiRailroadConnectionYieldModifier()
 	, m_aiNumAnnexedCityStates()
 	, m_aiYieldFromNonSpecialistCitizensTimes100()
 	, m_aiYieldModifierFromGreatWorks()
@@ -1766,6 +1767,9 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 
 	m_aiGoldenAgeYieldMod.clear();
 	m_aiGoldenAgeYieldMod.resize(NUM_YIELD_TYPES, 0);
+
+	m_aiRailroadConnectionYieldModifier.clear();
+	m_aiRailroadConnectionYieldModifier.resize(NUM_YIELD_TYPES, 0);
 
 	m_aiNumAnnexedCityStates.clear();
 	m_aiNumAnnexedCityStates.resize(NUM_MINOR_CIV_TRAIT_TYPES, 0);
@@ -34452,6 +34456,32 @@ void CvPlayer::changeGoldenAgeYieldMod(YieldTypes eIndex, int iChange)
 	}
 }
 
+/// Yield modifier in cities with a railroad connection
+int CvPlayer::getRailroadConnectionYieldModifier(YieldTypes eIndex) const
+{
+	PRECONDITION(eIndex >= 0, "eIndex expected to be >= 0");
+	PRECONDITION(eIndex < NUM_YIELD_TYPES, "eIndex expected to be < NUM_YIELD_TYPES");
+	return m_aiRailroadConnectionYieldModifier[eIndex];
+}
+
+void CvPlayer::changeRailroadConnectionYieldModifier(YieldTypes eIndex, int iChange)
+{
+	PRECONDITION(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
+	PRECONDITION(eIndex < NUM_YIELD_TYPES, "eIndex is expected to be within maximum bounds (invalid Index)");
+
+	if (iChange != 0)
+	{
+		m_aiRailroadConnectionYieldModifier[eIndex] += iChange;
+
+		invalidateYieldRankCache(eIndex);
+
+		if (getTeam() == GC.getGame().getActiveTeam())
+		{
+			GC.GetEngineUserInterface()->setDirty(CityInfo_DIRTY_BIT, true);
+		}
+	}
+}
+
 std::vector<SPlayerActiveEspionageEvent> CvPlayer::GetActiveEspionageEventsList() const
 {
 	return m_vActiveEspionageEventsList;
@@ -42631,6 +42661,7 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 		changeConquerorYield(eYield, pkPolicyInfo->GetConquerorYield(iI) * iChange);
 		changeReligionYieldRateModifier(eYield, pkPolicyInfo->GetReligionYieldMod(iI) * iChange);
 		changeGoldenAgeYieldMod(eYield, pkPolicyInfo->GetGoldenAgeYieldMod(iI) * iChange);
+		changeRailroadConnectionYieldModifier(eYield, pkPolicyInfo->GetRailroadConnectionYieldModifier(iI) * iChange);
 		changeFounderYield(eYield, pkPolicyInfo->GetFounderYield(iI) * iChange);
 		changeArtifactYieldBonus(eYield, pkPolicyInfo->GetArtifactYieldChanges(iI) * iChange);
 		changeArtYieldBonus(eYield, pkPolicyInfo->GetArtYieldChanges(iI) * iChange);
@@ -43937,6 +43968,7 @@ void CvPlayer::Serialize(Player& player, Visitor& visitor)
 	visitor(player.m_aiRelicYieldBonus);
 	visitor(player.m_aiReligionYieldRateModifier);
 	visitor(player.m_aiGoldenAgeYieldMod);
+	visitor(player.m_aiRailroadConnectionYieldModifier);
 	visitor(player.m_aiNumAnnexedCityStates);
 	visitor(player.m_aiYieldFromNonSpecialistCitizensTimes100);
 	visitor(player.m_aiYieldModifierFromGreatWorks);

@@ -22771,6 +22771,15 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iAssumedExtraModifie
 			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_YIELD_MOD_CAPITAL", iTempMod);
 	}
 
+	// Railroad Connection Yield Rate Modifier from policies
+	iTempMod = kOwner.getRailroadConnectionYieldModifier(eIndex);
+	if (iTempMod != 0 && IsIndustrialRouteToCapitalConnected())
+	{
+		iModifier += iTempMod;
+		if (toolTipSink)
+			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_YIELD_MOD_RAILROAD_CONNECTION", iTempMod);
+	}
+
 	//Blockade
 	if (eIndex == YIELD_GOLD && isCoastal(/*10*/ GD_INT_GET(MIN_WATER_SIZE_FOR_OCEAN)))
 	{

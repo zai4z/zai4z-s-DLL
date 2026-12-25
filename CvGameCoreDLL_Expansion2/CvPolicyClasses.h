@@ -330,6 +330,7 @@ public:
 	int GetReligionBuildingYieldMod(int i, int j) const;
 	int GetReligionYieldMod(int i) const;
 	int GetGoldenAgeYieldMod(int i) const;
+	int GetRailroadConnectionYieldModifier(int i) const;
 	int GetFreePopulation() const;
 	int GetFreePopulationCapital() const;
 	int GetExtraMoves() const;
@@ -794,6 +795,7 @@ private:
 	int* m_piFounderYield;
 	int* m_piReligionYieldMod;
 	int* m_piGoldenAgeYieldMod;
+	int* m_piRailroadConnectionYieldModifier;
 	int** m_ppiReligionBuildingYieldMod;
 	int m_iXCSAlliesLowersPolicyNeedWonders;
 	int m_iHappinessPerCityOverStrengthThreshold;

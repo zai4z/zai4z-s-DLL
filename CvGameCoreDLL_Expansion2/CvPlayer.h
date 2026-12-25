@@ -1742,6 +1742,9 @@ public:
 	int getGoldenAgeYieldMod(YieldTypes eIndex)	const;
 	void changeGoldenAgeYieldMod(YieldTypes eIndex, int iChange);
 
+	int getRailroadConnectionYieldModifier(YieldTypes eIndex) const;
+	void changeRailroadConnectionYieldModifier(YieldTypes eIndex, int iChange);
+
 	std::vector<SPlayerActiveEspionageEvent> GetActiveEspionageEventsList() const;
 
 	int GetSciencePerTurnFromPassiveSpyBonusesTimes100() const;
@@ -3440,6 +3443,7 @@ protected:
 	std::vector<int> m_aiRelicYieldBonus;
 	std::vector<int> m_aiReligionYieldRateModifier;
 	std::vector<int> m_aiGoldenAgeYieldMod;
+	std::vector<int> m_aiRailroadConnectionYieldModifier;
 	std::vector<int> m_aiNumAnnexedCityStates;
 	std::vector< std::pair<PlayerTypes, int> > m_AnnexedMilitaryCityStatesUnitSpawnTurns;
 	std::vector<SPlayerActiveEspionageEvent> m_vActiveEspionageEventsList;
@@ -4226,6 +4230,7 @@ SYNC_ARCHIVE_VAR(std::vector<int>, m_aiFilmYieldBonus)
 SYNC_ARCHIVE_VAR(std::vector<int>, m_aiRelicYieldBonus)
 SYNC_ARCHIVE_VAR(std::vector<int>, m_aiReligionYieldRateModifier)
 SYNC_ARCHIVE_VAR(std::vector<int>, m_aiGoldenAgeYieldMod)
+SYNC_ARCHIVE_VAR(std::vector<int>, m_aiRailroadConnectionYieldModifier)
 SYNC_ARCHIVE_VAR(std::vector<int>, m_aiNumAnnexedCityStates)
 SYNC_ARCHIVE_VAR(std::vector<int>, m_aiIncomingEspionageYields)
 SYNC_ARCHIVE_VAR(std::vector<int>, m_aiOutgoingEspionageYields)

@@ -207,6 +207,13 @@
 		<Column name="Yield" type="integer" notnull="true"/>
 	</Table>
 
+	<!-- POLICY: Yield % modifier in cities with a Railroad connection to the Capital. The Capital always counts as connected from the Industrial Era. -->
+	<Table name="Policy_RailroadConnectionYieldModifiers">
+		<Column name="PolicyType" type="text" reference="Policies(Type)"/>
+		<Column name="YieldType" type="text" reference="Yields(Type)"/>
+		<Column name="Yield" type="integer" notnull="true"/>
+	</Table>
+
 	<!-- POLICY: Allows you to define a yield that is increased due to Golden Ages -->
 	<Table name="Policy_GoldenAgeYieldMod">
 		<Column name="PolicyType" type="text" reference="Policies(Type)"/>

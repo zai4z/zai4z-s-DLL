@@ -86,6 +86,7 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_iIdeologyPoint(0),
 	m_bNoXPLossUnitPurchase(false),
 	m_piGoldenAgeYieldMod(NULL),
+	m_piRailroadConnectionYieldModifier(NULL),
 	m_bNoForeignCorpsInCities(false),
 	m_bNoFranchisesInForeignCities(false),
 	m_iCorporationOfficesAsFranchises(0),
@@ -436,6 +437,7 @@ CvPolicyEntry::~CvPolicyEntry(void)
 	SAFE_DELETE_ARRAY(m_piFounderYield);
 	SAFE_DELETE_ARRAY(m_piReligionYieldMod);
 	SAFE_DELETE_ARRAY(m_piGoldenAgeYieldMod);
+	SAFE_DELETE_ARRAY(m_piRailroadConnectionYieldModifier);
 	CvDatabaseUtility::SafeDelete2DArray(m_ppiReligionBuildingYieldMod);
 	SAFE_DELETE_ARRAY(m_piYieldForSpyID);
 	SAFE_DELETE_ARRAY(m_piYieldForLiberation);
@@ -824,6 +826,7 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	kUtility.SetYields(m_piFounderYield, "Policy_FounderYield", "PolicyType", szPolicyType);
 	kUtility.SetYields(m_piReligionYieldMod, "Policy_ReligionYieldMod", "PolicyType", szPolicyType);
 	kUtility.SetYields(m_piGoldenAgeYieldMod, "Policy_GoldenAgeYieldMod", "PolicyType", szPolicyType);
+	kUtility.SetYields(m_piRailroadConnectionYieldModifier, "Policy_RailroadConnectionYieldModifiers", "PolicyType", szPolicyType);
 	kUtility.SetFlavors(m_piFlavorValue, "Policy_Flavors", "PolicyType", szPolicyType);
 
 	kUtility.PopulateArrayByValue(m_paiHurryModifier, "HurryInfos", "Policy_HurryModifiers", "HurryType", "PolicyType", szPolicyType, "HurryCostModifier");
@@ -3212,6 +3215,14 @@ int CvPolicyEntry::GetGoldenAgeYieldMod(int i) const
 	PRECONDITION(i < NUM_YIELD_TYPES, "Index out of bounds");
 	PRECONDITION(i > -1, "Index out of bounds");
 	return m_piGoldenAgeYieldMod[i];
+}
+
+/// Does this Policy boost yields in cities with a railroad connection?
+int CvPolicyEntry::GetRailroadConnectionYieldModifier(int i) const
+{
+	PRECONDITION(i < NUM_YIELD_TYPES, "Index out of bounds");
+	PRECONDITION(i > -1, "Index out of bounds");
+	return m_piRailroadConnectionYieldModifier ? m_piRailroadConnectionYieldModifier[i] : 0;
 }
 
 int CvPolicyEntry::GetInvestmentModifier() const
