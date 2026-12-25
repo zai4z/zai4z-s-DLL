@@ -297,6 +297,7 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_iTechCostXCitiesMod(0),
 	m_iTourismCostXCitiesMod(0),
 	m_iInternalTradeGold(0),
+	m_bGoldInternalTradeRoutes(false),
 	m_iCultureBombBoost(0),
 	m_bRetainRazedTerritory(false),
 	m_iPuppetProdMod(0),
@@ -742,6 +743,7 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iTechCostXCitiesMod = kResults.GetInt("TechCostXCitiesMod");
 	m_iTourismCostXCitiesMod = kResults.GetInt("TourismCostXCitiesMod");
 	m_iInternalTradeGold = kResults.GetInt("InternalTradeGold");
+	m_bGoldInternalTradeRoutes = kResults.GetBool("GoldInternalTradeRoutes");
 	m_iCultureBombBoost = kResults.GetInt("CultureBombBoost");
 	m_bRetainRazedTerritory = kResults.GetBool("RetainRazedTerritory");
 	m_iPuppetProdMod = kResults.GetInt("PuppetProdMod");
@@ -3038,6 +3040,11 @@ int CvPolicyEntry::GetOccupiedProdMod() const
 int CvPolicyEntry::GetInternalTradeGold() const
 {
 	return m_iInternalTradeGold;
+}
+/// Can send internal trade routes which are calculated as if international (yields gold)
+bool CvPolicyEntry::IsGoldInternalTradeRoutes() const
+{
+	return m_bGoldInternalTradeRoutes;
 }
 //Free WC Votes?
 int CvPolicyEntry::GetFreeWCVotes() const

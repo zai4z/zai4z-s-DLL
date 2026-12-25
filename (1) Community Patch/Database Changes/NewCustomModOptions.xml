@@ -725,9 +725,6 @@
 		<!-- Enables the Resource_UnitCombatProductionCostModifiersLocal and Resource_BuildingProductionCostModifiersLocal tables -->
 		<Row Class="2" Name="RESOURCES_PRODUCTION_COST_MODIFIERS" Value="0"/>
 
-		<!-- Permits internal Gold trade routes (still needs the appropriate traits, etc.) -->
-		<Row Class="2" Name="TRADE_INTERNAL_GOLD_ROUTES" Value="0"/>
-
 		<!-- Permits Wonder resource (i.e. Marble) Trade Routes to be established -->
 		<!-- See also: "Trade - Marble Shipments" -->
 		<Row Class="2" Name="TRADE_WONDER_RESOURCE_ROUTES" Value="0"/>

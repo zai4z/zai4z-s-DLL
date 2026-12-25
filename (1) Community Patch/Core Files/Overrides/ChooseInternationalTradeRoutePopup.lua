@@ -218,7 +218,7 @@ function RefreshData()
 		
 		tradeRoute.Bonuses = myBonuses .. theirBonuses;
 		tradeRoute.TargetPlayerId = pTargetPlayer:GetID();
-		tradeRoute.ToolTip = BuildTradeRouteToolTipString(pPlayer, pOriginCity, pTargetCity, eDomain);
+		tradeRoute.ToolTip = BuildTradeRouteToolTipString(pPlayer, pOriginCity, pTargetCity, eDomain, v.TradeConnectionType);
 		tradeRoute.eDomain = eDomain;
 		
 		if (v.OldTradeRoute) then

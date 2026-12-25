@@ -686,6 +686,7 @@ CvPlayer::CvPlayer() :
 	, m_iPuppetProdMod()
 	, m_iOccupiedProdMod()
 	, m_iGoldInternalTrade()
+	, m_iGoldInternalTradeRoutes()
 	, m_iFreeWCVotes()
 	, m_iVotesPerFollowingCityTimes100()
 	, m_iInfluenceGPExpend()
@@ -1497,6 +1498,7 @@ void CvPlayer::uninit()
 	m_iPuppetProdMod = 0;
 	m_iOccupiedProdMod = 0;
 	m_iGoldInternalTrade = 0;
+	m_iGoldInternalTradeRoutes = 0;
 	m_iFreeWCVotes = 0;
 	m_iVotesPerFollowingCityTimes100 = 0;
 	m_iInfluenceGPExpend = 0;
@@ -35061,6 +35063,17 @@ void CvPlayer::changeGoldInternalTrade(int iChange)
 	m_iGoldInternalTrade += iChange;
 }
 
+// Can we send Gold Trade Routes between our own cities?
+bool CvPlayer::IsGoldInternalTradeRoutes() const
+{
+	return (m_iGoldInternalTradeRoutes > 0);
+}
+
+void CvPlayer::ChangeGoldInternalTradeRoutes(int iChange)
+{
+	m_iGoldInternalTradeRoutes += iChange;
+}
+
 int CvPlayer::GetFreeWCVotes() const
 {
 	return m_iFreeWCVotes;
@@ -42332,6 +42345,7 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 	changePuppetProdMod(pkPolicyInfo->GetPuppetProdMod() * iChange);
 	changeOccupiedProdMod(pkPolicyInfo->GetOccupiedProdMod() * iChange);
 	changeGoldInternalTrade(pkPolicyInfo->GetInternalTradeGold() * iChange);
+	ChangeGoldInternalTradeRoutes(pkPolicyInfo->IsGoldInternalTradeRoutes() * iChange);
 	changeInfluenceGPExpend(pkPolicyInfo->GetInfluenceGPExpend() * iChange);
 	changeFreeTradeRoute(pkPolicyInfo->GetFreeTradeRoute() * iChange);
 	changeReligionDistance(pkPolicyInfo->GetReligionDistance() * iChange);
@@ -43698,6 +43712,7 @@ void CvPlayer::Serialize(Player& player, Visitor& visitor)
 	visitor(player.m_iPuppetProdMod);
 	visitor(player.m_iOccupiedProdMod);
 	visitor(player.m_iGoldInternalTrade);
+	visitor(player.m_iGoldInternalTradeRoutes);
 	visitor(player.m_iFreeWCVotes);
 	visitor(player.m_iVotesPerFollowingCityTimes100);
 	visitor(player.m_iInfluenceGPExpend);

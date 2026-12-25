@@ -476,7 +476,7 @@ function DisplayData()
 		instance.Domain_Land:SetHide(true);
 		instance.Domain_Sea:SetHide(true);
 		
-		local strTT = BuildTradeRouteToolTipString(Players[v.FromID], v.FromCity, v.ToCity, v.Domain);
+		local strTT = BuildTradeRouteToolTipString(Players[v.FromID], v.FromCity, v.ToCity, v.Domain, v.TradeConnectionType);
 		
 		if (v.Domain == DomainTypes.DOMAIN_LAND) then
 			instance.Domain_Land:SetHide(false);
@@ -558,7 +558,7 @@ function DisplayData()
 		local fromScience = "";
 		local toScience = "";
 		
-		if (v.FromID ~= v.ToID) then
+		if (v.FromID ~= v.ToID or v.TradeConnectionType == TradeConnectionTypes.TRADE_CONNECTION_GOLD_INTERNAL) then
 		
 			if(v.FromScience ~= 0) then
 				fromScience = v.FromScience / 100;

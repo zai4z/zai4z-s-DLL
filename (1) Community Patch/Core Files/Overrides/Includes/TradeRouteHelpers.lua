@@ -331,8 +331,13 @@ end
 
 -------------------------------------------------------------------------------
 -------------------------------------------------------------------------------
-function BuildTradeRouteToolTipString (pPlayer, pOriginCity, pTargetCity, eDomain)
+function BuildTradeRouteToolTipString (pPlayer, pOriginCity, pTargetCity, eDomain, eConnectionType)
 	local strResult;
+
+	-- Routes within our team only yield gold if they are internal gold routes (not food, production, etc.)
+	if (pOriginCity:GetTeam() == pTargetCity:GetTeam() and eConnectionType ~= TradeConnectionTypes.TRADE_CONNECTION_GOLD_INTERNAL) then
+		return strResult;
+	end
 
 	-- shortcut for using gold currently
 	if (pPlayer:GetInternationalTradeRouteTotal(pOriginCity, pTargetCity, true, true) > 0) then

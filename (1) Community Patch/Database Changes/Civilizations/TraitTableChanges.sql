@@ -316,10 +316,6 @@ ALTER TABLE Traits ADD FreeZuluPikemanToImpi boolean DEFAULT 0;
 -- Missionaries gain % more strength
 ALTER TABLE Traits ADD ExtraMissionaryStrength integer DEFAULT 0;
 
--- Can send gold internal trade routes; gold yield calculated as if international, culture and science calculated as if allied city state. Only sender city gets the yields.
--- Note: Requires TRADE_INTERNAL_GOLD_ROUTES in CustomModOptions to be set to 1 (0 by default for performance).
-ALTER TABLE Traits ADD CanGoldInternalTradeRoutes boolean DEFAULT 0;
-
 -- Additional trade routes based on the number of owned cities
 ALTER TABLE Traits ADD TradeRoutesPerXOwnedCities integer DEFAULT 0;
 

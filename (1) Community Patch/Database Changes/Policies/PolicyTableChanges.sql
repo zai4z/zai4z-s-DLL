@@ -212,6 +212,9 @@ ALTER TABLE Policies ADD SpySecurityModifier integer DEFAULT 0;
 -- Gold from Internal Trade Routes
 ALTER TABLE Policies ADD InternalTradeGold integer DEFAULT 0;
 
+-- Can send gold internal trade routes; gold yield calculated as if international, culture and science calculated as if allied city state. Only sender city gets the yields.
+ALTER TABLE Policies ADD GoldInternalTradeRoutes boolean DEFAULT 0;
+
 -- Boost Culture Bomb from Citadel
 ALTER TABLE Policies ADD CultureBombBoost integer DEFAULT 0;
 

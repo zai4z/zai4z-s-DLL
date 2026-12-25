@@ -142,7 +142,6 @@ CvTraitEntry::CvTraitEntry() :
 	m_iPuppetPenaltyReduction(0),
 	m_iSharedReligionTourismModifier(0),
 	m_iExtraMissionaryStrength(0),
-	m_bCanGoldInternalTradeRoutes(false),
 	m_bAnnexedCityStatesGiveYields(false),
 	m_iExtraTradeRoutesPerXOwnedCities(0),
 	m_iExtraTradeRoutesPerXOwnedVassals(0),
@@ -950,11 +949,6 @@ int CvTraitEntry::GetSharedReligionTourismModifier() const
 int CvTraitEntry::GetExtraMissionaryStrength() const
 {
 	return m_iExtraMissionaryStrength;
-}
-/// Can send internal trade routes which are calculated as if international (yields gold)
-bool CvTraitEntry::IsCanGoldInternalTradeRoutes() const
-{
-	return m_bCanGoldInternalTradeRoutes;
 }
 /// Conquered City-States continue to give bonus yields
 bool CvTraitEntry::IsAnnexedCityStatesGiveYields() const
@@ -2438,7 +2432,6 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	m_iPuppetPenaltyReduction				= kResults.GetInt("ReducePuppetPenalties");
 	m_iSharedReligionTourismModifier		= kResults.GetInt("SharedReligionTourismModifier");
 	m_iExtraMissionaryStrength				= kResults.GetInt("ExtraMissionaryStrength");
-	m_bCanGoldInternalTradeRoutes			= kResults.GetBool("CanGoldInternalTradeRoutes");
 	m_bAnnexedCityStatesGiveYields			= kResults.GetBool("AnnexedCityStatesGiveYields");
 	m_iExtraTradeRoutesPerXOwnedCities		= kResults.GetInt("TradeRoutesPerXOwnedCities");
 	m_iExtraTradeRoutesPerXOwnedVassals		= kResults.GetInt("TradeRoutesPerXOwnedVassals");
@@ -4544,10 +4537,6 @@ void CvPlayerTraits::InitPlayerTraits()
 			m_iConquestOfTheWorldCityAttack += trait->GetConquestOfTheWorldCityAttack();
 			m_iSharedReligionTourismModifier += trait->GetSharedReligionTourismModifier();
 			m_iExtraMissionaryStrength += trait->GetExtraMissionaryStrength();
-			if (trait->IsCanGoldInternalTradeRoutes())
-			{
-				m_bCanGoldInternalTradeRoutes = true;
-			}
 			if (trait->IsAnnexedCityStatesGiveYields())
 			{
 				m_bAnnexedCityStatesGiveYields = true;
@@ -5343,7 +5332,6 @@ void CvPlayerTraits::Reset()
 	m_iPuppetPenaltyReduction = 0;
 	m_iSharedReligionTourismModifier = 0;
 	m_iExtraMissionaryStrength = 0;
-	m_bCanGoldInternalTradeRoutes = false;
 	m_bAnnexedCityStatesGiveYields = false;
 	m_iExtraTradeRoutesPerXOwnedCities = 0;
 	m_iExtraTradeRoutesPerXOwnedVassals = 0;
@@ -7514,7 +7502,6 @@ void CvPlayerTraits::Serialize(PlayerTraits& playerTraits, Visitor& visitor)
 	visitor(playerTraits.m_iPuppetPenaltyReduction);
 	visitor(playerTraits.m_iSharedReligionTourismModifier);
 	visitor(playerTraits.m_iExtraMissionaryStrength);
-	visitor(playerTraits.m_bCanGoldInternalTradeRoutes);
 	visitor(playerTraits.m_bAnnexedCityStatesGiveYields);
 	visitor(playerTraits.m_iExtraTradeRoutesPerXOwnedCities);
 	visitor(playerTraits.m_iExtraTradeRoutesPerXOwnedVassals);

@@ -220,7 +220,6 @@ public:
 	int GetPuppetPenaltyReduction() const;
 	int GetSharedReligionTourismModifier() const;
 	int GetExtraMissionaryStrength() const;
-	bool IsCanGoldInternalTradeRoutes() const;
 	bool IsAnnexedCityStatesGiveYields() const;
 	int GetExtraTradeRoutesPerXOwnedCities() const;
 	int GetExtraTradeRoutesPerXOwnedVassals() const;
@@ -553,7 +552,6 @@ protected:
 	int m_iPuppetPenaltyReduction;
 	int m_iSharedReligionTourismModifier;
 	int m_iExtraMissionaryStrength;
-	bool m_bCanGoldInternalTradeRoutes;
 	bool m_bAnnexedCityStatesGiveYields;
 	int m_iExtraTradeRoutesPerXOwnedCities;
 	int m_iExtraTradeRoutesPerXOwnedVassals;
@@ -1312,10 +1310,6 @@ public:
 	int GetExtraMissionaryStrength() const
 	{
 		return m_iExtraMissionaryStrength;
-	};
-	bool IsCanGoldInternalTradeRoutes() const
-	{
-		return m_bCanGoldInternalTradeRoutes;
 	};
 	bool IsAnnexedCityStatesGiveYields() const
 	{
@@ -2145,7 +2139,6 @@ private:
 	int m_iPuppetPenaltyReduction;
 	int m_iSharedReligionTourismModifier;
 	int m_iExtraMissionaryStrength;
-	bool m_bCanGoldInternalTradeRoutes;
 	bool m_bAnnexedCityStatesGiveYields;
 	int m_iExtraTradeRoutesPerXOwnedCities;
 	int m_iExtraTradeRoutesPerXOwnedVassals;

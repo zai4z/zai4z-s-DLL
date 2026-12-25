@@ -352,7 +352,7 @@ bool CvGameTrade::CanCreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Do
 			return false;
 		}
 	}
-	else if (eConnectionType == TRADE_CONNECTION_PRODUCTION || eConnectionType == TRADE_CONNECTION_FOOD || (MOD_TRADE_WONDER_RESOURCE_ROUTES && eConnectionType == TRADE_CONNECTION_WONDER_RESOURCE) || ((MOD_TRADE_INTERNAL_GOLD_ROUTES) && eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL))
+	else if (eConnectionType == TRADE_CONNECTION_PRODUCTION || eConnectionType == TRADE_CONNECTION_FOOD || (MOD_TRADE_WONDER_RESOURCE_ROUTES && eConnectionType == TRADE_CONNECTION_WONDER_RESOURCE) || eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL)
 	{
 		// can't have production or food connections internationally
 		if (eOriginTeam != eDestTeam)
@@ -403,7 +403,7 @@ bool CvGameTrade::CanCreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Do
 		}
 		else if (eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL)
 		{
-			if (!GET_PLAYER(pOriginCity->getOwner()).GetPlayerTraits()->IsCanGoldInternalTradeRoutes())
+			if (!GET_PLAYER(pOriginCity->getOwner()).IsGoldInternalTradeRoutes())
 			{
 				return false;
 			}
@@ -616,7 +616,7 @@ bool CvGameTrade::CreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Domai
 
 	if (GET_PLAYER(eOriginPlayer).IsGoldInternalTrade())
 	{
-		if (eConnectionType == TRADE_CONNECTION_FOOD || eConnectionType == TRADE_CONNECTION_PRODUCTION || (MOD_TRADE_WONDER_RESOURCE_ROUTES && eConnectionType == TRADE_CONNECTION_WONDER_RESOURCE) || (MOD_TRADE_INTERNAL_GOLD_ROUTES && eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL))
+		if (eConnectionType == TRADE_CONNECTION_FOOD || eConnectionType == TRADE_CONNECTION_PRODUCTION || (MOD_TRADE_WONDER_RESOURCE_ROUTES && eConnectionType == TRADE_CONNECTION_WONDER_RESOURCE) || eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL)
 			GET_PLAYER(eOriginPlayer).GetTreasury()->DoUpdateCityConnectionGold();
 	}
 
@@ -2529,7 +2529,7 @@ int CvPlayerTrade::GetTradeConnectionBaseValueTimes100(const TradeConnection& kT
 {
 	if (bAsOriginPlayer)
 	{
-		if (GC.getGame().GetGameTrade()->IsConnectionInternational(kTradeConnection) || (MOD_TRADE_INTERNAL_GOLD_ROUTES && kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL))
+		if (GC.getGame().GetGameTrade()->IsConnectionInternational(kTradeConnection) || kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL)
 		{
 			if (eYield == YIELD_GOLD)
 			{
@@ -2545,7 +2545,7 @@ int CvPlayerTrade::GetTradeConnectionBaseValueTimes100(const TradeConnection& kT
 			else if (eYield == YIELD_SCIENCE)
 			{
 				int iTechDifference = GC.getGame().GetGameTrade()->GetTechDifference(kTradeConnection.m_eOriginOwner, kTradeConnection.m_eDestOwner);
-				if (MOD_TRADE_INTERNAL_GOLD_ROUTES && kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL)
+				if (kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL)
 				{
 					iTechDifference = /*1*/ GD_INT_GET(TRADE_ROUTE_CS_ALLY_SCIENCE_DELTA);
 				}
@@ -2565,7 +2565,7 @@ int CvPlayerTrade::GetTradeConnectionBaseValueTimes100(const TradeConnection& kT
 
 						// Policy bump
 						int iPolicyBump = GET_PLAYER(kTradeConnection.m_eDestOwner).isMinorCiv() ? 0 : GET_PLAYER(kTradeConnection.m_eOriginOwner).GetExtraCultureandScienceTradeRoutes();
-						if (MOD_TRADE_INTERNAL_GOLD_ROUTES && kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL)
+						if (kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL)
 						{
 							iPolicyBump = 0;
 						}
@@ -2581,14 +2581,7 @@ int CvPlayerTrade::GetTradeConnectionBaseValueTimes100(const TradeConnection& kT
 				}
 				// Cultural influence bump
 				int iInfluenceBoost = 0;
-				if (MOD_TRADE_INTERNAL_GOLD_ROUTES)
-				{
-					if (GC.getGame().GetGameTrade()->IsConnectionInternational(kTradeConnection))
-					{
-						iInfluenceBoost = GET_PLAYER(kTradeConnection.m_eOriginOwner).GetCulture()->GetInfluenceTradeRouteScienceBonus(kTradeConnection.m_eDestOwner);
-					}
-				}
-				else
+				if (GC.getGame().GetGameTrade()->IsConnectionInternational(kTradeConnection))
 				{
 					iInfluenceBoost = GET_PLAYER(kTradeConnection.m_eOriginOwner).GetCulture()->GetInfluenceTradeRouteScienceBonus(kTradeConnection.m_eDestOwner);
 				}
@@ -2604,7 +2597,7 @@ int CvPlayerTrade::GetTradeConnectionBaseValueTimes100(const TradeConnection& kT
 					return 0;
 
 				int iCultureDifference = GC.getGame().GetGameTrade()->GetPolicyDifference(kTradeConnection.m_eOriginOwner, kTradeConnection.m_eDestOwner);
-				if (MOD_TRADE_INTERNAL_GOLD_ROUTES && kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL)
+				if (kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL)
 				{
 					iCultureDifference = /*1*/ GD_INT_GET(TRADE_ROUTE_CS_ALLY_CULTURE_DELTA);
 				}
@@ -2622,7 +2615,7 @@ int CvPlayerTrade::GetTradeConnectionBaseValueTimes100(const TradeConnection& kT
 			
 					// Policy bump
 					int iPolicyBump = GET_PLAYER(kTradeConnection.m_eDestOwner).isMinorCiv() ? 0 : GET_PLAYER(kTradeConnection.m_eOriginOwner).GetExtraCultureandScienceTradeRoutes();
-					if (MOD_TRADE_INTERNAL_GOLD_ROUTES && kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL)
+					if (kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL)
 					{
 						iPolicyBump = 0;
 					}
@@ -2685,7 +2678,7 @@ int CvPlayerTrade::GetTradeConnectionGPTValueTimes100(const TradeConnection& kTr
 {
 	if (bAsOriginPlayer)
 	{
-		if (GC.getGame().GetGameTrade()->IsConnectionInternational(kTradeConnection) || (MOD_TRADE_INTERNAL_GOLD_ROUTES && kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL))
+		if (GC.getGame().GetGameTrade()->IsConnectionInternational(kTradeConnection) || kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL)
 		{
 			if (eYield == YIELD_GOLD)
 			{
@@ -2740,7 +2733,7 @@ int CvPlayerTrade::GetTradeConnectionResourceValueTimes100(const TradeConnection
 {
 	if (bAsOriginPlayer)
 	{
-		if (GC.getGame().GetGameTrade()->IsConnectionInternational(kTradeConnection) || (MOD_TRADE_INTERNAL_GOLD_ROUTES && kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL))
+		if (GC.getGame().GetGameTrade()->IsConnectionInternational(kTradeConnection) || kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL)
 		{
 			if (eYield == YIELD_GOLD)
 			{
@@ -2822,7 +2815,7 @@ int CvPlayerTrade::GetTradeConnectionYourBuildingValueTimes100(const TradeConnec
 {
 	// this only applies to international trade routes, so otherwise, buzz off!
 	// por favor, don't buzz off please, gold internal trade routes
-	if (!GC.getGame().GetGameTrade()->IsConnectionInternational(kTradeConnection) && !(MOD_TRADE_INTERNAL_GOLD_ROUTES && kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL))
+	if (!GC.getGame().GetGameTrade()->IsConnectionInternational(kTradeConnection) && kTradeConnection.m_eConnectionType != TRADE_CONNECTION_GOLD_INTERNAL)
 	{
 		return 0;
 	}
@@ -2902,7 +2895,7 @@ int CvPlayerTrade::GetMinorCivGoldBonus(const TradeConnection& kTradeConnection,
 			}
 		}
 		// gold internal trade routes get bonus gold as if trading with an allied city state
-		else if (MOD_TRADE_INTERNAL_GOLD_ROUTES && kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL)
+		else if (kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL)
 		{
 			int iAllyGold = (/*2*/ GD_INT_GET(TRADE_ROUTE_CS_ALLY_GOLD) * 100);
 			if (iAllyGold > 0 && (GET_PLAYER(kTradeConnection.m_eOriginOwner).GetCurrentEra() > 0))
@@ -2920,7 +2913,7 @@ int CvPlayerTrade::GetTradeConnectionTheirBuildingValueTimes100(const TradeConne
 {
 	// this only applies to international trade routes, so otherwise, buzz off!
 	// por favor, don't buzz off please, gold internal trade routes
-	if (!GC.getGame().GetGameTrade()->IsConnectionInternational(kTradeConnection) && !(MOD_TRADE_INTERNAL_GOLD_ROUTES && kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL))
+	if (!GC.getGame().GetGameTrade()->IsConnectionInternational(kTradeConnection) && kTradeConnection.m_eConnectionType != TRADE_CONNECTION_GOLD_INTERNAL)
 	{
 		return 0;
 	}
@@ -3070,7 +3063,7 @@ int CvPlayerTrade::GetTradeConnectionPolicyValueTimes100(const TradeConnection& 
 		}
 	}
 
-	if (kTradeConnection.m_eConnectionType == TRADE_CONNECTION_INTERNATIONAL || (MOD_TRADE_INTERNAL_GOLD_ROUTES && kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL))
+	if (kTradeConnection.m_eConnectionType == TRADE_CONNECTION_INTERNATIONAL || kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL)
 	{
 	  if (eYield == YIELD_GOLD) 
 	  {
@@ -3128,7 +3121,7 @@ int CvPlayerTrade::GetTradeConnectionPolicyValueTimes100(const TradeConnection& 
 int CvPlayerTrade::GetTradeConnectionOtherTraitValueTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer)
 {
 	int iValue = 0;
-	if (kTradeConnection.m_eConnectionType == TRADE_CONNECTION_INTERNATIONAL || (MOD_TRADE_INTERNAL_GOLD_ROUTES && kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL))
+	if (kTradeConnection.m_eConnectionType == TRADE_CONNECTION_INTERNATIONAL || kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL)
 	{
 		if (bAsOriginPlayer)
 		{
@@ -3274,7 +3267,7 @@ int CvPlayerTrade::GetTradeConnectionDiplomatModifierTimes100(const TradeConnect
 int CvPlayerTrade::GetTradeConnectionOpenBordersModifierTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer)
 {
 	// Internal gold trade routes always get the full open border bonus
-	if (MOD_TRADE_INTERNAL_GOLD_ROUTES && kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL)
+	if (kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL)
 	{
 		if (bAsOriginPlayer)
 			return /*20*/ GD_INT_GET(OPEN_BORDERS_MODIFIER_TRADE_GOLD);
@@ -3682,7 +3675,7 @@ int CvPlayerTrade::GetTradeConnectionValueTimes100 (const TradeConnection& kTrad
 			}
 		}
 		// Gold internal trade routes, note that only the origin city gets any yields
-		else if (MOD_TRADE_INTERNAL_GOLD_ROUTES && kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL)
+		else if (kTradeConnection.m_eConnectionType == TRADE_CONNECTION_GOLD_INTERNAL)
 		{
 			switch (eYield)
 			{
@@ -7237,7 +7230,7 @@ void CvTradeAI::GetPrioritizedTradeRoutes(TradeConnectionList& aTradeConnectionL
 		}
 	}
 
-	if (MOD_TRADE_INTERNAL_GOLD_ROUTES)
+	if (m_pPlayer->IsGoldInternalTradeRoutes())
 	{
 		// GOLD GOLD GOLD GOLD (INTERNAL)
 		aGoldInternalSortedTR.clear();
@@ -7252,9 +7245,6 @@ void CvTradeAI::GetPrioritizedTradeRoutes(TradeConnectionList& aTradeConnectionL
 			}
 		}
 		std::stable_sort(aGoldInternalSortedTR.begin(), aGoldInternalSortedTR.end(), SortTR());
-
-		// clear list
-		aTradeConnectionList.clear();
 	}
 
 	//precalculate this, it's expensive
@@ -7313,14 +7303,11 @@ void CvTradeAI::GetPrioritizedTradeRoutes(TradeConnectionList& aTradeConnectionL
 		}
 	}
 
-	if (MOD_TRADE_INTERNAL_GOLD_ROUTES)
+	for (uint ui = 0; ui < aGoldInternalSortedTR.size(); ui++)
 	{
-		for (uint ui = 0; ui < aGoldInternalSortedTR.size(); ui++)
+		if (aGoldInternalSortedTR[ui].m_iScore > 0)
 		{
-			if (aGoldInternalSortedTR[ui].m_iScore > 0)
-			{
-				aTotalList.push_back(aGoldInternalSortedTR[ui]);
-			}
+			aTotalList.push_back(aGoldInternalSortedTR[ui]);
 		}
 	}
 

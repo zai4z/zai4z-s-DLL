@@ -628,9 +628,6 @@
 // Enables the Resource_UnitCombatProductionCostModifiersLocal and Resource_BuildingProductionCostModifiersLocal tables
 #define MOD_RESOURCES_PRODUCTION_COST_MODIFIERS						gCustomMods.isRESOURCES_PRODUCTION_COST_MODIFIERS()
 
-// Permits internal Gold trade routes (still needs the appropriate traits, etc.)
-#define MOD_TRADE_INTERNAL_GOLD_ROUTES								gCustomMods.isTRADE_INTERNAL_GOLD_ROUTES()
-
 // Permits Wonder resource (i.e. Marble) Trade Routes to be established
 #define MOD_TRADE_WONDER_RESOURCE_ROUTES							gCustomMods.isTRADE_WONDER_RESOURCE_ROUTES()
 
@@ -1679,7 +1676,6 @@ public:
 	MOD_OPT_DECL(RELIGION_EXTENSIONS);
 	MOD_OPT_DECL(RELIGION_LOCAL_RELIGIONS);
 	MOD_OPT_DECL(RESOURCES_PRODUCTION_COST_MODIFIERS);
-	MOD_OPT_DECL(TRADE_INTERNAL_GOLD_ROUTES);
 	MOD_OPT_DECL(TRADE_WONDER_RESOURCE_ROUTES);
 	MOD_OPT_DECL(TRAITS_TRADE_ROUTE_PRODUCTION_SIPHON);
 	MOD_OPT_DECL(TRAITS_YIELD_FROM_ROUTE_MOVEMENT_IN_FOREIGN_TERRITORY);

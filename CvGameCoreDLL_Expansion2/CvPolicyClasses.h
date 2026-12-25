@@ -308,6 +308,7 @@ public:
 	int GetPuppetProdMod() const;
 	int GetOccupiedProdMod() const;
 	int GetInternalTradeGold() const;
+	bool IsGoldInternalTradeRoutes() const;
 	int GetFreeWCVotes() const;
 	int GetSpySecurityModifier() const;
 	int GetVotesPerFollowingCityTimes100() const;
@@ -747,6 +748,7 @@ private:
 	int m_iCultureBombBoost;
 	bool m_bRetainRazedTerritory;
 	int m_iInternalTradeGold;
+	bool m_bGoldInternalTradeRoutes;
 	int m_iFreeWCVotes;
 	int m_iSpySecurityModifier;
 	int m_iVotesPerFollowingCityTimes100;

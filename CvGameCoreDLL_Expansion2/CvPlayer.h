@@ -1847,6 +1847,9 @@ public:
 	int GetGoldInternalTrade() const;
 	void changeGoldInternalTrade(int iChange);
 
+	bool IsGoldInternalTradeRoutes() const;
+	void ChangeGoldInternalTradeRoutes(int iChange);
+
 	int GetFreeWCVotes() const;
 	void changeFreeWCVotes(int iChange);
 
@@ -3150,6 +3153,7 @@ protected:
 	int m_iPuppetProdMod;
 	int m_iOccupiedProdMod;
 	int m_iGoldInternalTrade;
+	int m_iGoldInternalTradeRoutes;
 	int m_iFreeWCVotes;
 	int m_iVotesPerFollowingCityTimes100;
 	int m_iInfluenceGPExpend;
@@ -3963,6 +3967,7 @@ SYNC_ARCHIVE_VAR(int, m_iRetainRazedTerritory)
 SYNC_ARCHIVE_VAR(int, m_iPuppetProdMod)
 SYNC_ARCHIVE_VAR(int, m_iOccupiedProdMod)
 SYNC_ARCHIVE_VAR(int, m_iGoldInternalTrade)
+SYNC_ARCHIVE_VAR(int, m_iGoldInternalTradeRoutes)
 SYNC_ARCHIVE_VAR(int, m_iFreeWCVotes)
 SYNC_ARCHIVE_VAR(int, m_iVotesPerFollowingCityTimes100)
 SYNC_ARCHIVE_VAR(int, m_iInfluenceGPExpend)
