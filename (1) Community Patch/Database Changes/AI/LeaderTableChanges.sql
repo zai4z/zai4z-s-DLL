@@ -34,8 +34,9 @@ CREATE TABLE Leaders_NEW (
 );
 
 INSERT INTO Leaders_NEW
+	(Type, Description, Civilopedia, CivilopediaTag, ArtDefineTag, VictoryCompetitiveness, WonderCompetitiveness, MinorCivCompetitiveness, Boldness, DiploBalance, WarmongerHate, DoFWillingness, DenounceWillingness, WorkWithWillingness, WorkAgainstWillingness, Loyalty, Forgiveness, Neediness, Meanness, Chattiness, PortraitIndex, IconAtlas, PackageID)
 SELECT
-	NULL, Type, Description, Civilopedia, CivilopediaTag, ArtDefineTag, NULL, NULL, VictoryCompetitiveness, WonderCompetitiveness, MinorCivCompetitiveness, Boldness, DiploBalance, WarmongerHate, DoFWillingness, DenounceWillingness, Loyalty, Forgiveness, Neediness, Meanness, Chattiness, 0, 0, PortraitIndex, IconAtlas, PackageID
+	Type, Description, Civilopedia, CivilopediaTag, ArtDefineTag, VictoryCompetitiveness, WonderCompetitiveness, MinorCivCompetitiveness, Boldness, DiploBalance, WarmongerHate, DoFWillingness, DenounceWillingness, WorkWithWillingness, WorkAgainstWillingness, Loyalty, Forgiveness, Neediness, Meanness, Chattiness, PortraitIndex, IconAtlas, PackageID
 FROM Leaders;
 
 DROP TABLE Leaders;
@@ -49,9 +50,9 @@ CREATE TABLE Leader_MajorCivApproachBiases_NEW (
 );
 
 INSERT INTO Leader_MajorCivApproachBiases_NEW
-	(LeaderType, MajorCivApproachType)
+	(LeaderType, MajorCivApproachType, Bias)
 SELECT
-	LeaderType, MajorCivApproachType
+	LeaderType, MajorCivApproachType, Bias
 FROM Leader_MajorCivApproachBiases;
 
 DROP TABLE Leader_MajorCivApproachBiases;
@@ -66,9 +67,9 @@ CREATE TABLE Leader_MinorCivApproachBiases_NEW (
 );
 
 INSERT INTO Leader_MinorCivApproachBiases_NEW
-	(LeaderType, MinorCivApproachType)
+	(LeaderType, MinorCivApproachType, Bias)
 SELECT
-	LeaderType, MinorCivApproachType
+	LeaderType, MinorCivApproachType, Bias
 FROM Leader_MinorCivApproachBiases;
 
 DROP TABLE Leader_MinorCivApproachBiases;
