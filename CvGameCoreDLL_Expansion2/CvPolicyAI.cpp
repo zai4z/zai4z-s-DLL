@@ -2442,15 +2442,16 @@ Firaxis::Array< int, NUM_YIELD_TYPES > CvPolicyAI::WeightPolicyAttributes(CvPlay
 			yield[YIELD_GOLD] += PolicyInfo->GetMilitaryUnitGiftExtraInfluence();
 		}
 	}
+	// Influence is stored times 100 (500 = 5 Influence per turn)
 	if (PolicyInfo->GetProtectedMinorPerTurnInfluence() != 0)
 	{
-		if (pPlayerTraits->IsWarmonger())
+		if (pPlayerTraits->IsDiplomat())
 		{
-			yield[YIELD_GOLD] += PolicyInfo->GetProtectedMinorPerTurnInfluence() * 5;
+			yield[YIELD_GOLD] += PolicyInfo->GetProtectedMinorPerTurnInfluence() / 5;
 		}
 		else
 		{
-			yield[YIELD_GOLD] += PolicyInfo->GetProtectedMinorPerTurnInfluence();
+			yield[YIELD_GOLD] += PolicyInfo->GetProtectedMinorPerTurnInfluence() / 20;
 		}
 	}
 	// Influence is stored times 100 (1000 = 10 Influence per turn)
