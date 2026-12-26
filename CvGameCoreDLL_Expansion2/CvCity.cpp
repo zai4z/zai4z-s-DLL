@@ -21594,6 +21594,10 @@ int CvCity::GetUnhappinessFromOccupation() const
 	if (!MOD_BALANCE_VP)
 		fUnhappiness *= 100;
 
+	// Mod (Policies, etc.)
+	fUnhappiness *= 100 + GET_PLAYER(getOwner()).GetOccupiedPopulationUnhappinessMod();
+	fUnhappiness /= 100;
+
 	fUnhappiness *= 100 + GET_PLAYER(getOwner()).GetPlayerTraits()->GetPopulationUnhappinessModifier();
 	fUnhappiness /= 100;
 

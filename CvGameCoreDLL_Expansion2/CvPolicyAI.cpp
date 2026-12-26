@@ -1603,30 +1603,31 @@ Firaxis::Array< int, NUM_YIELD_TYPES > CvPolicyAI::WeightPolicyAttributes(CvPlay
 	{
 		yield[YIELD_FOOD] += PolicyInfo->GetExtraNaturalWonderHappiness() * 25;
 	}
+	// Negative modifiers reduce Unhappiness, so they should increase the score
 	if (PolicyInfo->GetUnhappinessMod() != 0)
 	{
-		yield[YIELD_FOOD] += PolicyInfo->GetUnhappinessMod() * 10;
+		yield[YIELD_FOOD] += PolicyInfo->GetUnhappinessMod() * -10;
 	}
 	if (PolicyInfo->GetCityCountUnhappinessMod() != 0)
 	{
-		yield[YIELD_FOOD] += PolicyInfo->GetCityCountUnhappinessMod() * 10;
+		yield[YIELD_FOOD] += PolicyInfo->GetCityCountUnhappinessMod() * -10;
 	}
 	if (PolicyInfo->GetOccupiedPopulationUnhappinessMod() != 0)
 	{
 		if (pPlayerTraits->IsWarmonger())
 		{
-			yield[YIELD_FOOD] += PolicyInfo->GetOccupiedPopulationUnhappinessMod() * 5;
+			yield[YIELD_FOOD] += PolicyInfo->GetOccupiedPopulationUnhappinessMod() * -5;
 		}
 		else
 		{
-			yield[YIELD_FOOD] += PolicyInfo->GetOccupiedPopulationUnhappinessMod() * 2;
+			yield[YIELD_FOOD] += PolicyInfo->GetOccupiedPopulationUnhappinessMod() * -2;
 		}
 	}
 	if (PolicyInfo->GetCapitalUnhappinessMod() != 0)
 	{
 		if (pPlayerTraits->IsSmaller())
 		{
-			yield[YIELD_FOOD] += PolicyInfo->GetCapitalUnhappinessMod();
+			yield[YIELD_FOOD] -= PolicyInfo->GetCapitalUnhappinessMod();
 		}
 		else
 		{
