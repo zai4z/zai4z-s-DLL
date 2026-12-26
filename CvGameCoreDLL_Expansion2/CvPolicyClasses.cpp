@@ -228,6 +228,7 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_bAbleToAnnexCityStates(false),
 	m_bOneShot(false),
 	m_bIsOnlyTradeSameIdeology(false),
+	m_bInquisitorsProtectAllCities(false),
 	m_bIncludesOneShotFreeUnits(false),
 	m_iDistressFlatReduction(0),
 	m_iPovertyFlatReduction(0),
@@ -698,6 +699,7 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_bAbleToAnnexCityStates = kResults.GetBool("AbleToAnnexCityStates");
 	m_bOneShot = kResults.GetBool("OneShot");
 	m_bIsOnlyTradeSameIdeology = kResults.GetBool("IsOnlyTradeSameIdeology");
+	m_bInquisitorsProtectAllCities = kResults.GetBool("InquisitorsProtectAllCities");
 	m_bIncludesOneShotFreeUnits = kResults.GetBool("IncludesOneShotFreeUnits");
 	m_iDistressFlatReduction = kResults.GetInt("DistressFlatReduction");
 	m_iPovertyFlatReduction = kResults.GetInt("PovertyFlatReduction");
@@ -2485,6 +2487,12 @@ bool CvPolicyEntry::IsOnlyTradeSameIdeology() const
 	return m_bIsOnlyTradeSameIdeology;
 }
 
+/// Do our Inquisitors keep other religions out of any adjacent city, no matter who owns it?
+bool CvPolicyEntry::IsInquisitorsProtectAllCities() const
+{
+	return m_bInquisitorsProtectAllCities;
+}
+
 /// Is this a one shot policy effect
 bool CvPolicyEntry::IsOneShot() const
 {
@@ -4006,7 +4014,8 @@ CvPlayerPolicies::CvPlayerPolicies():
 	m_pPolicyAI(NULL),
 	m_pPolicies(NULL),
 	m_pPlayer(NULL),
-	m_bHasImprovementAdjacentHeal(false)
+	m_bHasImprovementAdjacentHeal(false),
+	m_bInquisitorsProtectAllCities(false)
 {
 	m_vBuildingClassHappinessModifier.resize(GC.getNumBuildingClassInfos(), 0);
 }
@@ -4106,6 +4115,7 @@ void CvPlayerPolicies::Reset()
 	m_vImprovementDefenseModifier.clear();
 	m_vImprovementAdjacentHeal.clear();
 	m_bHasImprovementAdjacentHeal = false;
+	m_bInquisitorsProtectAllCities = false;
 
 	// Reset AI too
 	m_pPolicyAI->Reset();
@@ -4246,6 +4256,7 @@ void CvPlayerPolicies::UpdateModifierCache()
 	m_vImprovementAdjacentHeal.clear();
 	m_vImprovementAdjacentHeal.resize(GC.getNumImprovementInfos(), 0);
 	m_bHasImprovementAdjacentHeal = false;
+	m_bInquisitorsProtectAllCities = false;
 
 	for (int i = 0; i < m_pPolicies->GetNumPolicies(); i++)
 	{
@@ -4255,6 +4266,9 @@ void CvPlayerPolicies::UpdateModifierCache()
 		CvPolicyEntry* pkPolicyInfo = m_pPolicies->GetPolicyEntry(i);
 		if (!pkPolicyInfo)
 			continue;
+
+		if (pkPolicyInfo->IsInquisitorsProtectAllCities())
+			m_bInquisitorsProtectAllCities = true;
 
 		for (int j = 0; j < GC.getNumImprovementInfos(); j++)
 		{
@@ -4652,6 +4666,12 @@ int CvPlayerPolicies::GetImprovementAdjacentHeal(ImprovementTypes eImprovement) 
 bool CvPlayerPolicies::HasImprovementAdjacentHeal() const
 {
 	return m_bHasImprovementAdjacentHeal;
+}
+
+/// Do our Inquisitors keep other religions out of any adjacent city, no matter who owns it?
+bool CvPlayerPolicies::IsInquisitorsProtectAllCities() const
+{
+	return m_bInquisitorsProtectAllCities;
 }
 
 /// Get culture change from policies for a specific improvement

@@ -397,6 +397,7 @@ public:
 	int* GetFilmYieldChangesArray() const;
 
 	bool IsOnlyTradeSameIdeology() const;
+	bool IsInquisitorsProtectAllCities() const;
 
 	int GetYieldFromUnitProduction(int i) const;
 	int* GetYieldFromUnitProductionArray() const;
@@ -660,6 +661,7 @@ private:
 	bool m_bAbleToAnnexCityStates;
 
 	bool m_bIsOnlyTradeSameIdeology;
+	bool m_bInquisitorsProtectAllCities;
 	bool m_bOneShot;
 	bool m_bIncludesOneShotFreeUnits;
 
@@ -1080,6 +1082,7 @@ public:
 	int GetImprovementDefenseModifier(ImprovementTypes eImprovement) const;
 	int GetImprovementAdjacentHeal(ImprovementTypes eImprovement) const;
 	bool HasImprovementAdjacentHeal() const;
+	bool IsInquisitorsProtectAllCities() const;
 
 	bool HasPolicyEncouragingGarrisons() const;
 	bool HasPolicyGrantingReformationBelief() const;
@@ -1160,6 +1163,7 @@ private:
 	std::vector<int> m_vImprovementDefenseModifier;
 	std::vector<int> m_vImprovementAdjacentHeal;
 	bool m_bHasImprovementAdjacentHeal;
+	bool m_bInquisitorsProtectAllCities;
 
 	// Logging functions
 	void LogFlavorChange(FlavorTypes eFlavor, int change, const char* reason, bool start);

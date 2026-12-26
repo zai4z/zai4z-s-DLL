@@ -4553,9 +4553,9 @@ bool CvCityReligions::IsDefendedByOurInquisitor(ReligionTypes eReligion, CvUnit*
 			if (!pkEntry || !pkEntry->IsProhibitsSpread())
 				continue;
 
-			// Ignore any units that belong to someone else
+			// Ignore any units that belong to someone else, unless a policy lets their Inquisitors protect all cities
 			PlayerTypes eUnitOwner = pLoopUnit->getOwner();
-			if (eUnitOwner != eCityOwner)
+			if (eUnitOwner != eCityOwner && !GET_PLAYER(eUnitOwner).GetPlayerPolicies()->IsInquisitorsProtectAllCities())
 			{
 				bool bAllyUnit = false;
 				if (MOD_RELIGION_ALLIED_INQUISITORS && GET_PLAYER(eCityOwner).isMinorCiv())
@@ -4600,9 +4600,9 @@ bool CvCityReligions::IsDefendedAgainstSpread(ReligionTypes eReligion)
 			if (!pkEntry || !pkEntry->IsProhibitsSpread())
 				continue;
 
-			// Ignore any units that belong to someone else
+			// Ignore any units that belong to someone else, unless a policy lets their Inquisitors protect all cities
 			PlayerTypes eUnitOwner = pLoopUnit->getOwner();
-			if (eUnitOwner != eCityOwner)
+			if (eUnitOwner != eCityOwner && !GET_PLAYER(eUnitOwner).GetPlayerPolicies()->IsInquisitorsProtectAllCities())
 			{
 				bool bAllyUnit = false;
 				if (MOD_RELIGION_ALLIED_INQUISITORS && GET_PLAYER(eCityOwner).isMinorCiv())

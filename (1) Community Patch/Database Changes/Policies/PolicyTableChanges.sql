@@ -341,6 +341,9 @@ ALTER TABLE Policies ADD ExtraMissionaryStrength integer DEFAULT 0;
 -- Missionaries gain % more strength
 ALTER TABLE Policies ADD ExtraMissionarySpreads integer DEFAULT 0;
 
+-- Inquisitors keep other religions out of any adjacent city, no matter who owns it. Unless the player spreading is the city owner
+ALTER TABLE Policies ADD InquisitorsProtectAllCities boolean DEFAULT 0;
+
 ALTER TABLE Policies ADD GreatDiplomatRateModifier integer DEFAULT 0;
 
 -- Policy Branch - number of unlocked policies (finishers excluded) before branch is unlocked.
