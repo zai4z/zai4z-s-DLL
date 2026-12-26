@@ -400,6 +400,15 @@
 		<Column name="Happiness" type="integer" default="0"/>
 	</Table>
 
+	<!-- POLICY: Improvements of this type in your territory that are not pillaged give your team's units on them DefenseModifier% defense (added to Improvements.DefenseModifier),
+	and heal your units on or next to them by AdjacentHeal HP every turn, even if they moved or fought (only the best AdjacentHeal in range counts). -->
+	<Table name="Policy_ImprovementDefense">
+		<Column name="PolicyType" type="text" reference="Policies(Type)"/>
+		<Column name="ImprovementType" type="text" reference="Improvements(Type)"/>
+		<Column name="DefenseModifier" type="integer" default="0"/>
+		<Column name="AdjacentHeal" type="integer" default="0"/>
+	</Table>
+
 	<!-- POLICY: Allows you to grant a yield when a city produces a unit. Yield below is % of unit's production (so higher production units make more!) -->	
 	<Table name="Policy_YieldFromUnitProduction">
 		<Column name="PolicyType" type="text" reference="Policies(Type)"/>

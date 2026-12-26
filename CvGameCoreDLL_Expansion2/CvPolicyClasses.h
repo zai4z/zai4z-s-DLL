@@ -278,6 +278,8 @@ public:
 	int GetTourismByUnitClassCreated(int i) const;
 	int GetImprovementCultureChanges(int i) const;
 	int GetImprovementHappiness(int i) const;
+	int GetImprovementDefenseModifier(int i) const;
+	int GetImprovementAdjacentHeal(int i) const;
 
 	int GetHurryModifier(int i) const;
 	bool IsSpecialistValid(int i) const;
@@ -711,6 +713,8 @@ private:
 	int* m_piSpecialistExtraYield;
 	int* m_piImprovementCultureChange;
 	int* m_piImprovementHappiness;
+	int* m_piImprovementDefenseModifier;
+	int* m_piImprovementAdjacentHeal;
 	bool* m_pabFreePromotion;
 	int* m_paiUnitCombatProductionModifiers;
 	int* m_paiUnitCombatFreeExperiences;
@@ -1073,6 +1077,9 @@ public:
 
 	int GetImprovementCultureChange(ImprovementTypes eImprovement);
 	int GetImprovementHappiness(ImprovementTypes eImprovement) const;
+	int GetImprovementDefenseModifier(ImprovementTypes eImprovement) const;
+	int GetImprovementAdjacentHeal(ImprovementTypes eImprovement) const;
+	bool HasImprovementAdjacentHeal() const;
 
 	bool HasPolicyEncouragingGarrisons() const;
 	bool HasPolicyGrantingReformationBelief() const;
@@ -1150,6 +1157,9 @@ private:
 
 	void UpdateModifierCache();
 	std::vector<int> m_vBuildingClassHappinessModifier;
+	std::vector<int> m_vImprovementDefenseModifier;
+	std::vector<int> m_vImprovementAdjacentHeal;
+	bool m_bHasImprovementAdjacentHeal;
 
 	// Logging functions
 	void LogFlavorChange(FlavorTypes eFlavor, int change, const char* reason, bool start);

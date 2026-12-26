@@ -3895,6 +3895,11 @@ int CvPlot::defenseModifier(TeamTypes eDefender, bool bIgnoreImprovement, bool b
 				CvImprovementEntry* pkImprovement = GC.getImprovementInfo(eImprovement);
 				if (pkImprovement)
 					iModifier += pkImprovement->GetDefenseModifier();
+
+				// The owner's policies can make their improvements stronger
+				PlayerTypes eImprovementOwner = bForHelp ? getRevealedOwner(GC.getGame().getActiveTeam()) : getOwner();
+				if (eImprovementOwner != NO_PLAYER)
+					iModifier += GET_PLAYER(eImprovementOwner).GetPlayerPolicies()->GetImprovementDefenseModifier(eImprovement);
 			}
 		}
 	}
@@ -14652,6 +14657,28 @@ bool CvPlot::IsEligibleForHiddenDigSite(bool bSkip)
 }
 
 //	--------------------------------------------------------------------------------
+/// HP this player's units heal each turn on this plot thanks to their own improvements here or next to it (only the best one counts)
+int CvPlot::GetHealFromNearbyImprovements(PlayerTypes ePlayer) const
+{
+	VALIDATE_OBJECT();
+	const CvPlayerPolicies* pPolicies = GET_PLAYER(ePlayer).GetPlayerPolicies();
+	if (!pPolicies->HasImprovementAdjacentHeal())
+		return 0;
+
+	int iHeal = 0;
+	for (int i = 0; i < RING1_PLOTS; i++)
+	{
+		CvPlot* pLoopPlot = iterateRingPlots(this, i);
+		if (pLoopPlot == NULL || pLoopPlot->getOwner() != ePlayer)
+			continue;
+
+		if (pLoopPlot->getImprovementType() != NO_IMPROVEMENT && !pLoopPlot->IsImprovementPillaged())
+			iHeal = max(iHeal, pPolicies->GetImprovementAdjacentHeal(pLoopPlot->getImprovementType()));
+	}
+
+	return iHeal;
+}
+
 // Citadel
 int CvPlot::GetDamageFromAdjacentPlots(PlayerTypes ePlayer) const
 {
@@ -16111,7 +16138,7 @@ int CvPlot::GetDefenseBuildValue(PlayerTypes eOwner, BuildTypes eBuild, Improvem
 	}
 
 	CvImprovementEntry* pkImprovementInfo = GC.getImprovementInfo(eImprovement);
-	int iImprovementDefenseModifier = pkImprovementInfo->GetDefenseModifier();
+	int iImprovementDefenseModifier = pkImprovementInfo->GetDefenseModifier() + kPlayer.GetPlayerPolicies()->GetImprovementDefenseModifier(eImprovement);
 	int iImprovementDamage = pkImprovementInfo->GetNearbyEnemyDamage();
 	int iCultureBombRadius = pkImprovementInfo->GetCultureBombRadius();
 

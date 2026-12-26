@@ -8089,6 +8089,10 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 			iTotalHeal *= 2;
 		}
 	}
+
+	// Improvements that heal nearby units (from policies)
+	iTotalHeal += pPlot->GetHealFromNearbyImprovements(getOwner());
+
 	return iTotalHeal;
 }
 
@@ -8212,6 +8216,12 @@ void CvUnit::doHeal()
 				}
 			}
 		}
+	}
+	else if (IsHurt() && !isDelayedDeath() && !IsCannotHeal(true)) //can't heal normally (e.g. moved or fought), but improvements can still heal us
+	{
+		int iHeal = plot()->GetHealFromNearbyImprovements(getOwner());
+		if (iHeal > 0)
+			changeDamage(-iHeal);
 	}
 }
 

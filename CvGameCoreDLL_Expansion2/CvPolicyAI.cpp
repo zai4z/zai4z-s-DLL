@@ -2453,15 +2453,16 @@ Firaxis::Array< int, NUM_YIELD_TYPES > CvPolicyAI::WeightPolicyAttributes(CvPlay
 			yield[YIELD_GOLD] += PolicyInfo->GetProtectedMinorPerTurnInfluence();
 		}
 	}
+	// Influence is stored times 100 (1000 = 10 Influence per turn)
 	if (PolicyInfo->GetAfraidMinorPerTurnInfluence() != 0)
 	{
 		if (pPlayerTraits->IsWarmonger())
 		{
-			yield[YIELD_GOLD] += PolicyInfo->GetAfraidMinorPerTurnInfluence() * 5;
+			yield[YIELD_GOLD] += PolicyInfo->GetAfraidMinorPerTurnInfluence() / 5;
 		}
 		else
 		{
-			yield[YIELD_GOLD] += PolicyInfo->GetAfraidMinorPerTurnInfluence();
+			yield[YIELD_GOLD] += PolicyInfo->GetAfraidMinorPerTurnInfluence() / 20;
 		}
 	}
 	if (PolicyInfo->GetMinorBullyScoreModifier() != 0)
@@ -3954,6 +3955,14 @@ Firaxis::Array< int, NUM_YIELD_TYPES > CvPolicyAI::WeightPolicyAttributes(CvPlay
 
 		if (NumImprovements <= 0)
 			continue;
+
+		int iImprovementDefense = PolicyInfo->GetImprovementDefenseModifier(eImprovement) / 10 + PolicyInfo->GetImprovementAdjacentHeal(eImprovement);
+		if (iImprovementDefense != 0)
+		{
+			// More of these are less likely to all be near the front
+			iImprovementDefense *= min(5, NumImprovements);
+			yield[YIELD_GREAT_GENERAL_POINTS] += pPlayerTraits->IsWarmonger() ? iImprovementDefense : iImprovementDefense / 2;
+		}
 
 		if (PolicyInfo->GetImprovementCultureChanges(eImprovement) != 0)
 		{

@@ -263,6 +263,8 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_piGreatWorkYieldChange(NULL),
 	m_piSpecialistExtraYield(NULL),
 	m_piImprovementHappiness(NULL),
+	m_piImprovementDefenseModifier(NULL),
+	m_piImprovementAdjacentHeal(NULL),
 	m_pabFreePromotion(NULL),
 	m_paiUnitCombatProductionModifiers(NULL),
 	m_paiUnitCombatFreeExperiences(NULL),
@@ -407,6 +409,8 @@ CvPolicyEntry::~CvPolicyEntry(void)
 	SAFE_DELETE_ARRAY(m_piSpecialistExtraYield);
 	SAFE_DELETE_ARRAY(m_piImprovementCultureChange);
 	SAFE_DELETE_ARRAY(m_piImprovementHappiness);
+	SAFE_DELETE_ARRAY(m_piImprovementDefenseModifier);
+	SAFE_DELETE_ARRAY(m_piImprovementAdjacentHeal);
 	SAFE_DELETE_ARRAY(m_pabFreePromotion);
 	SAFE_DELETE_ARRAY(m_paiUnitCombatProductionModifiers);
 	SAFE_DELETE_ARRAY(m_paiUnitCombatFreeExperiences);
@@ -1228,6 +1232,10 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 
 	//ImprovementHappiness
 	kUtility.PopulateArrayByValue(m_piImprovementHappiness, "Improvements", "Policy_ImprovementHappiness", "ImprovementType", "PolicyType", szPolicyType, "Happiness");
+
+	//ImprovementDefense
+	kUtility.PopulateArrayByValue(m_piImprovementDefenseModifier, "Improvements", "Policy_ImprovementDefense", "ImprovementType", "PolicyType", szPolicyType, "DefenseModifier");
+	kUtility.PopulateArrayByValue(m_piImprovementAdjacentHeal, "Improvements", "Policy_ImprovementDefense", "ImprovementType", "PolicyType", szPolicyType, "AdjacentHeal");
 
 	kUtility.SetYields(m_piYieldForSpyID, "Policy_YieldForSpyID", "PolicyType", szPolicyType);
 	kUtility.SetYields(m_piYieldForLiberation, "Policy_YieldForLiberation", "PolicyType", szPolicyType);
@@ -3658,6 +3666,22 @@ int CvPolicyEntry::GetImprovementHappiness(int i) const
 	return m_piImprovementHappiness ? m_piImprovementHappiness[i] : 0;
 }
 
+/// Extra defense for units on an improvement of a specific type
+int CvPolicyEntry::GetImprovementDefenseModifier(int i) const
+{
+	PRECONDITION(i < GC.getNumImprovementInfos(), "Index out of bounds");
+	PRECONDITION(i > -1, "Index out of bounds");
+	return m_piImprovementDefenseModifier ? m_piImprovementDefenseModifier[i] : 0;
+}
+
+/// HP healed each turn by units on or next to an improvement of a specific type
+int CvPolicyEntry::GetImprovementAdjacentHeal(int i) const
+{
+	PRECONDITION(i < GC.getNumImprovementInfos(), "Index out of bounds");
+	PRECONDITION(i > -1, "Index out of bounds");
+	return m_piImprovementAdjacentHeal ? m_piImprovementAdjacentHeal[i] : 0;
+}
+
 /// Yields whenever you identify a foreign spy
 int CvPolicyEntry::GetYieldForSpyID(int i) const
 {
@@ -3981,7 +4005,8 @@ CvPlayerPolicies::CvPlayerPolicies():
 	m_paePolicyBlockedBranchCheck(NULL),
 	m_pPolicyAI(NULL),
 	m_pPolicies(NULL),
-	m_pPlayer(NULL)
+	m_pPlayer(NULL),
+	m_bHasImprovementAdjacentHeal(false)
 {
 	m_vBuildingClassHappinessModifier.resize(GC.getNumBuildingClassInfos(), 0);
 }
@@ -4077,6 +4102,10 @@ void CvPlayerPolicies::Reset()
 
 	m_aiPolicyModifiers.clear();
 	m_aiPolicyModifiers.resize(NUM_POLICY_MODIFIER_TYPE, 0);
+
+	m_vImprovementDefenseModifier.clear();
+	m_vImprovementAdjacentHeal.clear();
+	m_bHasImprovementAdjacentHeal = false;
 
 	// Reset AI too
 	m_pPolicyAI->Reset();
@@ -4209,6 +4238,31 @@ void CvPlayerPolicies::UpdateModifierCache()
 		}
 
 		m_vBuildingClassHappinessModifier[j] = iHappiness;
+	}
+
+	// Improvement defense and healing (checked very often by the pathfinder and tactical AI)
+	m_vImprovementDefenseModifier.clear();
+	m_vImprovementDefenseModifier.resize(GC.getNumImprovementInfos(), 0);
+	m_vImprovementAdjacentHeal.clear();
+	m_vImprovementAdjacentHeal.resize(GC.getNumImprovementInfos(), 0);
+	m_bHasImprovementAdjacentHeal = false;
+
+	for (int i = 0; i < m_pPolicies->GetNumPolicies(); i++)
+	{
+		if (!m_pabHasPolicy[i] || IsPolicyBlocked((PolicyTypes)i))
+			continue;
+
+		CvPolicyEntry* pkPolicyInfo = m_pPolicies->GetPolicyEntry(i);
+		if (!pkPolicyInfo)
+			continue;
+
+		for (int j = 0; j < GC.getNumImprovementInfos(); j++)
+		{
+			m_vImprovementDefenseModifier[j] += pkPolicyInfo->GetImprovementDefenseModifier(j);
+			m_vImprovementAdjacentHeal[j] += pkPolicyInfo->GetImprovementAdjacentHeal(j);
+			if (m_vImprovementAdjacentHeal[j] > 0)
+				m_bHasImprovementAdjacentHeal = true;
+		}
 	}
 }
 
@@ -4574,6 +4628,30 @@ int CvPlayerPolicies::GetImprovementHappiness(ImprovementTypes eImprovement) con
 	}
 
 	return iHappiness;
+}
+
+/// Get extra defense from policies for units on an improvement of a specific type
+int CvPlayerPolicies::GetImprovementDefenseModifier(ImprovementTypes eImprovement) const
+{
+	if (eImprovement > NO_IMPROVEMENT && eImprovement < (int)m_vImprovementDefenseModifier.size())
+		return m_vImprovementDefenseModifier[eImprovement];
+
+	return 0;
+}
+
+/// Get HP healed each turn from policies for units on or next to an improvement of a specific type
+int CvPlayerPolicies::GetImprovementAdjacentHeal(ImprovementTypes eImprovement) const
+{
+	if (eImprovement > NO_IMPROVEMENT && eImprovement < (int)m_vImprovementAdjacentHeal.size())
+		return m_vImprovementAdjacentHeal[eImprovement];
+
+	return 0;
+}
+
+/// Do any of our policies make an improvement heal units?
+bool CvPlayerPolicies::HasImprovementAdjacentHeal() const
+{
+	return m_bHasImprovementAdjacentHeal;
 }
 
 /// Get culture change from policies for a specific improvement

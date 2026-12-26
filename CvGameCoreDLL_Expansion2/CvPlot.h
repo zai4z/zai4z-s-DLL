@@ -778,6 +778,7 @@ public:
 	bool IsEligibleForHiddenDigSite(bool bSkip);
 
 	int GetDamageFromAdjacentPlots(PlayerTypes ePlayer) const;
+	int GetHealFromNearbyImprovements(PlayerTypes ePlayer) const;
 
 	bool IsCivilization(CivilizationTypes iCivilizationType) const;
 	bool HasFeature(FeatureTypes iFeatureType) const;
