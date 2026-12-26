@@ -43,6 +43,9 @@ public:
 	// Ideology
 	void DoChooseIdeology(CvPlayer* pPlayer);
 	void DoConsiderIdeologySwitch(CvPlayer* pPlayer);
+	int GetReligiousVictoryProgress(CvPlayer* pPlayer) const;
+	bool IsGoingForReligiousVictory(CvPlayer* pPlayer) const;
+	bool IsIdeologySuitedToGoal(CvPlayer* pPlayer, PolicyBranchTypes eIdeology) const;
 	int GetBranchBuildingHappiness(CvPlayer* pPlayer, PolicyBranchTypes eBranch);
 	int GetNumHappinessPolicies(CvPlayer* pPlayer, PolicyBranchTypes eBranch);
 

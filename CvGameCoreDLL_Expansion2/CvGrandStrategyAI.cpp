@@ -1958,7 +1958,7 @@ int CvGrandStrategyAI::GetGuessOtherPlayerConquestPriority(PlayerTypes ePlayer, 
 	// Majors Conquered
 	iConquestPriority += GetPlayer()->GetDiplomacyAI()->GetPlayerNumMajorsConquered(ePlayer) * /*15*/ GD_INT_GET(AI_GRAND_STRATEGY_CONQUEST_WEIGHT_PER_MAJOR_CONQUERED);
 
-	//Autocracy is usually a sure bet for conquest strategy.
+	//Autocracy and Order are usually a sure bet for conquest strategy.
 	//More than half of all Capitals?
 	if(GET_PLAYER(ePlayer).GetNumCapitalCities() >= 1 && (GET_PLAYER(ePlayer).GetNumCapitalCities() >= (GC.getGame().GetNumMajorCivsEver() / 2)))
 	{
@@ -2030,7 +2030,7 @@ int CvGrandStrategyAI::GetGuessOtherPlayerCulturePriority(PlayerTypes ePlayer, i
 	//Freedom is usually a sure bet for culture strategy.
 	PolicyBranchTypes eCurrentBranchType = GET_PLAYER(ePlayer).GetPlayerPolicies()->GetLateGamePolicyTree();
 
-	if (eCurrentBranchType == (PolicyBranchTypes)GD_INT_GET(POLICY_BRANCH_FREEDOM) || eCurrentBranchType == (PolicyBranchTypes)GD_INT_GET(POLICY_BRANCH_AUTOCRACY))
+	if (eCurrentBranchType == (PolicyBranchTypes)GD_INT_GET(POLICY_BRANCH_FREEDOM))
 	{
 		iCulturePriority *= 3;
 		iCulturePriority /= 2;
@@ -2075,7 +2075,7 @@ int CvGrandStrategyAI::GetGuessOtherPlayerUnitedNationsPriority(PlayerTypes ePla
 	//Freedom is usually a sure bet for diplomatic strategy.
 	PolicyBranchTypes eCurrentBranchType = GET_PLAYER(ePlayer).GetPlayerPolicies()->GetLateGamePolicyTree();
 
-	if (eCurrentBranchType == (PolicyBranchTypes)GD_INT_GET(POLICY_BRANCH_FREEDOM) || eCurrentBranchType == (PolicyBranchTypes)GD_INT_GET(POLICY_BRANCH_AUTOCRACY))
+	if (eCurrentBranchType == (PolicyBranchTypes)GD_INT_GET(POLICY_BRANCH_FREEDOM))
 	{
 		iPriority *= 3;
 		iPriority /= 2;
@@ -2118,7 +2118,8 @@ int CvGrandStrategyAI::GetGuessOtherPlayerSpaceshipPriority(PlayerTypes ePlayer,
 	int iSSPriority = (iNumTechs - iWorldNumTechsAverage) * /*600*/ GD_INT_GET(AI_GS_SS_TECH_PROGRESS_MOD) / max(iWorldNumTechsAverage, 1);
 
 	PolicyBranchTypes eCurrentBranchType = GET_PLAYER(ePlayer).GetPlayerPolicies()->GetLateGamePolicyTree();
-	if (eCurrentBranchType == (PolicyBranchTypes)GD_INT_GET(POLICY_BRANCH_ORDER) || eCurrentBranchType == (PolicyBranchTypes)GD_INT_GET(POLICY_BRANCH_FREEDOM))
+	//Order is usually a sure bet for science strategy.
+	if (eCurrentBranchType == (PolicyBranchTypes)GD_INT_GET(POLICY_BRANCH_ORDER))
 	{
 		iSSPriority *= 3;
 		iSSPriority /= 2;

@@ -270,6 +270,65 @@ bool CvPolicyAI::CanContinuePolicyBranch(PolicyBranchTypes ePolicyBranch)
 	return false;
 }
 
+/// How far along is this player towards unlocking the Religious Victory unit? (0-100, 0 if they can't win this way)
+int CvPolicyAI::GetReligiousVictoryProgress(CvPlayer* pPlayer) const
+{
+	CvGameReligions* pGameReligions = GC.getGame().GetGameReligions();
+	PlayerTypes ePlayer = pPlayer->GetID();
+
+	// Must have founded a religion and still own its Holy City
+	if (!pGameReligions->IsReligiousVictoryEnabled() || pGameReligions->GetReligiousVictoryHolyCity(ePlayer) == NULL)
+		return 0;
+
+	int iSpread = pGameReligions->GetReligiousVictorySpread(pGameReligions->GetReligiousVictoryReligion(ePlayer));
+	return min(100, iSpread * 100 / pGameReligions->GetReligiousVictoryThreshold(ePlayer));
+}
+
+/// Is Religious Victory this player's best goal? (the Grand Strategy and Diplomacy AIs don't know about this victory type)
+bool CvPolicyAI::IsGoingForReligiousVictory(CvPlayer* pPlayer) const
+{
+	int iProgress = GetReligiousVictoryProgress(pPlayer);
+	if (iProgress <= 0)
+		return false;
+
+	CvDiplomacyAI* pDiploAI = pPlayer->GetDiplomacyAI();
+	if (pDiploAI->IsCloseToReligiousVictory())
+		return true;
+
+	// About to win another way? Stick with that
+	if (pDiploAI->IsCloseToWorldConquest() || pDiploAI->IsCloseToDiploVictory() || pDiploAI->IsCloseToSpaceshipVictory() || pDiploAI->IsCloseToCultureVictory())
+		return false;
+
+	// Religious civs commit to this earlier
+	int iProgressNeeded = pPlayer->GetPlayerTraits()->IsReligious() ? 25 : 50;
+	return iProgress >= iProgressNeeded;
+}
+
+/// Does this ideology support the victory this player is going for?
+/// Freedom: Culture and Diplomatic. Order: Science and Domination. Autocracy: Domination and Religious.
+bool CvPolicyAI::IsIdeologySuitedToGoal(CvPlayer* pPlayer, PolicyBranchTypes eIdeology) const
+{
+	PolicyBranchTypes eFreedomBranch = (PolicyBranchTypes)GD_INT_GET(POLICY_BRANCH_FREEDOM);
+	PolicyBranchTypes eAutocracyBranch = (PolicyBranchTypes)GD_INT_GET(POLICY_BRANCH_AUTOCRACY);
+	PolicyBranchTypes eOrderBranch = (PolicyBranchTypes)GD_INT_GET(POLICY_BRANCH_ORDER);
+
+	if (IsGoingForReligiousVictory(pPlayer))
+		return eIdeology == eAutocracyBranch;
+
+	switch (pPlayer->GetDiplomacyAI()->GetCurrentVictoryPursuit())
+	{
+	case VICTORY_PURSUIT_CULTURE:
+	case VICTORY_PURSUIT_DIPLOMACY:
+		return eIdeology == eFreedomBranch;
+	case VICTORY_PURSUIT_SCIENCE:
+		return eIdeology == eOrderBranch;
+	case VICTORY_PURSUIT_DOMINATION:
+		return eIdeology == eOrderBranch || eIdeology == eAutocracyBranch;
+	default:
+		return true; // No goal, so nothing to rule out
+	}
+}
+
 void CvPolicyAI::DoChooseIdeology(CvPlayer *pPlayer)
 {
 	int iFreedomPriority = 0;
@@ -422,33 +481,27 @@ void CvPolicyAI::DoChooseIdeology(CvPlayer *pPlayer)
 			iOrderMultiplier = 0;
 	}
 
-	if (iFreedomMultiplier != 0 && iAutocracyMultiplier != 0 && iOrderMultiplier != 0)
+	// Rule out the ideologies that don't support the victory we're going for, unless none of the ones that do can be adopted
+	bool bFreedomSuited = IsIdeologySuitedToGoal(pPlayer, eFreedomBranch);
+	bool bAutocracySuited = IsIdeologySuitedToGoal(pPlayer, eAutocracyBranch);
+	bool bOrderSuited = IsIdeologySuitedToGoal(pPlayer, eOrderBranch);
+	if ((bFreedomSuited && iFreedomMultiplier != 0) || (bAutocracySuited && iAutocracyMultiplier != 0) || (bOrderSuited && iOrderMultiplier != 0))
 	{
-		// Rule out one ideology if we are clearly (at least 25% more priority) going for the victory this ideology doesn't support
-		int iClearPrefPercent = /*25*/ GD_INT_GET(IDEOLOGY_PERCENT_CLEAR_VICTORY_PREF);
-		if (iConquestPriority > (iDiploPriority   * (100 + iClearPrefPercent) / 100) &&
-			iConquestPriority > (iTechPriority    * (100 + iClearPrefPercent) / 100) &&
-			iConquestPriority > (iCulturePriority * (100 + iClearPrefPercent) / 100))
-		{
+		if (!bFreedomSuited)
 			iFreedomMultiplier = 0;
-		}
-		else if (iDiploPriority > (iConquestPriority * (100 + iClearPrefPercent) / 100) &&
-			iDiploPriority > (iTechPriority     * (100 + iClearPrefPercent) / 100) &&
-			iDiploPriority > (iCulturePriority  * (100 + iClearPrefPercent) / 100))
-		{
-			iOrderMultiplier = 0;
-		}
-		else if (iTechPriority > (iConquestPriority * (100 + iClearPrefPercent) / 100) &&
-			iTechPriority > (iDiploPriority    * (100 + iClearPrefPercent) / 100) &&
-			iTechPriority > (iCulturePriority  * (100 + iClearPrefPercent) / 100))
-		{
+		if (!bAutocracySuited)
 			iAutocracyMultiplier = 0;
-		}
+		if (!bOrderSuited)
+			iOrderMultiplier = 0;
 	}
 
-	int iFreedomTotal = iDiploPriority + iTechPriority + iCulturePriority;
-	int iAutocracyTotal = iDiploPriority + iConquestPriority + iCulturePriority;
-	int iOrderTotal = iTechPriority + iConquestPriority + iCulturePriority;
+	// Religious progress is 0-100, the other priorities usually reach a few hundred
+	int iReligiousPriority = GetReligiousVictoryProgress(pPlayer) * 3;
+
+	// Conquest counts double for Autocracy, so a conqueror only leans towards Order if science matters more to them than conquest
+	int iFreedomTotal = iDiploPriority + iCulturePriority;
+	int iAutocracyTotal = iConquestPriority * 2 + iReligiousPriority;
+	int iOrderTotal = iTechPriority + iConquestPriority;
 	int iGrandTotal = iFreedomTotal + iAutocracyTotal + iOrderTotal;
 
 	if (iGrandTotal > 0)
@@ -670,11 +723,11 @@ void CvPolicyAI::DoChooseIdeology(CvPlayer *pPlayer)
 	}
 
 	// Rule out any branches that are totally out of consideration
-	iFreedomPriority = iFreedomPriority * iFreedomMultiplier;
-	iAutocracyPriority = iAutocracyPriority * iAutocracyMultiplier;
-	iOrderPriority = iOrderPriority * iOrderMultiplier;
+	iFreedomPriority = max(1, iFreedomPriority) * iFreedomMultiplier;
+	iAutocracyPriority = max(1, iAutocracyPriority) * iAutocracyMultiplier;
+	iOrderPriority = max(1, iOrderPriority) * iOrderMultiplier;
 
-	stage = "Final (after Clear Victory Preference)";
+	stage = "Final (after Victory Goal)";
 	LogIdeologyChoice(stage, iFreedomPriority, iAutocracyPriority, iOrderPriority);
 
 	// Pick the ideology
@@ -941,46 +994,10 @@ void CvPolicyAI::DoConsiderIdeologySwitch(CvPlayer* pPlayer)
 		if (pPlayer->GetCityRevoltCounter() <= 2 + /*2 in CP, 3 in VP*/ GD_INT_GET(SWITCH_POLICY_BRANCHES_ANARCHY_TURNS))
 			return;
 
-		// Does the switch fight against our clearly preferred victory path?
-		bool bDontSwitchFreedom = false;
-		bool bDontSwitchOrder = false;
-		bool bDontSwitchAutocracy = false;
-		int iConquestPriority = pPlayer->GetGrandStrategyAI()->GetConquestPriority();
-		int iDiploPriority = pPlayer->GetGrandStrategyAI()->GetUnitedNationsPriority();
-		int iTechPriority = pPlayer->GetGrandStrategyAI()->GetSpaceshipPriority();
-		int iCulturePriority = pPlayer->GetGrandStrategyAI()->GetCulturePriority();
-		int iClearPrefPercent = /*25*/ GD_INT_GET(IDEOLOGY_PERCENT_CLEAR_VICTORY_PREF);
-		if (iConquestPriority > (iDiploPriority   * (100 + iClearPrefPercent) / 100) &&
-			iConquestPriority > (iTechPriority    * (100 + iClearPrefPercent) / 100) &&
-			iConquestPriority > (iCulturePriority * (100 + iClearPrefPercent) / 100))
-		{
-			bDontSwitchFreedom = true;
-		}
-		else if (iDiploPriority > (iConquestPriority * (100 + iClearPrefPercent) / 100) &&
-			iDiploPriority > (iTechPriority     * (100 + iClearPrefPercent) / 100) &&
-			iDiploPriority > (iCulturePriority  * (100 + iClearPrefPercent) / 100))
-		{
-			bDontSwitchOrder = true;
-		}
-		else if (iTechPriority > (iConquestPriority * (100 + iClearPrefPercent) / 100) &&
-			iTechPriority > (iDiploPriority    * (100 + iClearPrefPercent) / 100) &&
-			iTechPriority > (iCulturePriority  * (100 + iClearPrefPercent) / 100))
-		{
-			bDontSwitchAutocracy = true;
-		}
+		// Does the switch fight against the victory we're going for?
+		if (IsIdeologySuitedToGoal(pPlayer, eCurrentIdeology) && !IsIdeologySuitedToGoal(pPlayer, ePreferredIdeology))
+			return;
 
-		if (bDontSwitchFreedom && ePreferredIdeology == GD_INT_GET(POLICY_BRANCH_FREEDOM))
-		{
-			return;
-		}
-		if (bDontSwitchAutocracy && ePreferredIdeology == GD_INT_GET(POLICY_BRANCH_AUTOCRACY))
-		{
-			return;
-		}
-		if (bDontSwitchOrder && ePreferredIdeology == GD_INT_GET(POLICY_BRANCH_ORDER))
-		{
-			return;
-		}
 		//Sanity check - are we flip-flopping?
 		if (GC.getGame().getGameTurn() - pPlayer->GetCulture()->GetTurnIdeologySwitch() <= 30)
 		{

@@ -12167,6 +12167,10 @@ int CvCity::GetFaithPurchaseCost(UnitTypes eUnit, bool bIncludeBeliefDiscounts)
 		iCost /= 100;
 	}
 
+	// Cost of purchasing units modified? (also applies to Gold)
+	iCost *= max(0, 100 + kPlayer.GetUnitPurchaseCostModifier());
+	iCost /= 100;
+
 	if (MOD_BALANCE_VP)
 	{
 		bool bCombat = pkUnitInfo->GetCombat() > 0 || pkUnitInfo->GetRangedCombat() > 0 || pkUnitInfo->GetNukeDamageLevel() > 0;
