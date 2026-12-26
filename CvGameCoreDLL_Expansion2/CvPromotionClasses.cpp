@@ -1270,7 +1270,7 @@ bool CvPromotionEntry::CacheResults(Database::Results& kResults, CvDatabaseUtili
 		pResults->Reset();
 	}
 
-	//UnitPromotions_CivilianUnitType
+	//UnitPromotions_CivilianUnitType (the table lists unit classes, so every unit of the class is valid)
 	{
 		kUtility.InitializeArray(m_pbCivilianUnitType, iNumUnitTypes, false);
 
@@ -1278,7 +1278,7 @@ bool CvPromotionEntry::CacheResults(Database::Results& kResults, CvDatabaseUtili
 		Database::Results* pResults = kUtility.GetResults(sqlKey);
 		if(pResults == NULL)
 		{
-			const char* szSQL = "select Units.ID from UnitPromotions_CivilianUnitType inner join Units On Units.Type = UnitType where PromotionType = ?";
+			const char* szSQL = "select Units.ID from UnitPromotions_CivilianUnitType inner join Units On Units.Class = UnitClassType where PromotionType = ?";
 			pResults = kUtility.PrepareResults(sqlKey, szSQL);
 		}
 

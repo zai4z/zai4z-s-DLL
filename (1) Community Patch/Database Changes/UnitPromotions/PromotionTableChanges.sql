@@ -353,3 +353,18 @@ ALTER TABLE UnitPromotions_Features ADD IgnoreTerrainCostFrom boolean DEFAULT 0;
 -- Units can't stop and end their turn on this tile
 ALTER TABLE UnitPromotions_Terrains ADD NoStop boolean DEFAULT 0;
 ALTER TABLE UnitPromotions_Features ADD NoStop boolean DEFAULT 0;
+
+-- UnitPromotions_CivilianUnitType now takes a unit class instead of a unit, so it also covers unique units
+CREATE TABLE UnitPromotions_CivilianUnitType_NEW (
+	PromotionType text REFERENCES UnitPromotions (Type),
+	UnitClassType text REFERENCES UnitClasses (Type)
+);
+
+INSERT INTO UnitPromotions_CivilianUnitType_NEW
+	(PromotionType, UnitClassType)
+VALUES
+	('PROMOTION_FAST_GENERAL', 'UNITCLASS_GREAT_GENERAL'),
+	('PROMOTION_FAST_ADMIRAL', 'UNITCLASS_GREAT_ADMIRAL');
+
+DROP TABLE UnitPromotions_CivilianUnitType;
+ALTER TABLE UnitPromotions_CivilianUnitType_NEW RENAME TO UnitPromotions_CivilianUnitType;

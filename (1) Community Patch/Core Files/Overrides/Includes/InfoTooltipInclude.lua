@@ -128,7 +128,7 @@ local function CanHavePromotion(kUnitInfo, strPromotionType)
 	for _ in GameInfo.UnitPromotions_UnitCombats{PromotionType = strPromotionType, UnitCombatType = kUnitInfo.CombatClass} do
 		return true;
 	end
-	for _ in GameInfo.UnitPromotions_CivilianUnitType{PromotionType = strPromotionType, UnitType = kUnitInfo.Type} do
+	for _ in GameInfo.UnitPromotions_CivilianUnitType{PromotionType = strPromotionType, UnitClassType = kUnitInfo.Class} do
 		return true;
 	end
 	return false;
