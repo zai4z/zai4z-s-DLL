@@ -21804,12 +21804,15 @@ int CvPlayer::GetUnhappinessFromCityForUI(CvCity* pCity) const
 
 	// City Count Player mod
 	int iMod = 0;
-	iMod += GetCityCountUnhappinessMod();
 	iMod += GetPlayerTraits()->GetCityUnhappinessModifier();
 	iMod += getHandicapInfo().getEmpireSizeUnhappinessMod();
-	iMod += isHuman(ISHUMAN_HANDICAP) ? 0 : GC.getGame().getHandicapInfo().getEmpireSizeUnhappinessMod();
+	iMod += isHuman(ISHUMAN_HANDICAP) ? 0 : GC.getGame().getHandicapInfo().getAIEmpireSizeUnhappinessMod();
 
-	iNumCitiesUnhappinessTimes100 *= (100 + iMod);
+	iNumCitiesUnhappinessTimes100 *= max(0, 100 + iMod);
+	iNumCitiesUnhappinessTimes100 /= 100;
+
+	// Policies and buildings apply separately, so that -50 is always exactly half
+	iNumCitiesUnhappinessTimes100 *= max(0, 100 + GetCityCountUnhappinessMod());
 	iNumCitiesUnhappinessTimes100 /= 100;
 
 	// City Count Map size mod
@@ -21858,12 +21861,15 @@ int CvPlayer::GetUnhappinessFromCityCount(CvCity* pAssumeCityAnnexed, CvCity* pA
 
 	// Player count mod
 	int iMod = 0;
-	iMod += GetCityCountUnhappinessMod();
 	iMod += GetPlayerTraits()->GetCityUnhappinessModifier();
 	iMod += getHandicapInfo().getEmpireSizeUnhappinessMod();
-	iMod += isHuman(ISHUMAN_HANDICAP) ? 0 : GC.getGame().getHandicapInfo().getEmpireSizeUnhappinessMod();
+	iMod += isHuman(ISHUMAN_HANDICAP) ? 0 : GC.getGame().getHandicapInfo().getAIEmpireSizeUnhappinessMod();
 
-	iUnhappiness *= (100 + iMod);
+	iUnhappiness *= max(0, 100 + iMod);
+	iUnhappiness /= 100;
+
+	// Policies and buildings apply separately, so that -50 is always exactly half
+	iUnhappiness *= max(0, 100 + GetCityCountUnhappinessMod());
 	iUnhappiness /= 100;
 
 	// Map size mod
@@ -21909,12 +21915,15 @@ int CvPlayer::GetUnhappinessFromCapturedCityCount(CvCity* pAssumeCityAnnexed, Cv
 
 	// Player count mod
 	int iMod = 0;
-	iMod += GetCityCountUnhappinessMod();
 	iMod += GetPlayerTraits()->GetCityUnhappinessModifier();
 	iMod += getHandicapInfo().getEmpireSizeUnhappinessMod();
-	iMod += isHuman(ISHUMAN_HANDICAP) ? 0 : GC.getGame().getHandicapInfo().getEmpireSizeUnhappinessMod();
+	iMod += isHuman(ISHUMAN_HANDICAP) ? 0 : GC.getGame().getHandicapInfo().getAIEmpireSizeUnhappinessMod();
 
-	iUnhappiness *= (100 + iMod);
+	iUnhappiness *= max(0, 100 + iMod);
+	iUnhappiness /= 100;
+
+	// Policies and buildings apply separately, so that -50 is always exactly half
+	iUnhappiness *= max(0, 100 + GetCityCountUnhappinessMod());
 	iUnhappiness /= 100;
 
 	// Map size mod
