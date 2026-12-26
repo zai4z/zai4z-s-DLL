@@ -443,7 +443,7 @@ public:
 	bool IsOneShot() const;
 	bool IncludesOneShotFreeUnits() const;
 
-	BuildingTypes GetFreeBuildingOnConquest() const;
+	BuildingClassTypes GetFreeBuildingOnConquest() const;
 
 	int GetDistressFlatReduction() const;
 	int GetPovertyFlatReduction() const;
@@ -693,7 +693,7 @@ private:
 	CvString m_strWeLoveTheKingKey;
 	CvString m_wstrWeLoveTheKing;
 
-	BuildingTypes m_eFreeBuildingOnConquest;
+	BuildingClassTypes m_eFreeBuildingOnConquest;
 
 	// Arrays
 	std::multimap<int, int> m_FreePromotionUnitCombats;
@@ -1084,7 +1084,7 @@ public:
 	bool HasPolicyEncouragingGarrisons() const;
 	bool HasPolicyGrantingReformationBelief() const;
 	CvString GetWeLoveTheKingString();
-	std::vector<BuildingTypes> GetFreeBuildingsOnConquest();
+	std::vector<BuildingClassTypes> GetFreeBuildingsOnConquest();
 	int GetTourismFromUnitCreation(UnitClassTypes eUnitClass) const;
 
 	// Functions to give current player status with respect to policies

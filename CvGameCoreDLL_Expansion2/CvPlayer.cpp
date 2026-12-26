@@ -4102,20 +4102,16 @@ CvCity* CvPlayer::acquireCity(CvCity* pCity, bool bConquest, bool bGift, bool bO
 	// Award free conquest buildings
 	if (bConquest)
 	{
-		BuildingTypes eTraitFreeBuilding = GetPlayerTraits()->GetFreeBuildingOnConquest();
-		if (eTraitFreeBuilding != NO_BUILDING)
-		{
-			pNewCity->SetNumFreeBuilding(eTraitFreeBuilding, 1);
-		}
+		vector<BuildingClassTypes> freeConquestBuildings = GetPlayerPolicies()->GetFreeBuildingsOnConquest();
 
-		vector<BuildingTypes> freeConquestBuildings = GetPlayerPolicies()->GetFreeBuildingsOnConquest();
-		for (vector<BuildingTypes>::const_iterator it = freeConquestBuildings.begin(); it != freeConquestBuildings.end(); ++it)
-		{
-			const BuildingTypes eBuilding = *it;
-			const CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
+		BuildingClassTypes eTraitFreeBuilding = GetPlayerTraits()->GetFreeBuildingOnConquest();
+		if (eTraitFreeBuilding != NO_BUILDINGCLASS)
+			freeConquestBuildings.push_back(eTraitFreeBuilding);
 
-			// Get the unique building (if any)
-			BuildingTypes eFreeBuilding = pNewCity->GetBuildingTypeFromClass(pkBuildingInfo->GetBuildingClassType());
+		for (vector<BuildingClassTypes>::const_iterator it = freeConquestBuildings.begin(); it != freeConquestBuildings.end(); ++it)
+		{
+			// Get the civ's building for this class (unique building, if any)
+			BuildingTypes eFreeBuilding = pNewCity->GetBuildingTypeFromClass(*it, true);
 			if (eFreeBuilding != NO_BUILDING)
 				pNewCity->SetNumFreeBuilding(eFreeBuilding, 1);
 		}

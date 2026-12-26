@@ -3032,22 +3032,18 @@ Firaxis::Array< int, NUM_YIELD_TYPES > CvPolicyAI::WeightPolicyAttributes(CvPlay
 			yield[YIELD_FOOD] += PolicyInfo->GetHappinessPerActiveTradeRoute() * 10;
 		}
 	}
-	if (PolicyInfo->GetFreeBuildingOnConquest() != NO_BUILDING)
+	if (PolicyInfo->GetFreeBuildingOnConquest() != NO_BUILDINGCLASS)
 	{
-		CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(PolicyInfo->GetFreeBuildingOnConquest());
-		if (pkBuildingInfo)
+		const BuildingTypes eBuilding = (BuildingTypes)pPlayer->getCivilizationInfo().getCivilizationBuildings(PolicyInfo->GetFreeBuildingOnConquest());
+		if (eBuilding != NO_BUILDING && GC.getBuildingInfo(eBuilding))
 		{
-			CvBuildingClassInfo* pkBuildingClassInfo = GC.getBuildingClassInfo(pkBuildingInfo->GetBuildingClassType());
-			if (pkBuildingClassInfo)
+			int iValue = pPlayer->getCapitalCity()->GetCityStrategyAI()->GetBuildingProductionAI()->CheckBuildingBuildSanity(eBuilding, 10, true, true, true);
+			if (iValue > 0)
 			{
-				int iValue = pPlayer->getCapitalCity()->GetCityStrategyAI()->GetBuildingProductionAI()->CheckBuildingBuildSanity(PolicyInfo->GetFreeBuildingOnConquest(), 10, true, true, true);
-				if (iValue > 0)
-				{
-					if (pPlayerTraits->IsWarmonger())
-						iValue *= 3;
+				if (pPlayerTraits->IsWarmonger())
+					iValue *= 3;
 
-					yield[YIELD_PRODUCTION] += min(300, iValue);
-				}
+				yield[YIELD_PRODUCTION] += min(300, iValue);
 			}
 		}
 	}

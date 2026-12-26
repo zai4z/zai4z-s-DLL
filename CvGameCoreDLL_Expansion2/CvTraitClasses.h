@@ -263,7 +263,7 @@ public:
 	BuildingTypes GetFreeBuilding() const;
 	BuildingTypes GetFreeCapitalBuilding() const;
 	UnitTypes GetFreeUnitOnConquest() const;
-	BuildingTypes GetFreeBuildingOnConquest() const;
+	BuildingClassTypes GetFreeBuildingOnConquest() const;
 	bool IsBullyAnnex() const;
 	int GetBullyYieldMultiplierAnnex() const;
 	bool IsFightWellDamaged() const;
@@ -604,7 +604,7 @@ protected:
 	TechTypes m_eFreeBuildingPrereqTech;
 	TechTypes m_eCapitalFreeBuildingPrereqTech;
 	UnitTypes m_eFreeUnitOnConquest;
-	BuildingTypes m_eFreeBuildingOnConquest;
+	BuildingClassTypes m_eFreeBuildingOnConquest;
 	bool m_bBullyAnnex;
 	int m_iBullyYieldMultiplierAnnex;
 	bool m_bFightWellDamaged;
@@ -1959,7 +1959,7 @@ public:
 	BuildingTypes GetFreeBuilding() const;
 	BuildingTypes GetFreeCapitalBuilding() const;
 	UnitTypes GetFreeUnitOnConquest() const;
-	BuildingTypes GetFreeBuildingOnConquest() const;
+	BuildingClassTypes GetFreeBuildingOnConquest() const;
 	void SetDefeatedBarbarianCampGuardType(UnitTypes eType)
 	{
 		m_eCampGuardType = eType;

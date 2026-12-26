@@ -183,7 +183,7 @@ CvTraitEntry::CvTraitEntry() :
 	m_eFreeBuildingPrereqTech(NO_TECH),
 	m_eCapitalFreeBuildingPrereqTech(NO_TECH),
 	m_eFreeUnitOnConquest(NO_UNIT),
-	m_eFreeBuildingOnConquest(NO_BUILDING),
+	m_eFreeBuildingOnConquest(NO_BUILDINGCLASS),
 	m_bBullyAnnex(false),
 	m_iBullyYieldMultiplierAnnex(0),
 	m_bFightWellDamaged(false),
@@ -1187,7 +1187,7 @@ UnitTypes CvTraitEntry::GetFreeUnitOnConquest() const
 	return m_eFreeUnitOnConquest;
 }
 /// Accessor: free building in each city conquered
-BuildingTypes CvTraitEntry::GetFreeBuildingOnConquest() const
+BuildingClassTypes CvTraitEntry::GetFreeBuildingOnConquest() const
 {
 	return m_eFreeBuildingOnConquest;
 }
@@ -2565,7 +2565,7 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 	szTextVal = kResults.GetText("FreeBuildingOnConquest");
 	if(szTextVal)
 	{
-		m_eFreeBuildingOnConquest = (BuildingTypes)GC.getInfoTypeForString(szTextVal, true);
+		m_eFreeBuildingOnConquest = (BuildingClassTypes)GC.getInfoTypeForString(szTextVal, true);
 	}
 	m_bBullyAnnex = kResults.GetBool("BullyAnnex");
 	m_iBullyYieldMultiplierAnnex = kResults.GetInt("BullyYieldMultiplierAnnex");
@@ -6435,21 +6435,21 @@ UnitTypes CvPlayerTraits::GetFreeUnitOnConquest() const
 }
 
 /// Does each conquered city get a free building?
-BuildingTypes CvPlayerTraits::GetFreeBuildingOnConquest() const
+BuildingClassTypes CvPlayerTraits::GetFreeBuildingOnConquest() const
 {
 	for(size_t iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
 	{
 		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
 		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]))
 		{
-			if(pkTraitInfo->GetFreeBuildingOnConquest()!=NO_BUILDING)
+			if(pkTraitInfo->GetFreeBuildingOnConquest()!=NO_BUILDINGCLASS)
 			{
 				return pkTraitInfo->GetFreeBuildingOnConquest();
 			}
 		}
 	}
 
-	return NO_BUILDING;
+	return NO_BUILDINGCLASS;
 }
 
 /// Should unique luxuries appear around this tile?

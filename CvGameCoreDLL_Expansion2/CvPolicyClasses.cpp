@@ -389,7 +389,7 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_ppiBuildingClassYieldModifiers(NULL),
 	m_ppiBuildingClassYieldChanges(NULL),
 	m_piFlavorValue(NULL),
-	m_eFreeBuildingOnConquest(NO_BUILDING)
+	m_eFreeBuildingOnConquest(NO_BUILDINGCLASS)
 {
 }
 
@@ -782,7 +782,7 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	const char* szFreeBuilding = kResults.GetText("FreeBuildingOnConquest");
 	if(szFreeBuilding)
 	{
-		m_eFreeBuildingOnConquest = (BuildingTypes)GC.getInfoTypeForString(szFreeBuilding, true);
+		m_eFreeBuildingOnConquest = (BuildingClassTypes)GC.getInfoTypeForString(szFreeBuilding, true);
 	}
 	const char* szNewCityFreeBuilding = kResults.GetText("NewCityFreeBuilding");
 	if(szNewCityFreeBuilding)
@@ -3742,8 +3742,8 @@ int CvPolicyEntry::GetCityCaptureHealLocal() const
 	return m_iCityCaptureHealLocal;
 }
 
-/// Free building in each city conquered
-BuildingTypes CvPolicyEntry::GetFreeBuildingOnConquest() const
+/// Free building (by class) in each city conquered
+BuildingClassTypes CvPolicyEntry::GetFreeBuildingOnConquest() const
 {
 	return m_eFreeBuildingOnConquest;
 }
@@ -4774,10 +4774,10 @@ CvString CvPlayerPolicies::GetWeLoveTheKingString()
 	return rtnValue;
 }
 
-/// List of buildings we get in conquered cities
-std::vector<BuildingTypes> CvPlayerPolicies::GetFreeBuildingsOnConquest()
+/// List of building classes we get in conquered cities
+std::vector<BuildingClassTypes> CvPlayerPolicies::GetFreeBuildingsOnConquest()
 {
-	std::vector<BuildingTypes> freeBuildings;
+	std::vector<BuildingClassTypes> freeBuildings;
 	freeBuildings.reserve(m_pPolicies->GetNumPolicies());
 
 	for (int i = 0; i < m_pPolicies->GetNumPolicies(); i++)
@@ -4786,8 +4786,8 @@ std::vector<BuildingTypes> CvPlayerPolicies::GetFreeBuildingsOnConquest()
 		if (m_pabHasPolicy[i] && !IsPolicyBlocked((PolicyTypes)i))
 		{
 			CvPolicyEntry *pPolicy = m_pPolicies->GetPolicyEntry(i);
-			BuildingTypes eFreeBuilding = pPolicy->GetFreeBuildingOnConquest();
-			if (eFreeBuilding != NO_BUILDING)
+			BuildingClassTypes eFreeBuilding = pPolicy->GetFreeBuildingOnConquest();
+			if (eFreeBuilding != NO_BUILDINGCLASS)
 			{
 				freeBuildings.push_back(eFreeBuilding);
 			}
