@@ -165,9 +165,6 @@
 // Sorting order: most to least impactful
 /////////////////////////////////////////
 
-// Separates the Great People counters for Engineers, Scientists, and Merchants
-#define MOD_GLOBAL_SEPARATE_GP_COUNTERS								gCustomMods.isGLOBAL_SEPARATE_GP_COUNTERS()
-
 // Paratroopers take interception damage from hostile anti-air units
 #define MOD_GLOBAL_PARATROOPS_AA_DAMAGE								gCustomMods.isGLOBAL_PARATROOPS_AA_DAMAGE()
 
@@ -1508,7 +1505,6 @@ public:
 	MOD_OPT_DECL(RELIGION_KEEP_PROPHET_OVERFLOW);
 
 	// Enabled Pick'N'Mix Mods (VP Only)
-	MOD_OPT_DECL(GLOBAL_SEPARATE_GP_COUNTERS);
 	MOD_OPT_DECL(GLOBAL_PARATROOPS_AA_DAMAGE);
 	MOD_OPT_DECL(GLOBAL_CS_GIFTS);
 	MOD_OPT_DECL(GLOBAL_CS_GIFT_SHIPS);

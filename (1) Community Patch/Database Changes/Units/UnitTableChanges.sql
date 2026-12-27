@@ -65,10 +65,10 @@ ALTER TABLE Units ADD BaseTurnsForGAPToCount integer DEFAULT 0;
 ALTER TABLE Units ADD BaseWLTKDTurns integer DEFAULT 0;
 ALTER TABLE Units ADD NumFreeLux integer DEFAULT 0;
 
--- GP tabling - use this to define up to 5 GP types with indpendent meters (will not affect rates of other GPs)
+-- GP tabling - use this to define up to 5 GP types with independent faith purchase costs. The GPP cost doesn't need this, as every GP has its own counter.
 -- GPs that you assign the same number to will affect each other, so make sure no other mods are using these!
 ALTER TABLE Units ADD GPExtra integer DEFAULT 0;
--- Example: <GPExtra>1</GPExtra> in a unit's XML table will put all of its GPP into a unique meter and a faith buy track.
+-- Example: <GPExtra>1</GPExtra> in a unit's XML table will give it a unique faith buy track.
 
 -- Unit gains this promotion in Friendly Lands.
 ALTER TABLE Units ADD FriendlyLandsPromotion text REFERENCES UnitPromotions (Type);

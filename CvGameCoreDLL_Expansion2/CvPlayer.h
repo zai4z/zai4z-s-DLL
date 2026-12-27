@@ -947,7 +947,7 @@ public:
 	void createGreatAdmiral(UnitTypes eGreatPersonUnit, int iX, int iY, bool bIsFree);
 
 	int getGreatPeopleCreated(bool bExcludeFree) const;
-	void incrementGreatPeopleCreated(bool bIsFree);
+	int GetNumGreatPeopleCreated(UnitClassTypes eUnitClass, bool bExcludeFree) const;
 
 	int getGreatGeneralsCreated(bool bExcludeFree) const;
 	void incrementGreatGeneralsCreated(bool bIsFree);
@@ -955,31 +955,13 @@ public:
 	void incrementGreatAdmiralsCreated(bool bIsFree);
 
 	int getGreatMerchantsCreated(bool bExcludeFree) const;
-	void incrementGreatMerchantsCreated(bool bIsFree);
 	int getGreatScientistsCreated(bool bExcludeFree) const;
-	void incrementGreatScientistsCreated(bool bIsFree);
 	int getGreatEngineersCreated(bool bExcludeFree) const;
-	void incrementGreatEngineersCreated(bool bIsFree);
 
 	int getGreatWritersCreated(bool bExcludeFree) const;
-	void incrementGreatWritersCreated(bool bIsFree);
 	int getGreatArtistsCreated(bool bExcludeFree) const;
-	void incrementGreatArtistsCreated(bool bIsFree);
 	int getGreatMusiciansCreated(bool bExcludeFree) const;
-	void incrementGreatMusiciansCreated(bool bIsFree);
 	int getGreatDiplomatsCreated(bool bExcludeFree) const;
-	void incrementGreatDiplomatsCreated(bool bIsFree);
-
-	int getGPExtra1Created(bool bExcludeFree) const;
-	void incrementGPExtra1Created(bool bIsFree);
-	int getGPExtra2Created(bool bExcludeFree) const;
-	void incrementGPExtra2Created(bool bIsFree);
-	int getGPExtra3Created(bool bExcludeFree) const;
-	void incrementGPExtra3Created(bool bIsFree);
-	int getGPExtra4Created(bool bExcludeFree) const;
-	void incrementGPExtra4Created(bool bIsFree);
-	int getGPExtra5Created(bool bExcludeFree) const;
-	void incrementGPExtra5Created(bool bIsFree);
 
 	void incrementGreatPersonCount(const CvUnitEntry& kUnitInfo, bool bCountAsProphet, bool bIsFree);
 
@@ -3070,40 +3052,12 @@ protected:
 	int m_iGoldenAgeModifier;
 	int m_iProductionBonusTurnsConquest;
 	int m_iCultureBonusTurnsConquest;
-	int m_iFreeGreatPeopleCreated;
+	vector<int> m_viFreeGreatPeopleCreated; // by unit class
 	int m_iFreeGreatGeneralsCreated;
 	int m_iFreeGreatAdmiralsCreated;
-#if defined(MOD_GLOBAL_SEPARATE_GP_COUNTERS)
-	int m_iFreeGreatMerchantsCreated;
-	int m_iFreeGreatScientistsCreated;
-	int m_iFreeGreatEngineersCreated;
-#endif
-	int m_iFreeGreatWritersCreated;
-	int m_iFreeGreatArtistsCreated;
-	int m_iFreeGreatMusiciansCreated;
-	int m_iFreeGreatDiplomatsCreated;
-	int m_iGPExtra1Created;
-	int m_iGPExtra2Created;
-	int m_iGPExtra3Created;
-	int m_iGPExtra4Created;
-	int m_iGPExtra5Created;
-	int m_iFreeGPExtra1Created;
-	int m_iFreeGPExtra2Created;
-	int m_iFreeGPExtra3Created;
-	int m_iFreeGPExtra4Created;
-	int m_iFreeGPExtra5Created;
-	int m_iGreatPeopleCreated;
+	vector<int> m_viGreatPeopleCreated; // by unit class
 	int m_iGreatGeneralsCreated;
 	int m_iGreatAdmiralsCreated;
-#if defined(MOD_GLOBAL_SEPARATE_GP_COUNTERS)
-	int m_iGreatMerchantsCreated;
-	int m_iGreatScientistsCreated;
-	int m_iGreatEngineersCreated;
-#endif
-	int m_iGreatWritersCreated;
-	int m_iGreatArtistsCreated;
-	int m_iGreatMusiciansCreated;
-	int m_iGreatDiplomatsCreated;
 	int m_iDiplomatsFromFaith;
 	int m_iGPExtra1FromFaith;
 	int m_iGPExtra2FromFaith;
@@ -3888,36 +3842,12 @@ SYNC_ARCHIVE_VAR(int, m_iStrikeTurns)
 SYNC_ARCHIVE_VAR(int, m_iGoldenAgeModifier)
 SYNC_ARCHIVE_VAR(int, m_iProductionBonusTurnsConquest)
 SYNC_ARCHIVE_VAR(int, m_iCultureBonusTurnsConquest)
-SYNC_ARCHIVE_VAR(int, m_iFreeGreatPeopleCreated)
+SYNC_ARCHIVE_VAR(vector<int>, m_viFreeGreatPeopleCreated)
 SYNC_ARCHIVE_VAR(int, m_iFreeGreatGeneralsCreated)
 SYNC_ARCHIVE_VAR(int, m_iFreeGreatAdmiralsCreated)
-SYNC_ARCHIVE_VAR(int, m_iFreeGreatMerchantsCreated)
-SYNC_ARCHIVE_VAR(int, m_iFreeGreatScientistsCreated)
-SYNC_ARCHIVE_VAR(int, m_iFreeGreatEngineersCreated)
-SYNC_ARCHIVE_VAR(int, m_iFreeGreatWritersCreated)
-SYNC_ARCHIVE_VAR(int, m_iFreeGreatArtistsCreated)
-SYNC_ARCHIVE_VAR(int, m_iFreeGreatMusiciansCreated)
-SYNC_ARCHIVE_VAR(int, m_iFreeGreatDiplomatsCreated)
-SYNC_ARCHIVE_VAR(int, m_iGPExtra1Created)
-SYNC_ARCHIVE_VAR(int, m_iGPExtra2Created)
-SYNC_ARCHIVE_VAR(int, m_iGPExtra3Created)
-SYNC_ARCHIVE_VAR(int, m_iGPExtra4Created)
-SYNC_ARCHIVE_VAR(int, m_iGPExtra5Created)
-SYNC_ARCHIVE_VAR(int, m_iFreeGPExtra1Created)
-SYNC_ARCHIVE_VAR(int, m_iFreeGPExtra2Created)
-SYNC_ARCHIVE_VAR(int, m_iFreeGPExtra3Created)
-SYNC_ARCHIVE_VAR(int, m_iFreeGPExtra4Created)
-SYNC_ARCHIVE_VAR(int, m_iFreeGPExtra5Created)
-SYNC_ARCHIVE_VAR(int, m_iGreatPeopleCreated)
+SYNC_ARCHIVE_VAR(vector<int>, m_viGreatPeopleCreated)
 SYNC_ARCHIVE_VAR(int, m_iGreatGeneralsCreated)
 SYNC_ARCHIVE_VAR(int, m_iGreatAdmiralsCreated)
-SYNC_ARCHIVE_VAR(int, m_iGreatMerchantsCreated)
-SYNC_ARCHIVE_VAR(int, m_iGreatScientistsCreated)
-SYNC_ARCHIVE_VAR(int, m_iGreatEngineersCreated)
-SYNC_ARCHIVE_VAR(int, m_iGreatWritersCreated)
-SYNC_ARCHIVE_VAR(int, m_iGreatArtistsCreated)
-SYNC_ARCHIVE_VAR(int, m_iGreatMusiciansCreated)
-SYNC_ARCHIVE_VAR(int, m_iGreatDiplomatsCreated)
 SYNC_ARCHIVE_VAR(int, m_iDiplomatsFromFaith)
 SYNC_ARCHIVE_VAR(int, m_iGPExtra1FromFaith)
 SYNC_ARCHIVE_VAR(int, m_iGPExtra2FromFaith)

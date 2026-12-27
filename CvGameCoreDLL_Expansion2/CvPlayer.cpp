@@ -186,12 +186,9 @@ CvPlayer::CvPlayer() :
 	, m_iNumUnitGoldenAges()
 	, m_iStrikeTurns()
 	, m_iGoldenAgeModifier()
-	, m_iGreatPeopleCreated()
+	, m_viGreatPeopleCreated()
 	, m_iGreatGeneralsCreated()
 	, m_iGreatAdmiralsCreated()
-	, m_iGreatWritersCreated()
-	, m_iGreatArtistsCreated()
-	, m_iGreatMusiciansCreated()
 	, m_iMerchantsFromFaith()
 	, m_iScientistsFromFaith()
 	, m_iWritersFromFaith()
@@ -522,39 +519,14 @@ CvPlayer::CvPlayer() :
 	, m_iScienceRateFromLeague()
 	, m_iProductionBonusTurnsConquest()
 	, m_iCultureBonusTurnsConquest()
-	, m_iFreeGreatPeopleCreated()
+	, m_viFreeGreatPeopleCreated()
 	, m_iFreeGreatGeneralsCreated()
 	, m_iFreeGreatAdmiralsCreated()
-#if defined(MOD_GLOBAL_SEPARATE_GP_COUNTERS)
-	, m_iFreeGreatMerchantsCreated()
-	, m_iFreeGreatScientistsCreated()
-	, m_iFreeGreatEngineersCreated()
-#endif
-	, m_iFreeGreatWritersCreated()
-	, m_iFreeGreatArtistsCreated()
-	, m_iFreeGreatMusiciansCreated()
-	, m_iFreeGreatDiplomatsCreated()
-#if defined(MOD_GLOBAL_SEPARATE_GP_COUNTERS)
-	, m_iGPExtra1Created()
-	, m_iGPExtra2Created()
-	, m_iGPExtra3Created()
-	, m_iGPExtra4Created()
-	, m_iGPExtra5Created()
 	, m_iGPExtra1FromFaith()
 	, m_iGPExtra2FromFaith()
 	, m_iGPExtra3FromFaith()
 	, m_iGPExtra4FromFaith()
 	, m_iGPExtra5FromFaith()
-	, m_iFreeGPExtra1Created()
-	, m_iFreeGPExtra2Created()
-	, m_iFreeGPExtra3Created()
-	, m_iFreeGPExtra4Created()
-	, m_iFreeGPExtra5Created()
-	, m_iGreatMerchantsCreated()
-	, m_iGreatScientistsCreated()
-	, m_iGreatEngineersCreated()
-#endif
-	, m_iGreatDiplomatsCreated()
 	, m_iDiplomatsFromFaith()
 	, m_iHalfSpecialistFoodCapitalCount()
 	, m_iTradeRouteLandDistanceModifier()
@@ -1303,45 +1275,15 @@ void CvPlayer::uninit()
 	m_iGoldenAgeModifier = 0;
 	m_iProductionBonusTurnsConquest = 0;
 	m_iCultureBonusTurnsConquest = 0;
-	m_iFreeGreatPeopleCreated = 0;
 	m_iFreeGreatGeneralsCreated = 0;
 	m_iFreeGreatAdmiralsCreated = 0;
-#if defined(MOD_GLOBAL_SEPARATE_GP_COUNTERS)
-	m_iFreeGreatMerchantsCreated = 0;
-	m_iFreeGreatScientistsCreated = 0;
-	m_iFreeGreatEngineersCreated = 0;
-#endif
-	m_iFreeGreatWritersCreated = 0;
-	m_iFreeGreatArtistsCreated = 0;
-	m_iFreeGreatMusiciansCreated = 0;
-	m_iFreeGreatDiplomatsCreated = 0;
-	m_iGreatPeopleCreated = 0;
 	m_iGreatGeneralsCreated = 0;
 	m_iGreatAdmiralsCreated = 0;
-#if defined(MOD_GLOBAL_SEPARATE_GP_COUNTERS)
-	m_iGPExtra1Created = 0;
-	m_iGPExtra2Created = 0;
-	m_iGPExtra3Created = 0;
-	m_iGPExtra4Created = 0;
-	m_iGPExtra5Created = 0;
-	m_iFreeGPExtra1Created = 0;
-	m_iFreeGPExtra2Created = 0;
-	m_iFreeGPExtra3Created = 0;
-	m_iFreeGPExtra4Created = 0;
-	m_iFreeGPExtra5Created = 0;
 	m_iGPExtra1FromFaith = 0;
 	m_iGPExtra2FromFaith = 0;
 	m_iGPExtra3FromFaith = 0;
 	m_iGPExtra4FromFaith = 0;
 	m_iGPExtra5FromFaith = 0;
-	m_iGreatMerchantsCreated = 0;
-	m_iGreatScientistsCreated = 0;
-	m_iGreatEngineersCreated = 0;
-#endif
-	m_iGreatWritersCreated = 0;
-	m_iGreatArtistsCreated = 0;
-	m_iGreatMusiciansCreated = 0;
-	m_iGreatDiplomatsCreated = 0;
 	m_iDiplomatsFromFaith = 0;
 	m_iMerchantsFromFaith = 0;
 	m_iScientistsFromFaith = 0;
@@ -1802,6 +1744,12 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 
 	m_aiYieldForLiberation.clear();
 	m_aiYieldForLiberation.resize(NUM_YIELD_TYPES, 0);
+
+	m_viGreatPeopleCreated.clear();
+	m_viGreatPeopleCreated.resize(GC.getNumUnitClassInfos(), 0);
+
+	m_viFreeGreatPeopleCreated.clear();
+	m_viFreeGreatPeopleCreated.resize(GC.getNumUnitClassInfos(), 0);
 
 	m_viGreatPersonRateModifier.clear();
 	m_viGreatPersonRateModifier.resize(GC.getNumGreatPersonInfos(), 0);
@@ -24927,18 +24875,27 @@ void CvPlayer::changeGoldenAgeModifier(int iChange)
 	m_iGoldenAgeModifier += iChange;
 }
 
-// For GEMS before counter separation
+/// Number of Great People created, excluding Great Generals, Great Admirals and Great Prophets, which are counted elsewhere
 int CvPlayer::getGreatPeopleCreated(bool bExcludeFree) const
 {
-	int iCount = m_iGreatPeopleCreated;
-	if (bExcludeFree) iCount -= m_iFreeGreatPeopleCreated;
+	int iCount = 0;
+	for (int iI = 0; iI < GC.getNumUnitClassInfos(); iI++)
+	{
+		iCount += GetNumGreatPeopleCreated(static_cast<UnitClassTypes>(iI), bExcludeFree);
+	}
 	return iCount;
 }
 
-void CvPlayer::incrementGreatPeopleCreated(bool bIsFree)
+/// Number of Great People of this unit class created. Every Great Person has its own counter.
+int CvPlayer::GetNumGreatPeopleCreated(UnitClassTypes eUnitClass, bool bExcludeFree) const
 {
-	m_iGreatPeopleCreated++;
-	if (bIsFree) m_iFreeGreatPeopleCreated++;
+	// Specialists that do not create a Great Person have no unit class
+	if (eUnitClass <= NO_UNITCLASS || eUnitClass >= GC.getNumUnitClassInfos())
+		return 0;
+
+	int iCount = m_viGreatPeopleCreated[eUnitClass];
+	if (bExcludeFree) iCount -= m_viFreeGreatPeopleCreated[eUnitClass];
+	return iCount;
 }
 
 int CvPlayer::getGreatGeneralsCreated(bool bExcludeFree) const
@@ -24969,154 +24926,37 @@ void CvPlayer::incrementGreatAdmiralsCreated(bool bIsFree)
 
 int CvPlayer::getGreatMerchantsCreated(bool bExcludeFree) const
 {
-	int iCount = m_iGreatMerchantsCreated;
-	if (bExcludeFree) iCount -= m_iFreeGreatMerchantsCreated;
-	return iCount;
-}
-
-void CvPlayer::incrementGreatMerchantsCreated(bool bIsFree)
-{
-	m_iGreatMerchantsCreated++;
-	if (bIsFree) m_iFreeGreatMerchantsCreated++;
+	return GetNumGreatPeopleCreated(static_cast<UnitClassTypes>(GC.getInfoTypeForString("UNITCLASS_MERCHANT", true)), bExcludeFree);
 }
 
 int CvPlayer::getGreatScientistsCreated(bool bExcludeFree) const
 {
-	int iCount = m_iGreatScientistsCreated;
-	if (bExcludeFree) iCount -= m_iFreeGreatScientistsCreated;
-	return iCount;
-}
-
-void CvPlayer::incrementGreatScientistsCreated(bool bIsFree)
-{
-	m_iGreatScientistsCreated++;
-	if (bIsFree) m_iFreeGreatScientistsCreated++;
+	return GetNumGreatPeopleCreated(static_cast<UnitClassTypes>(GC.getInfoTypeForString("UNITCLASS_SCIENTIST", true)), bExcludeFree);
 }
 
 int CvPlayer::getGreatEngineersCreated(bool bExcludeFree) const
 {
-	int iCount = m_iGreatEngineersCreated;
-	if (bExcludeFree) iCount -= m_iFreeGreatEngineersCreated;
-	return iCount;
-}
-
-void CvPlayer::incrementGreatEngineersCreated(bool bIsFree)
-{
-	m_iGreatEngineersCreated++;
-	if (bIsFree) m_iFreeGreatEngineersCreated++;
+	return GetNumGreatPeopleCreated(static_cast<UnitClassTypes>(GC.getInfoTypeForString("UNITCLASS_ENGINEER", true)), bExcludeFree);
 }
 
 int CvPlayer::getGreatWritersCreated(bool bExcludeFree) const
 {
-	int iCount = m_iGreatWritersCreated;
-	if (bExcludeFree) iCount -= m_iFreeGreatWritersCreated;
-	return iCount;
-}
-
-void CvPlayer::incrementGreatWritersCreated(bool bIsFree)
-{
-	m_iGreatWritersCreated++;
-	if (bIsFree) m_iFreeGreatWritersCreated++;
+	return GetNumGreatPeopleCreated(static_cast<UnitClassTypes>(GC.getInfoTypeForString("UNITCLASS_WRITER", true)), bExcludeFree);
 }
 
 int CvPlayer::getGreatArtistsCreated(bool bExcludeFree) const
 {
-	int iCount = m_iGreatArtistsCreated;
-	if (bExcludeFree) iCount -= m_iFreeGreatArtistsCreated;
-	return iCount;
-}
-
-void CvPlayer::incrementGreatArtistsCreated(bool bIsFree)
-{
-	m_iGreatArtistsCreated++;
-	if (bIsFree) m_iFreeGreatArtistsCreated++;
+	return GetNumGreatPeopleCreated(static_cast<UnitClassTypes>(GC.getInfoTypeForString("UNITCLASS_ARTIST", true)), bExcludeFree);
 }
 
 int CvPlayer::getGreatMusiciansCreated(bool bExcludeFree) const
 {
-	int iCount = m_iGreatMusiciansCreated;
-	if (bExcludeFree) iCount -= m_iFreeGreatMusiciansCreated;
-	return iCount;
-}
-
-void CvPlayer::incrementGreatMusiciansCreated(bool bIsFree)
-{
-	m_iGreatMusiciansCreated++;
-	if (bIsFree) m_iFreeGreatMusiciansCreated++;
+	return GetNumGreatPeopleCreated(static_cast<UnitClassTypes>(GC.getInfoTypeForString("UNITCLASS_MUSICIAN", true)), bExcludeFree);
 }
 
 int CvPlayer::getGreatDiplomatsCreated(bool bExcludeFree) const
 {
-	int iCount = m_iGreatDiplomatsCreated;
-	if (bExcludeFree) iCount -= m_iFreeGreatDiplomatsCreated;
-	return iCount;
-}
-
-void CvPlayer::incrementGreatDiplomatsCreated(bool bIsFree)
-{
-	m_iGreatDiplomatsCreated++;
-	if (bIsFree) m_iFreeGreatDiplomatsCreated++;
-}
-
-int CvPlayer::getGPExtra1Created(bool bExcludeFree) const
-{
-	int iCount = m_iGPExtra1Created;
-	if (bExcludeFree) iCount -= m_iFreeGPExtra1Created;
-	return iCount;
-}
-
-void CvPlayer::incrementGPExtra1Created(bool bIsFree)
-{
-	m_iGPExtra1Created++;
-	if (bIsFree) m_iFreeGPExtra1Created++;
-}
-int CvPlayer::getGPExtra2Created(bool bExcludeFree) const
-{
-	int iCount = m_iGPExtra2Created;
-	if (bExcludeFree) iCount -= m_iFreeGPExtra2Created;
-	return iCount;
-}
-
-void CvPlayer::incrementGPExtra2Created(bool bIsFree)
-{
-	m_iGPExtra2Created++;
-	if (bIsFree) m_iFreeGPExtra2Created++;
-}
-int CvPlayer::getGPExtra3Created(bool bExcludeFree) const
-{
-	int iCount = m_iGPExtra3Created;
-	if (bExcludeFree) iCount -= m_iFreeGPExtra3Created;
-	return iCount;
-}
-
-void CvPlayer::incrementGPExtra3Created(bool bIsFree)
-{
-	m_iGPExtra3Created++;
-	if (bIsFree) m_iFreeGPExtra3Created++;
-}
-int CvPlayer::getGPExtra4Created(bool bExcludeFree) const
-{
-	int iCount = m_iGPExtra4Created;
-	if (bExcludeFree) iCount -= m_iFreeGPExtra4Created;
-	return iCount;
-}
-
-void CvPlayer::incrementGPExtra4Created(bool bIsFree)
-{
-	m_iGPExtra4Created++;
-	if (bIsFree) m_iFreeGPExtra4Created++;
-}
-int CvPlayer::getGPExtra5Created(bool bExcludeFree) const
-{
-	int iCount = m_iGPExtra5Created;
-	if (bExcludeFree) iCount -= m_iFreeGPExtra5Created;
-	return iCount;
-}
-
-void CvPlayer::incrementGPExtra5Created(bool bIsFree)
-{
-	m_iGPExtra5Created++;
-	if (bIsFree) m_iFreeGPExtra5Created++;
+	return GetNumGreatPeopleCreated(static_cast<UnitClassTypes>(GC.getInfoTypeForString("UNITCLASS_GREAT_DIPLOMAT", true)), bExcludeFree);
 }
 
 // Generic function to increment count after spawning a Great Person
@@ -25139,63 +24979,10 @@ void CvPlayer::incrementGreatPersonCount(const CvUnitEntry& kUnitInfo, bool bCou
 	{
 		incrementGreatAdmiralsCreated(bIsFree);
 	}
-	else if (iUnitClass == GC.getInfoTypeForString("UNITCLASS_WRITER"))
-	{
-		incrementGreatWritersCreated(bIsFree);
-	}
-	else if (iUnitClass == GC.getInfoTypeForString("UNITCLASS_ARTIST"))
-	{
-		incrementGreatArtistsCreated(bIsFree);
-	}
-	else if (iUnitClass == GC.getInfoTypeForString("UNITCLASS_MUSICIAN"))
-	{
-		incrementGreatMusiciansCreated(bIsFree);
-	}
-	else if (MOD_BALANCE_VP && iUnitClass == GC.getInfoTypeForString("UNITCLASS_GREAT_DIPLOMAT"))
-	{
-		incrementGreatDiplomatsCreated(bIsFree);
-	}
-	else if (kUnitInfo.IsGPExtra() == 1)
-	{
-		incrementGPExtra1Created(bIsFree);
-	}
-	else if (kUnitInfo.IsGPExtra() == 2)
-	{
-		incrementGPExtra2Created(bIsFree);
-	}
-	else if (kUnitInfo.IsGPExtra() == 3)
-	{
-		incrementGPExtra3Created(bIsFree);
-	}
-	else if (kUnitInfo.IsGPExtra() == 4)
-	{
-		incrementGPExtra4Created(bIsFree);
-	}
-	else if (kUnitInfo.IsGPExtra() == 5)
-	{
-		incrementGPExtra5Created(bIsFree);
-	}
 	else
 	{
-		if (MOD_GLOBAL_SEPARATE_GP_COUNTERS)
-		{
-			if (iUnitClass == GC.getInfoTypeForString("UNITCLASS_MERCHANT"))
-			{
-				incrementGreatMerchantsCreated(bIsFree);
-			}
-			else if (iUnitClass == GC.getInfoTypeForString("UNITCLASS_SCIENTIST"))
-			{
-				incrementGreatScientistsCreated(bIsFree);
-			}
-			else if (iUnitClass == GC.getInfoTypeForString("UNITCLASS_ENGINEER"))
-			{
-				incrementGreatEngineersCreated(bIsFree);
-			}
-		}
-		else
-		{
-			incrementGreatPeopleCreated(bIsFree);
-		}
+		m_viGreatPeopleCreated[iUnitClass]++;
+		if (bIsFree) m_viFreeGreatPeopleCreated[iUnitClass]++;
 	}
 }
 
@@ -43645,36 +43432,12 @@ void CvPlayer::Serialize(Player& player, Visitor& visitor)
 	visitor(player.m_iGoldenAgeModifier);
 	visitor(player.m_iProductionBonusTurnsConquest);
 	visitor(player.m_iCultureBonusTurnsConquest);
-	visitor(player.m_iFreeGreatPeopleCreated);
+	visitor(player.m_viFreeGreatPeopleCreated);
 	visitor(player.m_iFreeGreatGeneralsCreated);
 	visitor(player.m_iFreeGreatAdmiralsCreated);
-	visitor(player.m_iFreeGreatMerchantsCreated);
-	visitor(player.m_iFreeGreatScientistsCreated);
-	visitor(player.m_iFreeGreatEngineersCreated);
-	visitor(player.m_iFreeGreatWritersCreated);
-	visitor(player.m_iFreeGreatArtistsCreated);
-	visitor(player.m_iFreeGreatMusiciansCreated);
-	visitor(player.m_iFreeGreatDiplomatsCreated);
-	visitor(player.m_iGPExtra1Created);
-	visitor(player.m_iGPExtra2Created);
-	visitor(player.m_iGPExtra3Created);
-	visitor(player.m_iGPExtra4Created);
-	visitor(player.m_iGPExtra5Created);
-	visitor(player.m_iFreeGPExtra1Created);
-	visitor(player.m_iFreeGPExtra2Created);
-	visitor(player.m_iFreeGPExtra3Created);
-	visitor(player.m_iFreeGPExtra4Created);
-	visitor(player.m_iFreeGPExtra5Created);
-	visitor(player.m_iGreatPeopleCreated);
+	visitor(player.m_viGreatPeopleCreated);
 	visitor(player.m_iGreatGeneralsCreated);
 	visitor(player.m_iGreatAdmiralsCreated);
-	visitor(player.m_iGreatMerchantsCreated);
-	visitor(player.m_iGreatScientistsCreated);
-	visitor(player.m_iGreatEngineersCreated);
-	visitor(player.m_iGreatWritersCreated);
-	visitor(player.m_iGreatArtistsCreated);
-	visitor(player.m_iGreatMusiciansCreated);
-	visitor(player.m_iGreatDiplomatsCreated);
 	visitor(player.m_iDiplomatsFromFaith);
 	visitor(player.m_iGPExtra1FromFaith);
 	visitor(player.m_iGPExtra2FromFaith);

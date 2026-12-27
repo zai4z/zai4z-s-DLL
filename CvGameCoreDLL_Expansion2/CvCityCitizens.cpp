@@ -3416,78 +3416,15 @@ void CvCityCitizens::DoClearForcedSpecialists()
 int CvCityCitizens::GetSpecialistUpgradeThreshold(UnitClassTypes eUnitClass) const
 {
 	int iThreshold = /*100 in CP, 150 in VP*/ GD_INT_GET(GREAT_PERSON_THRESHOLD_BASE);
-	int iNumCreated = 0;
 	CvPlayer& kPlayer = GET_PLAYER(m_pCity->getOwner());
+	// Every Great Person has its own counter
+	int iNumCreated = kPlayer.GetNumGreatPeopleCreated(eUnitClass, MOD_GLOBAL_TRULY_FREE_GP);
 
-	if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_WRITER", true))
+	if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_WRITER", true) ||
+		eUnitClass == GC.getInfoTypeForString("UNITCLASS_ARTIST", true) ||
+		eUnitClass == GC.getInfoTypeForString("UNITCLASS_MUSICIAN", true))
 	{
-		iNumCreated = kPlayer.getGreatWritersCreated(MOD_GLOBAL_TRULY_FREE_GP);
 		iThreshold -= /*0*/ GD_INT_GET(GWAM_THRESHOLD_DECREASE);
-	}
-	else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_ARTIST", true))
-	{
-		iNumCreated = kPlayer.getGreatArtistsCreated(MOD_GLOBAL_TRULY_FREE_GP);
-		iThreshold -= /*0*/ GD_INT_GET(GWAM_THRESHOLD_DECREASE);
-	}
-	else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_MUSICIAN", true))
-	{
-		iNumCreated = kPlayer.getGreatMusiciansCreated(MOD_GLOBAL_TRULY_FREE_GP);
-		iThreshold -= /*0*/ GD_INT_GET(GWAM_THRESHOLD_DECREASE);
-	}
-	else if (MOD_BALANCE_VP && eUnitClass == GC.getInfoTypeForString("UNITCLASS_GREAT_DIPLOMAT"))
-	{
-		iNumCreated = kPlayer.getGreatDiplomatsCreated(MOD_GLOBAL_TRULY_FREE_GP);
-	}
-	else
-	{
-		if (MOD_GLOBAL_SEPARATE_GP_COUNTERS)
-		{
-			if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_MERCHANT", true))
-			{
-				iNumCreated = kPlayer.getGreatMerchantsCreated(MOD_GLOBAL_TRULY_FREE_GP);
-			}
-			else if (eUnitClass == GC.getInfoTypeForString("UNITCLASS_SCIENTIST", true))
-			{
-				iNumCreated = kPlayer.getGreatScientistsCreated(MOD_GLOBAL_TRULY_FREE_GP);
-			}
-			else
-			{
-				iNumCreated = kPlayer.getGreatEngineersCreated(MOD_GLOBAL_TRULY_FREE_GP);
-			}
-		}
-		else
-		{
-			iNumCreated = kPlayer.getGreatPeopleCreated(MOD_GLOBAL_TRULY_FREE_GP);
-		}
-	}
-
-	const UnitTypes eThisPlayersUnitType = kPlayer.GetSpecificUnitType(eUnitClass);
-	if (eThisPlayersUnitType != NO_UNIT)
-	{
-		CvUnitEntry* pkUnitInfo = GC.getUnitInfo(eThisPlayersUnitType);
-		if (pkUnitInfo != NULL)
-		{
-			if (pkUnitInfo->IsGPExtra() == 1)
-			{
-				iNumCreated = kPlayer.getGPExtra1Created(MOD_GLOBAL_TRULY_FREE_GP);
-			}
-			else if (pkUnitInfo->IsGPExtra() == 2)
-			{
-				iNumCreated = kPlayer.getGPExtra2Created(MOD_GLOBAL_TRULY_FREE_GP);
-			}
-			else if (pkUnitInfo->IsGPExtra() == 3)
-			{
-				iNumCreated = kPlayer.getGPExtra3Created(MOD_GLOBAL_TRULY_FREE_GP);
-			}
-			else if (pkUnitInfo->IsGPExtra() == 4)
-			{
-				iNumCreated = kPlayer.getGPExtra4Created(MOD_GLOBAL_TRULY_FREE_GP);
-			}
-			else if (pkUnitInfo->IsGPExtra() == 5)
-			{
-				iNumCreated = kPlayer.getGPExtra5Created(MOD_GLOBAL_TRULY_FREE_GP);
-			}
-		}
 	}
 
 	int iMod = kPlayer.GetPlayerTraits()->GetGreatPersonCostReduction(GetGreatPersonFromUnitClass(eUnitClass));

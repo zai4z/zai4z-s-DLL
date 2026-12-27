@@ -162,9 +162,6 @@
 		<!-- 		Sorting order: most to least impactful				-->
 		<!-- ********************************************************** -->
 
-		<!-- Separates the Great People counters for Engineers, Scientists, and Merchants -->
-		<Row Class="6" Name="GLOBAL_SEPARATE_GP_COUNTERS" Value="0"/>
-
 		<!-- Paratroopers take interception damage from hostile anti-air units -->
 		<Row Class="5" Name="GLOBAL_PARATROOPS_AA_DAMAGE" Value="0"/>
 
