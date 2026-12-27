@@ -1329,15 +1329,16 @@ Firaxis::Array< int, NUM_YIELD_TYPES > CvPolicyAI::WeightPolicyAttributes(CvPlay
 			yield[YIELD_TOURISM] += PolicyInfo->GetGoldenAgeTurns() * max(1, pPlayer->GetNumGoldenAges()) * 2;
 		}
 	}
+	// Negative modifiers make Golden Ages cheaper
 	if (PolicyInfo->GetGoldenAgeMeterMod() != 0)
 	{
 		if (pPlayerTraits->IsTourism())
 		{
-			yield[YIELD_TOURISM] += PolicyInfo->GetGoldenAgeMeterMod() * 2 * max(1, pPlayer->GetNumGoldenAges());
+			yield[YIELD_TOURISM] += PolicyInfo->GetGoldenAgeMeterMod() * -2 * max(1, pPlayer->GetNumGoldenAges());
 		}
 		else
 		{
-			yield[YIELD_TOURISM] += PolicyInfo->GetGoldenAgeMeterMod() * max(1, pPlayer->GetNumGoldenAges());
+			yield[YIELD_TOURISM] += PolicyInfo->GetGoldenAgeMeterMod() * -1 * max(1, pPlayer->GetNumGoldenAges());
 		}
 	}
 	if (PolicyInfo->GetGAPFromHappinessModifier() != 0)
@@ -1715,11 +1716,11 @@ Firaxis::Array< int, NUM_YIELD_TYPES > CvPolicyAI::WeightPolicyAttributes(CvPlay
 	{
 		if (pPlayerTraits->IsWarmonger() || pPlayerTraits->IsExpansionist())
 		{
-			yield[YIELD_FOOD] += (PolicyInfo->GetHappyPerMilitaryUnit() / 5) * 50;
+			yield[YIELD_FOOD] += 1000 / PolicyInfo->GetHappyPerMilitaryUnit(); // per X, so lower is better
 		}
 		else
 		{
-			yield[YIELD_FOOD] += (PolicyInfo->GetHappyPerMilitaryUnit() / 10) * 50;
+			yield[YIELD_FOOD] += 500 / PolicyInfo->GetHappyPerMilitaryUnit();
 		}
 	}
 	if (PolicyInfo->GetHappinessPerGarrisonedUnit() != 0)
@@ -1924,22 +1925,22 @@ Firaxis::Array< int, NUM_YIELD_TYPES > CvPolicyAI::WeightPolicyAttributes(CvPlay
 	{
 		if (pPlayerTraits->IsDiplomat())
 		{
-			yield[YIELD_CULTURE] += PolicyInfo->GetXCSAlliesLowersPolicyNeedWonders() * 25;
+			yield[YIELD_CULTURE] += 225 / PolicyInfo->GetXCSAlliesLowersPolicyNeedWonders(); // per X, so lower is better
 		}
 		else
 		{
-			yield[YIELD_CULTURE] += PolicyInfo->GetXCSAlliesLowersPolicyNeedWonders() * 5;
+			yield[YIELD_CULTURE] += 45 / PolicyInfo->GetXCSAlliesLowersPolicyNeedWonders();
 		}
 	}
 	if (PolicyInfo->GetHappinessPerXPolicies() != 0)
 	{
 		if (pPlayerTraits->IsTourism())
 		{
-			yield[YIELD_FOOD] += PolicyInfo->GetHappinessPerXPolicies() * 20;
+			yield[YIELD_FOOD] += 500 / PolicyInfo->GetHappinessPerXPolicies(); // per X, so lower is better
 		}
 		else
 		{
-			yield[YIELD_FOOD] += PolicyInfo->GetHappinessPerXPolicies() * 5;
+			yield[YIELD_FOOD] += 125 / PolicyInfo->GetHappinessPerXPolicies();
 		}
 	}
 	if (PolicyInfo->GetHappinessPerCityOverStrengthThreshold() != 0)
@@ -1957,11 +1958,11 @@ Firaxis::Array< int, NUM_YIELD_TYPES > CvPolicyAI::WeightPolicyAttributes(CvPlay
 	{
 		if (pPlayerTraits->IsTourism())
 		{
-			yield[YIELD_FOOD] += PolicyInfo->GetHappinessPerXGreatWorks() * 25;
+			yield[YIELD_FOOD] += 225 / PolicyInfo->GetHappinessPerXGreatWorks(); // per X, so lower is better
 		}
 		else
 		{
-			yield[YIELD_FOOD] += PolicyInfo->GetHappinessPerXGreatWorks() * 5;
+			yield[YIELD_FOOD] += 45 / PolicyInfo->GetHappinessPerXGreatWorks();
 		}
 	}
 	if (PolicyInfo->GetExtraMissionaryStrength() != 0)
@@ -1999,15 +2000,16 @@ Firaxis::Array< int, NUM_YIELD_TYPES > CvPolicyAI::WeightPolicyAttributes(CvPlay
 			yield[YIELD_FOOD] += PolicyInfo->GetExtraHappinessPerLuxury() * 2;
 		}
 	}
+	// Negative modifiers reduce Unhappiness
 	if (PolicyInfo->GetUnhappinessFromUnitsMod() != 0)
 	{
 		if (pPlayerTraits->IsExpansionist() || pPlayerTraits->IsWarmonger())
 		{
-			yield[YIELD_FOOD] += PolicyInfo->GetUnhappinessFromUnitsMod() * 10;
+			yield[YIELD_FOOD] += PolicyInfo->GetUnhappinessFromUnitsMod() * -10;
 		}
 		else
 		{
-			yield[YIELD_FOOD] += PolicyInfo->GetUnhappinessFromUnitsMod();
+			yield[YIELD_FOOD] += PolicyInfo->GetUnhappinessFromUnitsMod() * -1;
 		}
 	}
 	if (PolicyInfo->GetPlotGoldCostMod() != 0)
@@ -2142,15 +2144,16 @@ Firaxis::Array< int, NUM_YIELD_TYPES > CvPolicyAI::WeightPolicyAttributes(CvPlay
 			yield[YIELD_FAITH] += PolicyInfo->GetFaithCostModifier() * -1;
 		}
 	}
+	// Negative modifiers slow down enemy Spies
 	if (PolicyInfo->GetStealTechSlowerModifier() != 0)
 	{
 		if (pPlayerTraits->IsDiplomat())
 		{
-			yield[YIELD_SCIENCE] += PolicyInfo->GetStealTechSlowerModifier() / 2;
+			yield[YIELD_SCIENCE] -= PolicyInfo->GetStealTechSlowerModifier() / 2;
 		}
 		else
 		{
-			yield[YIELD_SCIENCE] += PolicyInfo->GetStealTechSlowerModifier() / 4;
+			yield[YIELD_SCIENCE] -= PolicyInfo->GetStealTechSlowerModifier() / 4;
 		}
 	}
 	if (PolicyInfo->GetStealTechFasterModifier() != 0)
@@ -2261,17 +2264,6 @@ Firaxis::Array< int, NUM_YIELD_TYPES > CvPolicyAI::WeightPolicyAttributes(CvPlay
 		else
 		{
 			yield[YIELD_GREAT_GENERAL_POINTS] += PolicyInfo->GetUnitSupplyMod();
-		}
-	}
-	if (PolicyInfo->GetExpModifier() != 0)
-	{
-		if (pPlayerTraits->IsWarmonger())
-		{
-			yield[YIELD_GREAT_GENERAL_POINTS] += PolicyInfo->GetExpModifier() * 5;
-		}
-		else
-		{
-			yield[YIELD_GREAT_GENERAL_POINTS] += PolicyInfo->GetExpModifier();
 		}
 	}
 	if (PolicyInfo->GetExpInBorderModifier() != 0)
@@ -3292,15 +3284,16 @@ Firaxis::Array< int, NUM_YIELD_TYPES > CvPolicyAI::WeightPolicyAttributes(CvPlay
 			yield[YIELD_GREAT_GENERAL_POINTS] += PolicyInfo->GetGreatGeneralExtraBonus();
 		}
 	}
+	// Negative modifiers reduce Unhappiness
 	if (PolicyInfo->GetGarrisonsOccupiedUnhappinessMod() != 0)
 	{
 		if (pPlayerTraits->IsWarmonger())
 		{
-			yield[YIELD_GREAT_GENERAL_POINTS] += PolicyInfo->GetGarrisonsOccupiedUnhappinessMod() * 10;
+			yield[YIELD_GREAT_GENERAL_POINTS] += PolicyInfo->GetGarrisonsOccupiedUnhappinessMod() * -10;
 		}
 		else
 		{
-			yield[YIELD_GREAT_GENERAL_POINTS] += PolicyInfo->GetGarrisonsOccupiedUnhappinessMod() * 2;
+			yield[YIELD_GREAT_GENERAL_POINTS] += PolicyInfo->GetGarrisonsOccupiedUnhappinessMod() * -2;
 		}
 	}
 	if (PolicyInfo->GetTradeReligionModifier() != 0)
@@ -3318,11 +3311,11 @@ Firaxis::Array< int, NUM_YIELD_TYPES > CvPolicyAI::WeightPolicyAttributes(CvPlay
 	{
 		if (pPlayerTraits->IsExpansionist())
 		{
-			yield[YIELD_GREAT_GENERAL_POINTS] += PolicyInfo->GetXPopulationConscription() * 10;
+			yield[YIELD_GREAT_GENERAL_POINTS] += 1000 / PolicyInfo->GetXPopulationConscription(); // per X, so lower is better
 		}
 		else
 		{
-			yield[YIELD_GREAT_GENERAL_POINTS] += PolicyInfo->GetXPopulationConscription() * 5;
+			yield[YIELD_GREAT_GENERAL_POINTS] += 500 / PolicyInfo->GetXPopulationConscription();
 		}
 	}
 	if (PolicyInfo->GetFreePopulation() != 0)
