@@ -65,6 +65,7 @@ public:
 	int GetGreatMerchantRateModifier() const;
 	int GetGreatScientistRateModifier() const;
 	int GetGreatDiplomatRateModifier() const;
+	int GetGreatEntertainerRateModifier() const;
 	int GetDomesticGreatGeneralRateModifier() const;
 	int GetGAPFromHappinessModifier() const;
 	int GetExtraHappiness() const;
@@ -515,6 +516,7 @@ private:
 	int m_iGreatMerchantRateModifier;
 	int m_iGreatScientistRateModifier;
 	int m_iGreatDiplomatRateModifier;
+	int m_iGreatEntertainerRateModifier;
 	int m_iDomesticGreatGeneralRateModifier;
 	int m_iGAPFromHappinessModifier;
 	int m_iExtraHappiness;
@@ -1026,6 +1028,7 @@ enum CLOSED_ENUM PolicyModifierType
 	POLICYMOD_OPEN_BORDERS_TOURISM_MODIFIER,
     POLICYMOD_CONVERSION_MODIFIER,
 	POLICYMOD_RELIGIOUS_VICTORY_UNIT_FAITH_MODIFIER,
+	POLICYMOD_GREAT_ENTERTAINER_RATE,
 	NUM_POLICY_MODIFIER_TYPE
 };
 

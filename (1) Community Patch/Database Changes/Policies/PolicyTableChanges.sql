@@ -346,6 +346,9 @@ ALTER TABLE Policies ADD InquisitorsProtectAllCities boolean DEFAULT 0;
 
 ALTER TABLE Policies ADD GreatDiplomatRateModifier integer DEFAULT 0;
 
+-- Great Entertainer rate, applies to GREATPERSON_ENTERTAINER
+ALTER TABLE Policies ADD GreatEntertainerRateModifier integer DEFAULT 0;
+
 -- Policy Branch - number of unlocked policies (finishers excluded) before branch is unlocked.
 ALTER TABLE PolicyBranchTypes ADD NumPolicyRequirement integer DEFAULT -1;
 

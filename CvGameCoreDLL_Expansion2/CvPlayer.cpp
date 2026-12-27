@@ -28434,6 +28434,8 @@ void CvPlayer::recomputeGreatPeopleModifiers()
 	const GreatPersonTypes eWriter = static_cast<GreatPersonTypes>(GC.getInfoTypeForString("GREATPERSON_WRITER"));
 	// Great Diplomats (only in VP)
 	const GreatPersonTypes eDiplomat = static_cast<GreatPersonTypes>(GC.getInfoTypeForString("GREATPERSON_DIPLOMAT", true));
+	// Great Entertainers (only if defined in the database)
+	const GreatPersonTypes eEntertainer = static_cast<GreatPersonTypes>(GC.getInfoTypeForString("GREATPERSON_ENTERTAINER", true));
 
 	CvTeam& kTeam = GET_TEAM(getTeam());
 
@@ -28459,6 +28461,10 @@ void CvPlayer::recomputeGreatPeopleModifiers()
 	if (eDiplomat != NO_GREATPERSON)
 	{
 		ChangeGreatPersonRateModifier(eDiplomat, m_pPlayerPolicies->GetNumericModifier(POLICYMOD_GREAT_DIPLOMAT_RATE));
+	}
+	if (eEntertainer != NO_GREATPERSON)
+	{
+		ChangeGreatPersonRateModifier(eEntertainer, m_pPlayerPolicies->GetNumericModifier(POLICYMOD_GREAT_ENTERTAINER_RATE));
 	}
 	ChangeGreatPersonRateModifier(eScientist, m_pPlayerPolicies->GetNumericModifier(POLICYMOD_GREAT_SCIENTIST_RATE));
 
@@ -42405,6 +42411,7 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 	GetPlayerPolicies()->ChangesNumericModifier(POLICYMOD_STEAL_GW_FASTER_MODIFIER, pkPolicyInfo->GetStealGWFasterModifier() * iChange);
 	GetPlayerPolicies()->ChangesNumericModifier(POLICYMOD_CITY_DEFENSE_BOOST, pkPolicyInfo->GetDefenseBoost() * iChange);
 	GetPlayerPolicies()->ChangesNumericModifier(POLICYMOD_GREAT_DIPLOMAT_RATE, pkPolicyInfo->GetGreatDiplomatRateModifier() * iChange);
+	GetPlayerPolicies()->ChangesNumericModifier(POLICYMOD_GREAT_ENTERTAINER_RATE, pkPolicyInfo->GetGreatEntertainerRateModifier() * iChange);
 	GetPlayerPolicies()->ChangesNumericModifier(POLICYMOD_GREAT_SCIENTIST_RATE, pkPolicyInfo->GetGreatScientistRateModifier() * iChange);
 	GetPlayerPolicies()->ChangesNumericModifier(POLICYMOD_DOMESTIC_GREAT_GENERAL_RATE, pkPolicyInfo->GetDomesticGreatGeneralRateModifier() * iChange);
 	GetPlayerPolicies()->ChangesNumericModifier(POLICYMOD_GAP_FROM_HAPPINESS_MODIFIER, pkPolicyInfo->GetGAPFromHappinessModifier() * iChange);

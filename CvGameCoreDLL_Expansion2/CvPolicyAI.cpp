@@ -1581,6 +1581,17 @@ Firaxis::Array< int, NUM_YIELD_TYPES > CvPolicyAI::WeightPolicyAttributes(CvPlay
 			yield[YIELD_GOLD] += PolicyInfo->GetGreatDiplomatRateModifier() * 1 + pPlayer->getGreatDiplomatsCreated(true);
 		}
 	}
+	if (PolicyInfo->GetGreatEntertainerRateModifier() != 0)
+	{
+		if (pPlayerTraits->IsTourism())
+		{
+			yield[YIELD_TOURISM] += PolicyInfo->GetGreatEntertainerRateModifier() * 5;
+		}
+		else
+		{
+			yield[YIELD_TOURISM] += PolicyInfo->GetGreatEntertainerRateModifier() * 1;
+		}
+	}
 	if (PolicyInfo->GetDomesticGreatGeneralRateModifier() != 0)
 	{
 		if (pPlayerTraits->IsWarmonger())

@@ -56,6 +56,7 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_iGreatMerchantRateModifier(0),
 	m_iGreatScientistRateModifier(0),
 	m_iGreatDiplomatRateModifier(0),
+	m_iGreatEntertainerRateModifier(0),
 	m_iDomesticGreatGeneralRateModifier(0),
 	m_iGAPFromHappinessModifier(0),
 	m_iExtraHappiness(0),
@@ -529,6 +530,7 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iGreatMusicianRateModifier = kResults.GetInt("GreatMusicianRateModifier");
 	m_iGreatMerchantRateModifier = kResults.GetInt("GreatMerchantRateModifier");
 	m_iGreatDiplomatRateModifier = kResults.GetInt("GreatDiplomatRateModifier");
+	m_iGreatEntertainerRateModifier = kResults.GetInt("GreatEntertainerRateModifier");
 	m_iGreatScientistRateModifier = kResults.GetInt("GreatScientistRateModifier");
 	m_iDomesticGreatGeneralRateModifier = kResults.GetInt("DomesticGreatGeneralRateModifier");
 	m_iGAPFromHappinessModifier = kResults.GetInt("GAPFromHappinessModifier");
@@ -1576,6 +1578,12 @@ int CvPolicyEntry::GetGreatMerchantRateModifier() const
 int CvPolicyEntry::GetGreatDiplomatRateModifier() const
 {
 	return m_iGreatDiplomatRateModifier;
+}
+
+/// Change in spawn rate of great entertainers
+int CvPolicyEntry::GetGreatEntertainerRateModifier() const
+{
+	return m_iGreatEntertainerRateModifier;
 }
 
 ///  Change in spawn rate for great scientists
