@@ -349,6 +349,15 @@ ALTER TABLE Policies ADD GreatDiplomatRateModifier integer DEFAULT 0;
 -- Great Entertainer rate, applies to GREATPERSON_ENTERTAINER
 ALTER TABLE Policies ADD GreatEntertainerRateModifier integer DEFAULT 0;
 
+-- % of excess Happiness added to Tourism per turn (before modifiers), e.g. 50 = 1 Tourism per 2 excess Happiness
+-- Same as HappinessToCulture, but for Tourism
+ALTER TABLE Policies ADD HappinessToTourism integer DEFAULT 0;
+
+-- % change to the Tourism this player receives from civs with the same ideology, e.g. -50 = half as much
+-- Applied after all of the other civ's Tourism modifiers
+-- For Tourism sent to civs with the same ideology, use SharedIdeologyTourismModifier
+ALTER TABLE Policies ADD SharedIdeologyIncomingTourismModifier integer DEFAULT 0;
+
 -- Policy Branch - number of unlocked policies (finishers excluded) before branch is unlocked.
 ALTER TABLE PolicyBranchTypes ADD NumPolicyRequirement integer DEFAULT -1;
 

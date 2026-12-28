@@ -4265,6 +4265,9 @@ int CvPlayerCulture::GetTourism() const
 	{
 		iRtnValue += m_pPlayer->GetYieldRateFromCitiesTimes100(YIELD_TOURISM);
 
+		// Policy bonus which adds excess Happiness to Tourism?
+		iRtnValue += m_pPlayer->GetTourismPerTurnFromExcessHappinessTimes100();
+
 		// Tourism from religion
 		iRtnValue += m_pPlayer->GetYieldPerTurnFromReligion(YIELD_TOURISM) * 100;
 
@@ -4443,6 +4446,16 @@ int CvPlayerCulture::GetTourismModifierWith(PlayerTypes eTargetPlayer, bool bIgn
 		iMultiplier -= iMod;
 	}
 	// LATER add top science city and research agreement with this player???
+
+	// Target player's policies change tourism from civs of the same ideology. Must be last, this changes the total instead of adding to the other modifiers
+	if (!bIgnorePolicies && !bIgnoreIdeologies)
+	{
+		int iIncomingMod = kTargetPlayer.GetPlayerPolicies()->GetNumericModifier(POLICYMOD_INCOMING_TOURISM_MOD_SHARED_IDEOLOGY);
+		if (iIncomingMod != 0 && eMyIdeology != NO_POLICY_BRANCH_TYPE && eMyIdeology == eTheirIdeology)
+		{
+			iMultiplier = max(0, 100 + iMultiplier) * max(0, 100 + iIncomingMod) / 100 - 100;
+		}
+	}
 
 	return max(/*-100*/ max(GD_INT_GET(MINIMUM_TOURISM_MODIFIER), -100), iMultiplier);
 }
@@ -4661,6 +4674,14 @@ CvString CvPlayerCulture::GetTourismModifierWithTooltip(PlayerTypes eTargetPlaye
 	if (m_pPlayer->GetInfluenceSpreadModifier() > 0 && kTargetPlayer.IsNullifyInfluenceModifier())
 	{
 		szRtnValue += "[COLOR_NEGATIVE_TEXT]" + GetLocalizedText("TXT_KEY_CO_PLAYER_TOURISM_THEIR_BUILDINGS", m_pPlayer->GetInfluenceSpreadModifier()) + "[ENDCOLOR]";
+	}
+
+	// This player's policies change tourism from civs of the same ideology
+	int iIncomingMod = kTargetPlayer.GetPlayerPolicies()->GetNumericModifier(POLICYMOD_INCOMING_TOURISM_MOD_SHARED_IDEOLOGY);
+	if (iIncomingMod != 0 && eMyIdeology != NO_POLICY_BRANCH_TYPE && eMyIdeology == eTheirIdeology)
+	{
+		CvString strColor = iIncomingMod > 0 ? "[COLOR_POSITIVE_TEXT]" : "[COLOR_NEGATIVE_TEXT]";
+		szRtnValue += strColor + GetLocalizedText("TXT_KEY_CO_PLAYER_TOURISM_SHARED_IDEOLOGY_INCOMING", iIncomingMod) + "[ENDCOLOR]";
 	}
 
 	return szRtnValue;

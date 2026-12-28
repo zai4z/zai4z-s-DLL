@@ -254,6 +254,7 @@ CvPlayer::CvPlayer() :
 	, m_iHappyPerMilitaryUnit()
 	, m_iHappinessToCulture()
 	, m_iHappinessToScience()
+	, m_iHappinessToTourism()
 	, m_iHalfSpecialistUnhappinessCount()
 	, m_iHalfSpecialistFoodCount()
 	, m_iMilitaryFoodProductionCount()
@@ -1349,6 +1350,7 @@ void CvPlayer::uninit()
 	m_iHappyPerMilitaryUnit = 0;
 	m_iHappinessToCulture = 0;
 	m_iHappinessToScience = 0;
+	m_iHappinessToTourism = 0;
 	m_iHalfSpecialistUnhappinessCount = 0;
 	m_iHalfSpecialistFoodCount = 0;
 	m_iHalfSpecialistFoodCapitalCount = 0;
@@ -17565,6 +17567,19 @@ int CvPlayer::GetJONSCulturePerTurnFromExcessHappinessTimes100() const
 	return 0;
 }
 
+/// Special bonus which adds excess Happiness to Tourism?
+int CvPlayer::GetTourismPerTurnFromExcessHappinessTimes100() const
+{
+	if (MOD_BALANCE_VP || GC.getGame().isOption(GAMEOPTION_NO_HAPPINESS))
+		return 0;
+
+	// No tourism during Anarchy
+	if (IsAnarchy())
+		return 0;
+
+	return max(0, GetExcessHappiness()) * getHappinessToTourism();
+}
+
 /// Trait bonus which adds Culture for trade partners? //ADDED: Culture from resources exported/imported
 int CvPlayer::GetJONSCulturePerTurnFromTraits() const
 {
@@ -29283,6 +29298,17 @@ void CvPlayer::changeHappinessToScience(int iChange)
 {
 	m_iHappinessToScience += iChange;
 	ASSERT(m_iHappinessToScience >= 0);
+}
+
+int CvPlayer::getHappinessToTourism() const
+{
+	return m_iHappinessToTourism;
+}
+
+void CvPlayer::changeHappinessToTourism(int iChange)
+{
+	m_iHappinessToTourism += iChange;
+	ASSERT(m_iHappinessToTourism >= 0);
 }
 
 int CvPlayer::getHalfSpecialistUnhappinessCount() const
@@ -42087,6 +42113,7 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 	changeHappyPerMilitaryUnit(pkPolicyInfo->GetHappyPerMilitaryUnit() * iChange);
 	changeHappinessToCulture(pkPolicyInfo->GetHappinessToCulture() * iChange);
 	changeHappinessToScience(pkPolicyInfo->GetHappinessToScience() * iChange);
+	changeHappinessToTourism(pkPolicyInfo->GetHappinessToTourism() * iChange);
 	changeHalfSpecialistUnhappinessCount(pkPolicyInfo->IsHalfSpecialistUnhappiness() * iChange);
 	changeHalfSpecialistFoodCount(pkPolicyInfo->IsHalfSpecialistFood() * iChange);
 	changeHalfSpecialistFoodCapitalCount(pkPolicyInfo->IsHalfSpecialistFoodCapital() * iChange);
@@ -42216,6 +42243,7 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 	GetPlayerPolicies()->ChangesNumericModifier(POLICYMOD_TOURISM_MOD_COMMON_FOE, pkPolicyInfo->GetCommonFoeTourismModifier() * iChange);
 	GetPlayerPolicies()->ChangesNumericModifier(POLICYMOD_TOURISM_MOD_LESS_HAPPY, pkPolicyInfo->GetLessHappyTourismModifier() * iChange);
 	GetPlayerPolicies()->ChangesNumericModifier(POLICYMOD_TOURISM_MOD_SHARED_IDEOLOGY, pkPolicyInfo->GetSharedIdeologyTourismModifier() * iChange);
+	GetPlayerPolicies()->ChangesNumericModifier(POLICYMOD_INCOMING_TOURISM_MOD_SHARED_IDEOLOGY, pkPolicyInfo->GetSharedIdeologyIncomingTourismModifier() * iChange);
 	GetPlayerPolicies()->ChangesNumericModifier(POLICYMOD_TRADE_MISSION_GOLD_MODIFIER, pkPolicyInfo->GetTradeMissionGoldModifier() * iChange);
 	GetPlayerPolicies()->ChangesNumericModifier(POLICYMOD_FAITH_COST_MODIFIER, pkPolicyInfo->GetFaithCostModifier() * iChange);
 	GetPlayerPolicies()->ChangesNumericModifier(POLICYMOD_RELIGIOUS_VICTORY_UNIT_FAITH_MODIFIER, pkPolicyInfo->GetReligiousVictoryUnitFaithModifier() * iChange);
@@ -43549,6 +43577,7 @@ void CvPlayer::Serialize(Player& player, Visitor& visitor)
 	visitor(player.m_iHappyPerMilitaryUnit);
 	visitor(player.m_iHappinessToCulture);
 	visitor(player.m_iHappinessToScience);
+	visitor(player.m_iHappinessToTourism);
 	visitor(player.m_iHalfSpecialistUnhappinessCount);
 	visitor(player.m_iHalfSpecialistFoodCount);
 	visitor(player.m_iHalfSpecialistFoodCapitalCount);

@@ -2431,6 +2431,9 @@
 		<Row Tag="TXT_KEY_CO_PLAYER_TOURISM_THEIR_BUILDINGS">
 			<Text>{1: number "'+'##;'-'##"}% from their Buildings[NEWLINE]</Text>
 		</Row>
+		<Row Tag="TXT_KEY_CO_PLAYER_TOURISM_SHARED_IDEOLOGY_INCOMING">
+			<Text>{1: number "'+'##;'-'##"}% to the total from their Policies (Shared Ideology)[NEWLINE]</Text>
+		</Row>
 		<Row Tag="TXT_KEY_CO_PLAYER_TOURISM_TOUR_BONUS">
 			<Text>+100% from Concert Tour ({1_NumTurns} {1_NumTurns: plural 1?Turn; other?Turns;})[NEWLINE]</Text>
 		</Row>

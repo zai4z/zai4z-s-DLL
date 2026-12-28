@@ -163,6 +163,7 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_iCommonFoeTourismModifier(0),
 	m_iLessHappyTourismModifier(0),
 	m_iSharedIdeologyTourismModifier(0),
+	m_iSharedIdeologyIncomingTourismModifier(0),
 	m_iLandTradeRouteGoldChange(0),
 	m_iSeaTradeRouteGoldChange(0),
 	m_iSharedIdeologyTradeGoldChange(0),
@@ -199,6 +200,7 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_iPolicyBranchType(NO_POLICY_BRANCH_TYPE),
 	m_iHappinessToCulture(0),
 	m_iHappinessToScience(0),
+	m_iHappinessToTourism(0),
 	m_iNumCitiesFreeCultureBuilding(0),
 	m_iNumCitiesFreeFoodBuilding(0),
 	m_bHalfSpecialistUnhappiness(false),
@@ -629,6 +631,7 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iHappyPerMilitaryUnit = kResults.GetInt("HappyPerMilitaryUnit");
 	m_iHappinessToCulture = kResults.GetInt("HappinessToCulture");
 	m_iHappinessToScience = kResults.GetInt("HappinessToScience");
+	m_iHappinessToTourism = kResults.GetInt("HappinessToTourism");
 	m_iNumCitiesFreeCultureBuilding = kResults.GetInt("NumCitiesFreeCultureBuilding");
 	m_iNumCitiesFreeFoodBuilding = kResults.GetInt("NumCitiesFreeFoodBuilding");
 	m_bHalfSpecialistUnhappiness = kResults.GetBool("HalfSpecialistUnhappiness");
@@ -664,6 +667,7 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iCommonFoeTourismModifier = kResults.GetInt("CommonFoeTourismModifier");
 	m_iLessHappyTourismModifier = kResults.GetInt("LessHappyTourismModifier");
 	m_iSharedIdeologyTourismModifier = kResults.GetInt("SharedIdeologyTourismModifier");
+	m_iSharedIdeologyIncomingTourismModifier = kResults.GetInt("SharedIdeologyIncomingTourismModifier");
 	m_iLandTradeRouteGoldChange = kResults.GetInt("LandTradeRouteGoldChange");
 	m_iSeaTradeRouteGoldChange = kResults.GetInt("SeaTradeRouteGoldChange");
 	m_iSharedIdeologyTradeGoldChange = kResults.GetInt("SharedIdeologyTradeGoldChange");
@@ -2176,6 +2180,12 @@ int CvPolicyEntry::GetSharedIdeologyTourismModifier() const
 	return m_iSharedIdeologyTourismModifier;
 }
 
+/// Change to tourism received from civs of the same ideology
+int CvPolicyEntry::GetSharedIdeologyIncomingTourismModifier() const
+{
+	return m_iSharedIdeologyIncomingTourismModifier;
+}
+
 /// Land trade route gold boost
 int CvPolicyEntry::GetLandTradeRouteGoldChange() const
 {
@@ -2341,6 +2351,12 @@ int CvPolicyEntry::GetHappinessToCulture() const
 int CvPolicyEntry::GetHappinessToScience() const
 {
 	return m_iHappinessToScience;
+}
+
+/// Excess Happiness converted into Tourism
+int CvPolicyEntry::GetHappinessToTourism() const
+{
+	return m_iHappinessToTourism;
 }
 
 /// Cities that receive a free culture building

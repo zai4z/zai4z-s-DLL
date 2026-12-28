@@ -460,6 +460,7 @@ public:
 	int GetYieldRateFromCitiesTimes100(YieldTypes eYield, bool bIgnoreTrade = false) const;
 
 	int GetJONSCulturePerTurnFromExcessHappinessTimes100() const;
+	int GetTourismPerTurnFromExcessHappinessTimes100() const;
 	int GetJONSCulturePerTurnFromTraits() const;
 
 	int GetYieldPerTurnFromResources(YieldTypes eYield, bool bExported, bool bImported) const;
@@ -1203,6 +1204,9 @@ public:
 
 	int getHappinessToScience() const;
 	void changeHappinessToScience(int iChange);
+
+	int getHappinessToTourism() const;
+	void changeHappinessToTourism(int iChange);
 
 	int getHalfSpecialistUnhappinessCount() const;
 	bool isHalfSpecialistUnhappiness() const;
@@ -3176,6 +3180,7 @@ protected:
 	int m_iHappyPerMilitaryUnit;
 	int m_iHappinessToCulture;
 	int m_iHappinessToScience;
+	int m_iHappinessToTourism;
 	int m_iHalfSpecialistUnhappinessCount;
 	int m_iHalfSpecialistFoodCount;
 	int m_iHalfSpecialistFoodCapitalCount;
@@ -3959,6 +3964,7 @@ SYNC_ARCHIVE_VAR(int, m_iNumMilitaryUnits)
 SYNC_ARCHIVE_VAR(int, m_iHappyPerMilitaryUnit)
 SYNC_ARCHIVE_VAR(int, m_iHappinessToCulture)
 SYNC_ARCHIVE_VAR(int, m_iHappinessToScience)
+SYNC_ARCHIVE_VAR(int, m_iHappinessToTourism)
 SYNC_ARCHIVE_VAR(int, m_iHalfSpecialistUnhappinessCount)
 SYNC_ARCHIVE_VAR(int, m_iHalfSpecialistFoodCount)
 SYNC_ARCHIVE_VAR(int, m_iHalfSpecialistFoodCapitalCount)

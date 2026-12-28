@@ -170,6 +170,7 @@ public:
 	int GetCommonFoeTourismModifier() const;
 	int GetLessHappyTourismModifier() const;
 	int GetSharedIdeologyTourismModifier() const;
+	int GetSharedIdeologyIncomingTourismModifier() const;
 	int GetLandTradeRouteGoldChange() const;
 	int GetSeaTradeRouteGoldChange() const;
 	int GetSharedIdeologyTradeGoldChange() const;
@@ -206,6 +207,7 @@ public:
 	int GetPolicyBranchType() const;
 	int GetHappinessToCulture() const;
 	int GetHappinessToScience() const;
+	int GetHappinessToTourism() const;
 	int GetNumCitiesFreeCultureBuilding() const;
 	int GetNumCitiesFreeFoodBuilding() const;
 	bool IsHalfSpecialistUnhappiness() const;
@@ -593,6 +595,7 @@ private:
 	int m_iCommonFoeTourismModifier;
 	int m_iLessHappyTourismModifier;
 	int m_iSharedIdeologyTourismModifier;
+	int m_iSharedIdeologyIncomingTourismModifier;
 	int m_iLandTradeRouteGoldChange;
 	int m_iSeaTradeRouteGoldChange;
 	int m_iSharedIdeologyTradeGoldChange;
@@ -634,6 +637,7 @@ private:
 	int m_iBarbarianCombatBonus;
 	int m_iHappinessToCulture;
 	int m_iHappinessToScience;
+	int m_iHappinessToTourism;
 	int m_iNumCitiesFreeCultureBuilding;
 	int m_iNumCitiesFreeFoodBuilding;
 
@@ -1029,6 +1033,7 @@ enum CLOSED_ENUM PolicyModifierType
     POLICYMOD_CONVERSION_MODIFIER,
 	POLICYMOD_RELIGIOUS_VICTORY_UNIT_FAITH_MODIFIER,
 	POLICYMOD_GREAT_ENTERTAINER_RATE,
+	POLICYMOD_INCOMING_TOURISM_MOD_SHARED_IDEOLOGY,
 	NUM_POLICY_MODIFIER_TYPE
 };
 

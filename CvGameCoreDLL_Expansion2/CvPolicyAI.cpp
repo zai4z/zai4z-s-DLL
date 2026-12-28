@@ -2376,6 +2376,18 @@ Firaxis::Array< int, NUM_YIELD_TYPES > CvPolicyAI::WeightPolicyAttributes(CvPlay
 			yield[YIELD_TOURISM] += PolicyInfo->GetSharedIdeologyTourismModifier();
 		}
 	}
+	if (PolicyInfo->GetSharedIdeologyIncomingTourismModifier() != 0)
+	{
+		// Negative is good for us
+		if (pPlayerTraits->IsTourism())
+		{
+			yield[YIELD_TOURISM] += PolicyInfo->GetSharedIdeologyIncomingTourismModifier() * -5;
+		}
+		else
+		{
+			yield[YIELD_TOURISM] += PolicyInfo->GetSharedIdeologyIncomingTourismModifier() * -1;
+		}
+	}
 	if (PolicyInfo->GetLandTradeRouteGoldChange() != 0)
 	{
 		if (pPlayerTraits->IsDiplomat())
@@ -2713,6 +2725,17 @@ Firaxis::Array< int, NUM_YIELD_TYPES > CvPolicyAI::WeightPolicyAttributes(CvPlay
 		else
 		{
 			yield[YIELD_CULTURE] += PolicyInfo->GetHappinessToCulture() * 2;
+		}
+	}
+	if (PolicyInfo->GetHappinessToTourism() != 0)
+	{
+		if (pPlayerTraits->IsTourism() || pPlayerTraits->IsSmaller())
+		{
+			yield[YIELD_TOURISM] += PolicyInfo->GetHappinessToTourism() * 5;
+		}
+		else
+		{
+			yield[YIELD_TOURISM] += PolicyInfo->GetHappinessToTourism() * 2;
 		}
 	}
 	if (PolicyInfo->GetHappinessToScience() != 0)
