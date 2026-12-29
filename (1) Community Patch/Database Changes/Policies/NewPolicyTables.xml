@@ -409,6 +409,16 @@
 		<Column name="AdjacentHeal" type="integer" default="0"/>
 	</Table>
 
+	<!-- POLICY: Changes a yield in your cities by Modifier% for each social policy you have. Openers and ideology tenets count, finishers don't.
+	Capital: if true, only the capital gets the bonus. Max: highest total % this row can give, 0 = no limit. -->
+	<Table name="Policy_CityYieldModifierPerPolicy">
+		<Column name="PolicyType" type="text" reference="Policies(Type)"/>
+		<Column name="YieldType" type="text" reference="Yields(Type)"/>
+		<Column name="Modifier" type="integer" default="0"/>
+		<Column name="Capital" type="boolean" default="false"/>
+		<Column name="Max" type="integer" default="0"/>
+	</Table>
+
 	<!-- POLICY: Allows you to grant a yield when a city produces a unit. Yield below is % of unit's production (so higher production units make more!) -->	
 	<Table name="Policy_YieldFromUnitProduction">
 		<Column name="PolicyType" type="text" reference="Policies(Type)"/>

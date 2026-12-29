@@ -390,6 +390,7 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_piInternationalRouteYieldModifiers(NULL),
 #endif
 	m_piUnitClassReplacements(),
+	m_vCityYieldModifiersPerPolicy(),
 	m_ppiBuildingClassYieldModifiers(NULL),
 	m_ppiBuildingClassYieldChanges(NULL),
 	m_piFlavorValue(NULL),
@@ -1233,6 +1234,34 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 
 		//Trim extra memory off container since this is mostly read-only.
 		std::map<UnitClassTypes, UnitClassTypes>(m_piUnitClassReplacements).swap(m_piUnitClassReplacements);
+	}
+
+	//CityYieldModifierPerPolicy
+	{
+		m_vCityYieldModifiersPerPolicy.clear();
+
+		std::string strKey("Policy_CityYieldModifierPerPolicy");
+		Database::Results* pResults = kUtility.GetResults(strKey);
+		if (pResults == NULL)
+		{
+			pResults = kUtility.PrepareResults(strKey, "select Yields.ID as YieldID, Modifier, Capital, Max from Policy_CityYieldModifierPerPolicy inner join Yields on Yields.Type = YieldType where PolicyType = ?");
+		}
+
+		pResults->Bind(1, szPolicyType);
+
+		while (pResults->Step())
+		{
+			CityYieldModifierPerPolicy kRow;
+			kRow.eYield = (YieldTypes)pResults->GetInt(0);
+			kRow.iModifier = pResults->GetInt(1);
+			kRow.bCapital = pResults->GetInt(2) != 0;
+			kRow.iMax = pResults->GetInt(3);
+
+			if (kRow.iModifier != 0 && kRow.eYield >= 0 && kRow.eYield < NUM_YIELD_TYPES)
+				m_vCityYieldModifiersPerPolicy.push_back(kRow);
+		}
+
+		pResults->Reset();
 	}
 
 	//ImprovementCultureChanges
@@ -3706,6 +3735,12 @@ int CvPolicyEntry::GetImprovementDefenseModifier(int i) const
 	return m_piImprovementDefenseModifier ? m_piImprovementDefenseModifier[i] : 0;
 }
 
+/// City yield modifiers that grow with the number of policies
+const std::vector<CvPolicyEntry::CityYieldModifierPerPolicy>& CvPolicyEntry::GetCityYieldModifiersPerPolicy() const
+{
+	return m_vCityYieldModifiersPerPolicy;
+}
+
 /// HP healed each turn by units on or next to an improvement of a specific type
 int CvPolicyEntry::GetImprovementAdjacentHeal(int i) const
 {
@@ -4140,6 +4175,8 @@ void CvPlayerPolicies::Reset()
 	m_vImprovementAdjacentHeal.clear();
 	m_bHasImprovementAdjacentHeal = false;
 	m_bInquisitorsProtectAllCities = false;
+	m_vYieldModifierFromNumPolicies.clear();
+	m_vCapitalYieldModifierFromNumPolicies.clear();
 
 	// Reset AI too
 	m_pPolicyAI->Reset();
@@ -4282,6 +4319,11 @@ void CvPlayerPolicies::UpdateModifierCache()
 	m_bHasImprovementAdjacentHeal = false;
 	m_bInquisitorsProtectAllCities = false;
 
+	// City yields from number of policies (checked very often by city yield calculations)
+	const int iNumPoliciesOwned = GetNumPoliciesOwned(/*bSkipFinisher*/ true);
+	std::vector<int> vYieldModifier(NUM_YIELD_TYPES, 0);
+	std::vector<int> vCapitalYieldModifier(NUM_YIELD_TYPES, 0);
+
 	for (int i = 0; i < m_pPolicies->GetNumPolicies(); i++)
 	{
 		if (!m_pabHasPolicy[i] || IsPolicyBlocked((PolicyTypes)i))
@@ -4301,7 +4343,24 @@ void CvPlayerPolicies::UpdateModifierCache()
 			if (m_vImprovementAdjacentHeal[j] > 0)
 				m_bHasImprovementAdjacentHeal = true;
 		}
+
+		const std::vector<CvPolicyEntry::CityYieldModifierPerPolicy>& vPerPolicies = pkPolicyInfo->GetCityYieldModifiersPerPolicy();
+		for (size_t j = 0; j < vPerPolicies.size(); j++)
+		{
+			std::vector<int>& vModifier = vPerPolicies[j].bCapital ? vCapitalYieldModifier : vYieldModifier;
+			vModifier[vPerPolicies[j].eYield] += vPerPolicies[j].GetTotal(iNumPoliciesOwned);
+		}
 	}
+
+	for (int i = 0; i < NUM_YIELD_TYPES; i++)
+	{
+		YieldTypes eYield = static_cast<YieldTypes>(i);
+		if (GetYieldModifierFromNumPolicies(eYield, false) != vYieldModifier[i] || GetYieldModifierFromNumPolicies(eYield, true) != vYieldModifier[i] + vCapitalYieldModifier[i])
+			m_pPlayer->invalidateYieldRankCache(eYield);
+	}
+
+	m_vYieldModifierFromNumPolicies = vYieldModifier;
+	m_vCapitalYieldModifierFromNumPolicies = vCapitalYieldModifier;
 }
 
 
@@ -4690,6 +4749,20 @@ int CvPlayerPolicies::GetImprovementAdjacentHeal(ImprovementTypes eImprovement) 
 bool CvPlayerPolicies::HasImprovementAdjacentHeal() const
 {
 	return m_bHasImprovementAdjacentHeal;
+}
+
+/// City yield modifier from the number of policies we have (Policy_CityYieldModifierPerPolicy)
+int CvPlayerPolicies::GetYieldModifierFromNumPolicies(YieldTypes eYield, bool bCapital) const
+{
+	// Not filled in until the first UpdateModifierCache()
+	if (eYield < 0 || eYield >= (int)m_vYieldModifierFromNumPolicies.size())
+		return 0;
+
+	int iModifier = m_vYieldModifierFromNumPolicies[eYield];
+	if (bCapital)
+		iModifier += m_vCapitalYieldModifierFromNumPolicies[eYield];
+
+	return iModifier;
 }
 
 /// Do our Inquisitors keep other religions out of any adjacent city, no matter who owns it?

@@ -4316,6 +4316,24 @@ Firaxis::Array< int, NUM_YIELD_TYPES > CvPolicyAI::WeightPolicyAttributes(CvPlay
 	{
 		YieldTypes eYield = (YieldTypes)i;
 
+		const std::vector<CvPolicyEntry::CityYieldModifierPerPolicy>& vYieldPerPolicies = PolicyInfo->GetCityYieldModifiersPerPolicy();
+		for (size_t iRow = 0; iRow < vYieldPerPolicies.size(); iRow++)
+		{
+			if (vYieldPerPolicies[iRow].eYield != eYield)
+				continue;
+
+			// Same value as a flat modifier. +1 because this policy counts too
+			int iTotal = vYieldPerPolicies[iRow].GetTotal(pPlayer->GetPlayerPolicies()->GetNumPoliciesOwned(true) + 1);
+			int iPop = vYieldPerPolicies[iRow].bCapital ? iCapitalPop : max(iCapitalPop, iPopulation);
+			if (pPlayerTraits->IsSmaller())
+			{
+				yield[eYield] += iTotal * iPop;
+			}
+			else
+			{
+				yield[eYield] += iTotal * iPop / 2;
+			}
+		}
 		if (PolicyInfo->GetCityYieldChange(eYield) != 0)
 		{
 			if (pPlayerTraits->IsExpansionist())

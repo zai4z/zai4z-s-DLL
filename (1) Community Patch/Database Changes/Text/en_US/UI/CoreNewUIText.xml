@@ -1945,6 +1945,9 @@
 		<Row Tag="TXT_KEY_YIELD_MOD_PUPPET_POLICY">
 			<Text>[NEWLINE][ICON_BULLET]{1: number "'+'##;'-'##"}% for [ICON_PUPPET] Puppet City (Policies for [ICON_PRODUCTION] Production)</Text>
 		</Row>
+		<Row Tag="TXT_KEY_YIELD_MOD_NUM_POLICIES">
+			<Text>[NEWLINE][ICON_BULLET]{1: number "'+'##;'-'##"}% from number of Social Policies</Text>
+		</Row>
 		<Row Tag="TXT_KEY_YIELD_MOD_RAILROAD_CONNECTION">
 			<Text>[NEWLINE][ICON_BULLET]{1: number "'+'##;'-'##"}% from Railroad Connection</Text>
 		</Row>

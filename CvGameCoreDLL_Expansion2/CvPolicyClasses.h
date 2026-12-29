@@ -25,6 +25,23 @@ class CvPolicyAI;
 class CvPolicyEntry: public CvBaseInfo
 {
 public:
+	/// A row of Policy_CityYieldModifierPerPolicy
+	struct CityYieldModifierPerPolicy
+	{
+		YieldTypes eYield;
+		int iModifier;
+		bool bCapital;
+		int iMax; // 0 = no limit
+
+		/// Total modifier with this many policies
+		int GetTotal(int iNumPolicies) const
+		{
+			int iTotal = iModifier * iNumPolicies;
+			return (iMax > 0 && iTotal > iMax) ? iMax : iTotal;
+		}
+	};
+	const std::vector<CityYieldModifierPerPolicy>& GetCityYieldModifiersPerPolicy() const;
+
 	CvPolicyEntry(void);
 	virtual ~CvPolicyEntry(void);
 
@@ -873,6 +890,7 @@ private:
 	int* m_piInternationalRouteYieldModifiers;
 #endif
 	std::map<UnitClassTypes, UnitClassTypes> m_piUnitClassReplacements;
+	std::vector<CityYieldModifierPerPolicy> m_vCityYieldModifiersPerPolicy;
 	int** m_ppiBuildingClassYieldModifiers;
 	int** m_ppiBuildingClassYieldChanges;
 	int* m_piFlavorValue;
@@ -1090,6 +1108,7 @@ public:
 	int GetImprovementDefenseModifier(ImprovementTypes eImprovement) const;
 	int GetImprovementAdjacentHeal(ImprovementTypes eImprovement) const;
 	bool HasImprovementAdjacentHeal() const;
+	int GetYieldModifierFromNumPolicies(YieldTypes eYield, bool bCapital) const;
 	bool IsInquisitorsProtectAllCities() const;
 
 	bool HasPolicyEncouragingGarrisons() const;
@@ -1171,6 +1190,8 @@ private:
 	std::vector<int> m_vImprovementDefenseModifier;
 	std::vector<int> m_vImprovementAdjacentHeal;
 	bool m_bHasImprovementAdjacentHeal;
+	std::vector<int> m_vYieldModifierFromNumPolicies; // all cities
+	std::vector<int> m_vCapitalYieldModifierFromNumPolicies; // capital only, added to the above
 	bool m_bInquisitorsProtectAllCities;
 
 	// Logging functions

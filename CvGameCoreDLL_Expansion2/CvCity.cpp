@@ -22783,6 +22783,15 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iAssumedExtraModifie
 			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_YIELD_MOD_CAPITAL", iTempMod);
 	}
 
+	// Yield Rate Modifier from number of policies
+	iTempMod = kOwner.GetPlayerPolicies()->GetYieldModifierFromNumPolicies(eIndex, isCapital());
+	if (iTempMod != 0)
+	{
+		iModifier += iTempMod;
+		if (toolTipSink)
+			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_YIELD_MOD_NUM_POLICIES", iTempMod);
+	}
+
 	// Railroad Connection Yield Rate Modifier from policies
 	iTempMod = kOwner.getRailroadConnectionYieldModifier(eIndex);
 	if (iTempMod != 0 && IsIndustrialRouteToCapitalConnected())
