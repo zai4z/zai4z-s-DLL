@@ -20,3 +20,22 @@ INSERT INTO Notifications
 VALUES
 	('NOTIFICATION_MESSIAH_AVAILABLE'),
 	('NOTIFICATION_MESSIAH_BORN');
+
+
+-- Ideology
+INSERT INTO Policy_BuildingClassHappiness
+	(PolicyType, BuildingClassType, Happiness)
+SELECT
+	'POLICY_PUBLIC_WORKS', Type, 1
+FROM BuildingClasses
+WHERE MaxPlayerInstances = 1;
+
+CREATE TRIGGER PublicWorks
+AFTER INSERT ON BuildingClasses
+WHEN (NEW.MaxPlayerInstances = 1)
+BEGIN
+	INSERT INTO Policy_BuildingClassHappiness
+		(PolicyType, BuildingClassType, Happiness)
+	VALUES
+		('POLICY_PUBLIC_WORKS', NEW.Type, 1);
+END;

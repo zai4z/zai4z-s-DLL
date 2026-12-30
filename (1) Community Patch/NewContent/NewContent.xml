@@ -11,24 +11,6 @@
 		</Row>
 	</Victories>
 
-	<Audio_Sounds>
-		<Row>
-			<SoundID>SND_VICTORY_SPEECH_RELIGIOUS_VICTORY</SoundID>
-			<Filename>ReligiousVictory</Filename>
-			<LoadType>DynamicResident</LoadType>
-		</Row>
-	</Audio_Sounds>
-	<Audio_2DSounds>
-		<Row>
-			<ScriptID>AS2D_VICTORY_SPEECH_RELIGIOUS_VICTORY</ScriptID>
-			<SoundID>SND_VICTORY_SPEECH_RELIGIOUS_VICTORY</SoundID>
-			<SoundType>GAME_SPEECH</SoundType>
-			<MinVolume>70</MinVolume>
-			<MaxVolume>70</MaxVolume>
-			<TaperSoundtrackVolume>0.75</TaperSoundtrackVolume>
-		</Row>
-	</Audio_2DSounds>
-
 	<UnitClasses>
 		<Row>
 			<Type>UNITCLASS_MESSIAH</Type>
@@ -86,6 +68,1678 @@
 			<UnitType/>
 		</Row>
 	</Civilization_UnitClassOverrides>
+
+	<Policies>
+		<Row>
+			<Type>POLICY_DOUBLE_AGENTS</Type>
+			<Description>TXT_KEY_POLICY_DOUBLE_AGENTS</Description>
+			<Civilopedia>TXT_KEY_POLICY_DOUBLE_AGENTS_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_DOUBLE_AGENTS_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>1</Level>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+			<CatchSpiesModifier>100</CatchSpiesModifier>
+		</Row>
+		<Row>
+			<Type>POLICY_ACADEMY_SCIENCES</Type>
+			<Description>TXT_KEY_POLICY_ACADEMY_SCIENCES</Description>
+			<Civilopedia>TXT_KEY_POLICY_ACADEMY_SCIENCES_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_ACADEMY_SCIENCES_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>1</Level>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<Type>POLICY_YOUNG_PIONEERS</Type>
+			<Description>TXT_KEY_POLICY_YOUNG_PIONEERS</Description>
+			<Civilopedia>TXT_KEY_POLICY_YOUNG_PIONEERS_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_YOUNG_PIONEERS_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>1</Level>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<Type>POLICY_PUBLIC_WORKS</Type>
+			<Description>TXT_KEY_POLICY_PUBLIC_WORKS</Description>
+			<Civilopedia>TXT_KEY_POLICY_PUBLIC_WORKS_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_PUBLIC_WORKS_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>1</Level>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<Type>POLICY_TECHNOCRACY</Type>
+			<Description>TXT_KEY_POLICY_TECHNOCRACY</Description>
+			<Civilopedia>TXT_KEY_POLICY_TECHNOCRACY_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_TECHNOCRACY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>1</Level>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+			<GreatScientistRateModifier>50</GreatScientistRateModifier>
+			<GreatEngineerRateModifier>50</GreatEngineerRateModifier>
+		</Row>
+		<Row>
+			<Type>POLICY_PATRIOTIC_WAR</Type>
+			<Description>TXT_KEY_POLICY_PATRIOTIC_WAR</Description>
+			<Civilopedia>TXT_KEY_POLICY_PATRIOTIC_WAR_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_PATRIOTIC_WAR_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>1</Level>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<Type>POLICY_TOTAL_WAR</Type>
+			<Description>TXT_KEY_POLICY_TOTAL_WAR</Description>
+			<Civilopedia>TXT_KEY_POLICY_TOTALWAR_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_TOTAL_WAR_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>1</Level>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+			<MilitaryProductionModifier>15</MilitaryProductionModifier>
+			<FreeExperience>15</FreeExperience>
+		</Row>
+		<Row>
+			<Type>POLICY_MONUMENTAL_PROPAGANDA</Type>
+			<Description>TXT_KEY_POLICY_MONUMENTAL_PROPAGANDA</Description>
+			<Civilopedia>TXT_KEY_POLICY_MONUMENTAL_PROPAGANDA_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_MONUMENTAL_PROPAGANDA_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>2</Level>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<Type>POLICY_WORKERS_FACULTIES</Type>
+			<Description>TXT_KEY_POLICY_WORKERS_FACULTIES</Description>
+			<Civilopedia>TXT_KEY_POLICY_WORKERS_FACULTIES_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_WORKERS_FACULTIES_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>2</Level>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
+		</Row>
+		<Row>
+			<Type>POLICY_NATIONALIZATION</Type>
+			<Description>TXT_KEY_POLICY_NATIONALIZATION</Description>
+			<Civilopedia>TXT_KEY_POLICY_NATIONALIZATION_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_NATIONALIZATION_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>2</Level>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+			<KeepConqueredBuildings>true</KeepConqueredBuildings>
+			<BuildingPurchaseCostModifier>-50</BuildingPurchaseCostModifier>
+		</Row>
+		<Row>
+			<Type>POLICY_ELECTRIFICATION</Type>
+			<Description>TXT_KEY_POLICY_ELECTRIFICATION</Description>
+			<Civilopedia>TXT_KEY_POLICY_ELECTRIFICATION_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_ELECTRIFICATION_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>2</Level>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+			<BuildingGoldMaintenanceMod>-25</BuildingGoldMaintenanceMod>
+		</Row>
+		<Row>
+			<Type>POLICY_IRON_CURTAIN</Type>
+			<Description>TXT_KEY_POLICY_IRON_CURTAIN</Description>
+			<Civilopedia>TXT_KEY_POLICY_IRON_CURTAIN_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_IRON_CURTAIN_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>3</Level>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+			<IsOnlyTradeSameIdeology>true</IsOnlyTradeSameIdeology>
+			<GoldInternalTradeRoutes>true</GoldInternalTradeRoutes>
+		</Row>
+		<Row>
+			<Type>POLICY_SPACEFLIGHT_PIONEERS</Type>
+			<Description>TXT_KEY_POLICY_SPACEFLIGHT_PIONEERS</Description>
+			<Civilopedia>TXT_KEY_POLICY_SPACEFLIGHT_PIONEERS_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_SPACEFLIGHT_PIONEERS_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
+			<Level>3</Level>
+			<PortraitIndex>11</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+			<EnablesSSPartHurry>true</EnablesSSPartHurry>
+		</Row>
+		<Row>
+			<Type>POLICY_GUNBOAT_DIPLOMACY</Type>
+			<Description>TXT_KEY_POLICY_GUNBOAT_DIPLOMACY</Description>
+			<Civilopedia>TXT_KEY_POLICY_GUNBOAT_DIPLOMACY_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_GUNBOAT_DIPLOMACY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>3</Level>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+			<AfraidMinorPerTurnInfluence>1000</AfraidMinorPerTurnInfluence>
+			<MinorBullyScoreModifier>100</MinorBullyScoreModifier>
+		</Row>
+
+		<Row>
+			<Type>POLICY_MOBILIZATION</Type>
+			<Description>TXT_KEY_POLICY_MOBILIZATION</Description>
+			<Civilopedia>TXT_KEY_POLICY_MOBILIZATION_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_MOBILIZATION_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>1</Level>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+			<UnitPurchaseCostModifier>-25</UnitPurchaseCostModifier>
+		</Row>
+		<Row>
+			<Type>POLICY_MILITARISM</Type>
+			<Description>TXT_KEY_POLICY_MILITARISM</Description>
+			<Civilopedia>TXT_KEY_POLICY_MILITARISM_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_MILITARISM_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>1</Level>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<Type>POLICY_OFFICER_CORPS</Type>
+			<Description>TXT_KEY_POLICY_OFFICER_CORPS</Description>
+			<Civilopedia>TXT_KEY_POLICY_OFFICER_CORPS_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_OFFICER_CORPS_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>1</Level>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+			<GreatGeneralRateModifier>50</GreatGeneralRateModifier>
+			<GreatAdmiralRateModifier>50</GreatAdmiralRateModifier>
+		</Row>
+		<Row>
+			<Type>POLICY_FORTIFIED_BORDERS</Type>
+			<Description>TXT_KEY_POLICY_FORTIFIED_BORDERS</Description>
+			<Civilopedia>TXT_KEY_POLICY_FORTIFIED_BORDERS_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_FORTIFIED_BORDERS_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>1</Level>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<Type>POLICY_NATIONALISM</Type>
+			<Description>TXT_KEY_POLICY_NATIONALISM</Description>
+			<Civilopedia>TXT_KEY_POLICY_NATIONALISM_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_NATIONALISM_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>1</Level>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+			<UnitGoldMaintenanceMod>-30</UnitGoldMaintenanceMod>
+		</Row>
+		<Row>
+			<Type>POLICY_INDUSTRIAL_ESPIONAGE</Type>
+			<Description>TXT_KEY_POLICY_INDUSTRIAL_ESPIONAGE</Description>
+			<Civilopedia>TXT_KEY_POLICY_INDUSTRIAL_ESPIONAGE_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_INDUSTRIAL_ESPIONAGE_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>1</Level>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+			<StealTechFasterModifier>100</StealTechFasterModifier>
+		</Row>
+		<Row>
+			<Type>POLICY_EXPANSIONISM</Type>
+			<Description>TXT_KEY_POLICY_EXPANSIONISM</Description>
+			<Civilopedia>TXT_KEY_POLICY_EXPANSIONISM_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_EXPANSIONISM_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>1</Level>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<Type>POLICY_SPIRITUAL_BASTIONS</Type>
+			<Description>TXT_KEY_POLICY_SPIRITUAL_BASTIONS</Description>
+			<Civilopedia>TXT_KEY_POLICY_SPIRITUAL_BASTIONS_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_SPIRITUAL_BASTIONS_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>2</Level>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<Type>POLICY_FOREIGN_LEVIES</Type>
+			<Description>TXT_KEY_POLICY_FOREIGN_LEVIES</Description>
+			<Civilopedia>TXT_KEY_POLICY_FOREIGN_LEVIES_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_FOREIGN_LEVIES_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>2</Level>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+			<BaseFreeUnits>6</BaseFreeUnits>
+			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
+		</Row>
+		<Row>
+			<Type>POLICY_POLICE_STATE</Type>
+			<Description>TXT_KEY_POLICY_POLICE_STATE</Description>
+			<Civilopedia>TXT_KEY_POLICY_POLICESTATE_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_POLICE_STATE_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>2</Level>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+			<FreeBuildingOnConquest>BUILDINGCLASS_COURTHOUSE</FreeBuildingOnConquest>
+		</Row>
+		<Row>
+			<Type>POLICY_HOLY_OFFICE</Type>
+			<Description>TXT_KEY_POLICY_HOLY_OFFICE</Description>
+			<Civilopedia>TXT_KEY_POLICY_HOLY_OFFICE_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_HOLY_OFFICE_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>2</Level>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+			<InquisitorsProtectAllCities>true</InquisitorsProtectAllCities>
+		</Row>
+		<Row>
+			<Type>POLICY_AUTARKY</Type>
+			<Description>TXT_KEY_POLICY_AUTARKY</Description>
+			<Civilopedia>TXT_KEY_POLICY_AUTARKY_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_AUTARKY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>3</Level>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+			<CityCountUnhappinessMod>-50</CityCountUnhappinessMod>
+			<StrategicResourceMod>100</StrategicResourceMod>
+		</Row>
+		<Row>
+			<Type>POLICY_DIVINE_MANDATE</Type>
+			<Description>TXT_KEY_POLICY_DIVINE_MANDATE</Description>
+			<Civilopedia>TXT_KEY_POLICY_DIVINE_MANDATE_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_DIVINE_MANDATE_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>3</Level>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+			<ReligiousVictoryUnitFaithModifier>-25</ReligiousVictoryUnitFaithModifier>
+			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
+		</Row>
+		<Row>
+			<Type>POLICY_LIGHTNING_WARFARE</Type>
+			<Description>TXT_KEY_POLICY_LIGHTNING_WARFARE</Description>
+			<Civilopedia>TXT_KEY_POLICY_LIGHTNING_WARFARE_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_LIGHTNING_WARFARE_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>3</Level>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<Type>POLICY_COVERT_ACTION</Type>
+			<Description>TXT_KEY_POLICY_COVERT_ACTION</Description>
+			<Civilopedia>TXT_KEY_POLICY_COVERT_ACTION_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_COVERT_ACTION_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>1</Level>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+			<RiggingElectionModifier>100</RiggingElectionModifier>
+		</Row>
+		<Row>
+			<Type>POLICY_UNITED_FRONT</Type>
+			<Description>TXT_KEY_POLICY_UNITED_FRONT</Description>
+			<Civilopedia>TXT_KEY_POLICY_UNITEDFRONT_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_UNITED_FRONT_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>1</Level>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+			<CityStateUnitFrequencyModifier>100</CityStateUnitFrequencyModifier>
+		</Row>
+		<Row>
+			<Type>POLICY_BELLE_EPOQUE</Type>
+			<Description>TXT_KEY_POLICY_BELLE_EPOQUE</Description>
+			<Civilopedia>TXT_KEY_POLICY_BELLE_EPOQUE_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_BELLE_EPOQUE_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>1</Level>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+			<GoldenAgeMeterMod>-25</GoldenAgeMeterMod>
+			<GoldenAgeDurationMod>25</GoldenAgeDurationMod>
+		</Row>
+		<Row>
+			<Type>POLICY_SHOW_BUSINESS</Type>
+			<Description>TXT_KEY_POLICY_SHOW_BUSINESS</Description>
+			<Civilopedia>TXT_KEY_POLICY_SHOW_BUSINESS_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_SHOW_BUSINESS_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>1</Level>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+			<GreatMerchantRateModifier>50</GreatMerchantRateModifier>
+			<GreatEntertainerRateModifier>50</GreatEntertainerRateModifier>
+		</Row>
+		<Row>
+			<Type>POLICY_UNIVERSAL_HEALTHCARE</Type>
+			<Description>TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE</Description>
+			<Civilopedia>TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>1</Level>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<Type>POLICY_CAPITALISM</Type>
+			<Description>TXT_KEY_POLICY_CAPITALISM</Description>
+			<Civilopedia>TXT_KEY_POLICY_CAPITALISM_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_CAPITALISM_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>1</Level>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<Type>POLICY_FUTURISM</Type>
+			<Description>TXT_KEY_POLICY_FUTURISM</Description>
+			<Civilopedia>TXT_KEY_POLICY_FUTURISM_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_FUTURISM_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>1</Level>
+			<PortraitIndex>10</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<Type>POLICY_CIVIL_SOCIETY</Type>
+			<Description>TXT_KEY_POLICY_CIVIL_SOCIETY</Description>
+			<Civilopedia>TXT_KEY_POLICY_CIVILSOCIETY_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_CIVIL_SOCIETY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>2</Level>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+			<HalfSpecialistFood>true</HalfSpecialistFood>
+			<HalfSpecialistUnhappiness>true</HalfSpecialistUnhappiness>
+		</Row>
+		<Row>
+			<Type>POLICY_CULTURAL_RENAISSANCE</Type>
+			<Description>TXT_KEY_POLICY_CULTURAL_RENAISSANCE</Description>
+			<Civilopedia>TXT_KEY_POLICY_CULTURAL_RENAISSANCE_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_CULTURAL_RENAISSANCE_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>2</Level>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
+		</Row>
+		<Row>
+			<Type>POLICY_ARSENAL_DEMOCRACY</Type>
+			<Description>TXT_KEY_POLICY_ARSENAL_DEMOCRACY</Description>
+			<Civilopedia>TXT_KEY_POLICY_ARSENAL_DEMOCRACY_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_ARSENAL_DEMOCRACY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>2</Level>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+			<MilitaryUnitGiftExtraInfluence>30</MilitaryUnitGiftExtraInfluence>
+		</Row>
+		<Row>
+			<Type>POLICY_PURSUIT_HAPPINESS</Type>
+			<Description>TXT_KEY_POLICY_PURSUIT_HAPPINESS</Description>
+			<Civilopedia>TXT_KEY_POLICY_PURSUIT_HAPPINESS_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_PURSUIT_HAPPINESS_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>2</Level>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+			<HappinessToTourism>50</HappinessToTourism>
+			<LessHappyTourismModifier>50</LessHappyTourismModifier>
+		</Row>
+		<Row>
+			<Type>POLICY_MEDIA_CULTURE</Type>
+			<Description>TXT_KEY_POLICY_MEDIA_CULTURE</Description>
+			<Civilopedia>TXT_KEY_POLICY_MEDIA_CULTURE_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_MEDIA_CULTURE_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>3</Level>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+			<SharedIdeologyTourismModifier>50</SharedIdeologyTourismModifier>
+			<SharedIdeologyIncomingTourismModifier>-50</SharedIdeologyIncomingTourismModifier>
+		</Row>
+		<Row>
+			<Type>POLICY_TREATY_ORGANIZATION</Type>
+			<Description>TXT_KEY_POLICY_TREATY_ORGANIZATION</Description>
+			<Civilopedia>TXT_KEY_POLICY_TREATY_ORGANIZATION_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_TREATY_ORGANIZATION_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>3</Level>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+			<ProtectedMinorPerTurnInfluence>500</ProtectedMinorPerTurnInfluence>
+			<FreeTradeRoute>1</FreeTradeRoute>
+		</Row>
+		<Row>
+			<Type>POLICY_PROGRESSIVE_REFORM</Type>
+			<Description>TXT_KEY_POLICY_PROGRESSIVE_REFORM</Description>
+			<Civilopedia>TXT_KEY_POLICY_PROGRESSIVE_REFORM_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_PROGRESSIVE_REFORM_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<Level>3</Level>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+	</Policies>
+
+	<Policy_CityYieldModifierPerPolicy>
+		<Row>
+			<PolicyType>POLICY_PROGRESSIVE_REFORM</PolicyType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Modifier>5</Modifier>
+			<Capital>true</Capital>
+			<Max>100</Max>
+		</Row>
+	</Policy_CityYieldModifierPerPolicy>
+
+	<Policy_TourismOnUnitCreation>
+		<Row>
+			<PolicyType>POLICY_FUTURISM</PolicyType>
+			<UnitClassType>UNITCLASS_WRITER</UnitClassType>
+			<Tourism>250</Tourism>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_FUTURISM</PolicyType>
+			<UnitClassType>UNITCLASS_ARTIST</UnitClassType>
+			<Tourism>250</Tourism>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_FUTURISM</PolicyType>
+			<UnitClassType>UNITCLASS_MUSICIAN</UnitClassType>
+			<Tourism>250</Tourism>
+		</Row>
+	</Policy_TourismOnUnitCreation>
+
+	<Policy_ImprovementDefense>
+		<Row>
+			<PolicyType>POLICY_SPIRITUAL_BASTIONS</PolicyType>
+			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
+			<DefenseModifier>200</DefenseModifier>
+			<AdjacentHeal>30</AdjacentHeal>
+		</Row>
+	</Policy_ImprovementDefense>
+
+	<Policy_FreePromotions>
+		<Row>
+			<PolicyType>POLICY_PATRIOTIC_WAR</PolicyType>
+			<PromotionType>PROMOTION_PATRIOTIC_WAR</PromotionType>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_EXPANSIONISM</PolicyType>
+			<PromotionType>PROMOTION_EXPANSIONISM</PromotionType>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_LIGHTNING_WARFARE</PolicyType>
+			<PromotionType>PROMOTION_FAST_GENERAL</PromotionType>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_LIGHTNING_WARFARE</PolicyType>
+			<PromotionType>PROMOTION_LIGHTNING_WARFARE</PromotionType>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_HOLY_OFFICE</PolicyType>
+			<PromotionType>PROMOTION_RIVAL_TERRITORY</PromotionType>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_ARSENAL_DEMOCRACY</PolicyType>
+			<PromotionType>PROMOTION_ARSENAL_DEMOCRACY</PromotionType>
+		</Row>
+	</Policy_FreePromotions>
+
+	<UnitPromotions_CivilianUnitType>
+		<Row>
+			<PromotionType>PROMOTION_RIVAL_TERRITORY</PromotionType>
+			<UnitClassType>UNITCLASS_INQUISITOR</UnitClassType>
+		</Row>
+	</UnitPromotions_CivilianUnitType>
+
+	<UnitPromotions>
+		<Row>
+			<Type>PROMOTION_PATRIOTIC_WAR</Type>
+			<Description>TXT_KEY_PROMOTION_PATRIOTIC_WAR</Description>
+			<Help>TXT_KEY_PROMOTION_PATRIOTIC_WAR_HELP</Help>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<FriendlyLandsModifier>15</FriendlyLandsModifier>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<PediaType>PEDIA_SHARED</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_PATRIOTIC_WAR</PediaEntry>
+		</Row>
+		<Row>
+			<Type>PROMOTION_EXPANSIONISM</Type>
+			<Description>TXT_KEY_PROMOTION_EXPANSIONISM</Description>
+			<Help>TXT_KEY_PROMOTION_EXPANSIONISM_HELP</Help>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<OutsideFriendlyLandsModifier>15</OutsideFriendlyLandsModifier>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<PediaType>PEDIA_SHARED</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_EXPANSIONISM</PediaEntry>
+		</Row>
+		<Row>
+			<Type>PROMOTION_ARSENAL_DEMOCRACY</Type>
+			<Description>TXT_KEY_PROMOTION_ARSENAL_DEMOCRACY</Description>
+			<Help>TXT_KEY_PROMOTION_ARSENAL_DEMOCRACY_HELP</Help>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<CapitalDefenseModifier>100</CapitalDefenseModifier>
+			<CapitalDefenseFalloff>-20</CapitalDefenseFalloff>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<PediaType>PEDIA_SHARED</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_ARSENAL_DEMOCRACY</PediaEntry>
+		</Row>
+	</UnitPromotions>
+
+	<UnitPromotions_UnitCombats>
+		<Row>
+			<PromotionType>PROMOTION_PATRIOTIC_WAR</PromotionType>
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_PATRIOTIC_WAR</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_PATRIOTIC_WAR</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_PATRIOTIC_WAR</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_PATRIOTIC_WAR</PromotionType>
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_PATRIOTIC_WAR</PromotionType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_PATRIOTIC_WAR</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_PATRIOTIC_WAR</PromotionType>
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_PATRIOTIC_WAR</PromotionType>
+			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_PATRIOTIC_WAR</PromotionType>
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_PATRIOTIC_WAR</PromotionType>
+			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType>
+		</Row>
+
+		<Row>
+			<PromotionType>PROMOTION_EXPANSIONISM</PromotionType>
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_EXPANSIONISM</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_EXPANSIONISM</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_EXPANSIONISM</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_EXPANSIONISM</PromotionType>
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_EXPANSIONISM</PromotionType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_EXPANSIONISM</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_EXPANSIONISM</PromotionType>
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_EXPANSIONISM</PromotionType>
+			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_EXPANSIONISM</PromotionType>
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_EXPANSIONISM</PromotionType>
+			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType>
+		</Row>
+
+		<Row>
+			<PromotionType>PROMOTION_ARSENAL_DEMOCRACY</PromotionType>
+			<UnitCombatType>UNITCOMBAT_RECON</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_ARSENAL_DEMOCRACY</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_ARSENAL_DEMOCRACY</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_ARSENAL_DEMOCRACY</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_ARSENAL_DEMOCRACY</PromotionType>
+			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_ARSENAL_DEMOCRACY</PromotionType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_ARSENAL_DEMOCRACY</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_ARSENAL_DEMOCRACY</PromotionType>
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_ARSENAL_DEMOCRACY</PromotionType>
+			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_ARSENAL_DEMOCRACY</PromotionType>
+			<UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_ARSENAL_DEMOCRACY</PromotionType>
+			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType>
+		</Row>
+	</UnitPromotions_UnitCombats>
+
+	<Policy_BuildingClassHappiness>
+		<Row>
+			<PolicyType>POLICY_ACADEMY_SCIENCES</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_ACADEMY_SCIENCES</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_PUBLIC_SCHOOL</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_ACADEMY_SCIENCES</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_LABORATORY</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_YOUNG_PIONEERS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_WORKSHOP</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_YOUNG_PIONEERS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_WINDMILL</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_YOUNG_PIONEERS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MILITARISM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MILITARISM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MILITARISM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_FORTIFIED_BORDERS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_FORTIFIED_BORDERS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_ARSENAL</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_FORTIFIED_BORDERS</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MILITARY_BASE</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_POLICE_STATE</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType>
+			<Happiness>3</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_GARDEN</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_HOSPITAL</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MEDICAL_LAB</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CAPITALISM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CAPITALISM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CAPITALISM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType>
+			<Happiness>1</Happiness>
+		</Row>
+	</Policy_BuildingClassHappiness>
+
+	<Policy_ImprovementYieldChanges>
+		<Row>
+			<PolicyType>POLICY_MONUMENTAL_PROPAGANDA</PolicyType>
+			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>4</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MONUMENTAL_PROPAGANDA</PolicyType>
+			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>4</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MONUMENTAL_PROPAGANDA</PolicyType>
+			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<Yield>4</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MONUMENTAL_PROPAGANDA</PolicyType>
+			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>4</Yield>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MONUMENTAL_PROPAGANDA</PolicyType>
+			<ImprovementType>IMPROVEMENT_LANDMARK</ImprovementType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>4</Yield>
+		</Row>
+	</Policy_ImprovementYieldChanges>
+
+	<Policy_ImprovementHappiness>
+		<Row>
+			<PolicyType>POLICY_MONUMENTAL_PROPAGANDA</PolicyType>
+			<ImprovementType>IMPROVEMENT_AMUSEMENT_PARK</ImprovementType>
+			<Happiness>4</Happiness>
+		</Row>
+	</Policy_ImprovementHappiness>
+
+	<Policy_RailroadConnectionYieldModifiers>
+		<Row>
+			<PolicyType>POLICY_WORKERS_FACULTIES</PolicyType>
+			<YieldType>YIELD_SCIENCE</YieldType>
+			<Yield>15</Yield>
+		</Row>
+	</Policy_RailroadConnectionYieldModifiers>
+
+	<Policy_GreatWorkYieldChanges>
+		<Row>
+			<PolicyType>POLICY_CULTURAL_RENAISSANCE</PolicyType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+	</Policy_GreatWorkYieldChanges>
+
+	<Policy_FreeUnitClasses>
+		<Row>
+			<PolicyType>POLICY_WORKERS_FACULTIES</PolicyType>
+			<UnitClassType>UNITCLASS_WORKER</UnitClassType>
+			<Count>3</Count>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_SPACEFLIGHT_PIONEERS</PolicyType>
+			<UnitClassType>UNITCLASS_ENGINEER</UnitClassType>
+			<Count>1</Count>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_FOREIGN_LEVIES</PolicyType>
+			<UnitClassType>UNITCLASS_FOREIGNLEGION</UnitClassType>
+			<Count>6</Count>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DIVINE_MANDATE</PolicyType>
+			<UnitClassType>UNITCLASS_PROPHET</UnitClassType>
+			<Count>1</Count>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CULTURAL_RENAISSANCE</PolicyType>
+			<UnitClassType>UNITCLASS_ARCHAEOLOGIST</UnitClassType>
+			<Count>6</Count>
+		</Row>
+	</Policy_FreeUnitClasses>
+
+	<Policy_BuildingClassProductionModifiers>
+		<Row>
+			<PolicyType>POLICY_ELECTRIFICATION</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_HYDRO_PLANT</BuildingClassType>
+			<ProductionModifier>100</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_ELECTRIFICATION</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_NUCLEAR_PLANT</BuildingClassType>
+			<ProductionModifier>100</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_ELECTRIFICATION</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_SOLAR_PLANT</BuildingClassType>
+			<ProductionModifier>100</ProductionModifier>
+		</Row>
+	</Policy_BuildingClassProductionModifiers>
+
+	<Policy_Flavors>
+		<Row>
+			<PolicyType>POLICY_DOUBLE_AGENTS</PolicyType>
+			<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+			<Flavor>30</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_ACADEMY_SCIENCES</PolicyType>
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
+			<Flavor>30</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_YOUNG_PIONEERS</PolicyType>
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
+			<Flavor>30</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_PUBLIC_WORKS</PolicyType>
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
+			<Flavor>30</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_TECHNOCRACY</PolicyType>
+			<FlavorType>FLAVOR_SCIENCE</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_TECHNOCRACY</PolicyType>
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_TECHNOCRACY</PolicyType>
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_PATRIOTIC_WAR</PolicyType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>30</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_TOTAL_WAR</PolicyType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_TOTAL_WAR</PolicyType>
+			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType>
+			<Flavor>20</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MONUMENTAL_PROPAGANDA</PolicyType>
+			<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>40</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_WORKERS_FACULTIES</PolicyType>
+			<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_WORKERS_FACULTIES</PolicyType>
+			<FlavorType>FLAVOR_SCIENCE</FlavorType>
+			<Flavor>20</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_WORKERS_FACULTIES</PolicyType>
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_NATIONALIZATION</PolicyType>
+			<FlavorType>FLAVOR_EXPANSION</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_NATIONALIZATION</PolicyType>
+			<FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType>
+			<Flavor>30</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_ELECTRIFICATION</PolicyType>
+			<FlavorType>FLAVOR_GOLD</FlavorType>
+			<Flavor>30</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_ELECTRIFICATION</PolicyType>
+			<FlavorType>FLAVOR_INFRASTRUCTURE</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_IRON_CURTAIN</PolicyType>
+			<FlavorType>FLAVOR_GOLD</FlavorType>
+			<Flavor>50</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_SPACEFLIGHT_PIONEERS</PolicyType>
+			<FlavorType>FLAVOR_SPACESHIP</FlavorType>
+			<Flavor>60</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_GUNBOAT_DIPLOMACY</PolicyType>
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType>
+			<Flavor>60</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MOBILIZATION</PolicyType>
+			<FlavorType>FLAVOR_RELIGION</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MOBILIZATION</PolicyType>
+			<FlavorType>FLAVOR_GOLD</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MOBILIZATION</PolicyType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MILITARISM</PolicyType>
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
+			<Flavor>25</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MILITARISM</PolicyType>
+			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_OFFICER_CORPS</PolicyType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>20</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_OFFICER_CORPS</PolicyType>
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_FORTIFIED_BORDERS</PolicyType>
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
+			<Flavor>25</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_FORTIFIED_BORDERS</PolicyType>
+			<FlavorType>FLAVOR_CITY_DEFENSE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_NATIONALISM</PolicyType>
+			<FlavorType>FLAVOR_GOLD</FlavorType>
+			<Flavor>30</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_INDUSTRIAL_ESPIONAGE</PolicyType>
+			<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+			<Flavor>30</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_EXPANSIONISM</PolicyType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>30</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_SPIRITUAL_BASTIONS</PolicyType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>35</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_FOREIGN_LEVIES</PolicyType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>30</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_FOREIGN_LEVIES</PolicyType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_FOREIGN_LEVIES</PolicyType>
+			<FlavorType>FLAVOR_GOLD</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_POLICE_STATE</PolicyType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>20</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_POLICE_STATE</PolicyType>
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
+			<Flavor>20</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_LIGHTNING_WARFARE</PolicyType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>30</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_AUTARKY</PolicyType>
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
+			<Flavor>40</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_AUTARKY</PolicyType>
+			<FlavorType>FLAVOR_EXPANSION</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_AUTARKY</PolicyType>
+			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_DIVINE_MANDATE</PolicyType>
+			<FlavorType>FLAVOR_RELIGION</FlavorType>
+			<Flavor>70</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_HOLY_OFFICE</PolicyType>
+			<FlavorType>FLAVOR_RELIGION</FlavorType>
+			<Flavor>40</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_COVERT_ACTION</PolicyType>
+			<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_COVERT_ACTION</PolicyType>
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType>
+			<Flavor>25</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
+			<FlavorType>FLAVOR_OFFENSE</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNITED_FRONT</PolicyType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_BELLE_EPOQUE</PolicyType>
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_BELLE_EPOQUE</PolicyType>
+			<FlavorType>FLAVOR_GOLD</FlavorType>
+			<Flavor>20</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_SHOW_BUSINESS</PolicyType>
+			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType>
+			<Flavor>20</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_SHOW_BUSINESS</PolicyType>
+			<FlavorType>FLAVOR_GOLD</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_UNIVERSAL_HEALTHCARE</PolicyType>
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
+			<Flavor>30</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CAPITALISM</PolicyType>
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
+			<Flavor>30</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CIVIL_SOCIETY</PolicyType>
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
+			<Flavor>20</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CIVIL_SOCIETY</PolicyType>
+			<FlavorType>FLAVOR_GROWTH</FlavorType>
+			<Flavor>20</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CULTURAL_RENAISSANCE</PolicyType>
+			<FlavorType>FLAVOR_CULTURE</FlavorType>
+			<Flavor>30</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_CULTURAL_RENAISSANCE</PolicyType>
+			<FlavorType>FLAVOR_TOURISM</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_ARSENAL_DEMOCRACY</PolicyType>
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType>
+			<Flavor>20</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_ARSENAL_DEMOCRACY</PolicyType>
+			<FlavorType>FLAVOR_DEFENSE</FlavorType>
+			<Flavor>20</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_PURSUIT_HAPPINESS</PolicyType>
+			<FlavorType>FLAVOR_TOURISM</FlavorType>
+			<Flavor>35</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_PURSUIT_HAPPINESS</PolicyType>
+			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
+			<Flavor>5</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MEDIA_CULTURE</PolicyType>
+			<FlavorType>FLAVOR_TOURISM</FlavorType>
+			<Flavor>30</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_MEDIA_CULTURE</PolicyType>
+			<FlavorType>FLAVOR_CULTURE</FlavorType>
+			<Flavor>30</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_TREATY_ORGANIZATION</PolicyType>
+			<FlavorType>FLAVOR_DIPLOMACY</FlavorType>
+			<Flavor>50</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_TREATY_ORGANIZATION</PolicyType>
+			<FlavorType>FLAVOR_GOLD</FlavorType>
+			<Flavor>10</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_PROGRESSIVE_REFORM</PolicyType>
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+			<Flavor>60</Flavor>
+		</Row>
+	</Policy_Flavors>
+
+	<Language_en_US>
+		<Row Tag="TXT_KEY_POLICY_PROGRESSIVE_REFORM">
+			<Text>Progressive Reform</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_PROGRESSIVE_REFORM_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Progressive Reform[ENDCOLOR][NEWLINE]+5% [ICON_PRODUCTION] Production in the [ICON_CAPITAL] Capital per Social Policy adopted (max +100%).</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_PROGRESSIVE_REFORM_TEXT">
+			<Text>Progressive Reform is the effort to improve society through government action and the work of engaged citizens. It takes its best-known form in the U.S. Progressive Era, from roughly the 1890s to the 1920s, a political and social movement that used government regulation and civic activism to tackle Gilded Age monopolies, political corruption and harsh industrial conditions. Journalists known as "muckrakers" exposed abuses, President Theodore Roosevelt broke up powerful trusts, and Congress passed measures such as the Pure Food and Drug Act of 1906 AD. The era also saw the direct election of senators and votes for women, giving ordinary people a greater voice in how they were governed.</Text>
+		</Row>
+		<Replace Tag="TXT_KEY_POLICY_TREATY_ORGANIZATION_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Treaty Organization[ENDCOLOR][NEWLINE]Gain 5 more [ICON_INFLUENCE] Influence per turn (at Standard speed) with City-States you have a trade route with. Gain an additional trade route slot.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_MEDIA_CULTURE_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Media Culture[ENDCOLOR][NEWLINE]+50% [ICON_TOURISM] Tourism to and -50% [ICON_TOURISM] Tourism from other Freedom civilizations.</Text>
+		</Replace>
+		<Row Tag="TXT_KEY_POLICY_PURSUIT_HAPPINESS">
+			<Text>Pursuit of Happiness</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_PURSUIT_HAPPINESS_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Pursuit of Happiness[ENDCOLOR][NEWLINE]50% of excess [ICON_HAPPINESS_1] Happiness is added to [ICON_TOURISM] Tourism output. +50% [ICON_TOURISM] Tourism to civilizations that have less [ICON_HAPPINESS_1] Happiness.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_PURSUIT_HAPPINESS_TEXT">
+			<Text>The Pursuit of Happiness is named in the American Declaration of Independence of 1776 AD, drafted chiefly by Thomas Jefferson, as one of the unalienable rights of all people, alongside life and liberty. The idea, rooted in Enlightenment thought, holds that individuals should be free to seek a good life in their own way, and that governments exist to protect that freedom. In the 20th Century, the comforts and freedoms of prosperous democracies, spread abroad through films, music and travel, attracted admiration around the world. People living under harsher regimes often looked to such contented societies and wished to share in their way of life.</Text>
+		</Row>
+		<Replace Tag="TXT_KEY_POLICY_ARSENAL_DEMOCRACY_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]+100% [ICON_STRENGTH] Combat Strength to units fighting in the [ICON_CAPITAL] Capital (bonus reduced by 20% for every tile further out). +30 [ICON_INFLUENCE] Influence from military unit gifts to City-States.</Text>
+		</Replace>
+		<Row Tag="TXT_KEY_POLICY_CULTURAL_RENAISSANCE">
+			<Text>Cultural Renaissance</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_CULTURAL_RENAISSANCE_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Cultural Renaissance[ENDCOLOR][NEWLINE]Receive 6 archaeologists outside the [ICON_CAPITAL] Capital immediately. +1 [ICON_CULTURE] Culture from each great work.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_CULTURAL_RENAISSANCE_TEXT">
+			<Text>A Cultural Renaissance is a great flowering of art and learning, often sparked by a rediscovery of the past. The most famous began in Italy in the 14th Century, when scholars revived the study of ancient Greece and Rome, and artists such as Michelangelo drew inspiration from classical statues unearthed from the ground. In later centuries, excavations at sites such as Pompeii stirred fresh enthusiasm for antiquity across Europe. Societies that cherish their heritage and give artists the freedom to build upon it have often found that old treasures inspire new masterpieces.</Text>
+		</Row>
+		<Replace Tag="TXT_KEY_POLICY_CIVIL_SOCIETY_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Civil Society[ENDCOLOR][NEWLINE]Specialists consume half the normal amount of [ICON_FOOD] food and produce half the normal amount of [ICON_HAPPINESS_4] Unhappiness.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_CAPITALISM_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Capitalism[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Local Happiness from every Market, Bank and Stock Exchange.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_UNIVERSAL_HEALTHCARE_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Universal Healthcare[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Local Happiness from every Garden, Hospital, and Medical Lab.</Text>
+		</Replace>
+		<Row Tag="TXT_KEY_POLICY_SHOW_BUSINESS">
+			<Text>Show Business</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_SHOW_BUSINESS_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Show Business[ENDCOLOR][NEWLINE][ICON_GREAT_MERCHANT] Great Merchants and [ICON_GREAT_ENTERTAINER] Great Entertainers are earned 50% faster.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_SHOW_BUSINESS_TEXT">
+			<Text>Show Business is the trade of providing entertainment for profit, from theatre and circuses to films, records and broadcasting. Showmen such as P. T. Barnum proved in the 19th Century that spectacle, backed by clever advertising, could draw paying crowds by the thousand, while music halls in Britain and vaudeville in America offered variety for every taste. In the 20th Century the great Hollywood studios turned entertainment into a global industry and made actors into international stars. Where enterprise is free, performers and businessmen alike have found fortunes in giving the public what it wants to see.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_BELLE_EPOQUE">
+			<Text>Belle Époque</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_BELLE_EPOQUE_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Belle Époque[ENDCOLOR][NEWLINE][ICON_GOLDEN_AGE] Golden Ages are 25% longer and require 25% less points.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_BELLE_EPOQUE_TEXT">
+			<Text>The Belle Époque, French for "beautiful era", was a period of peace, prosperity and cultural brilliance in Europe, usually dated from the end of the Franco-Prussian War in 1871 AD to the outbreak of the First World War in 1914. Paris was its showpiece, hosting great world's fairs that gave the city the Eiffel Tower in 1889, while painters, writers and composers broke new artistic ground. Electric light, the motor car and the cinema transformed daily life. Though many remained poor, later generations looked back on these years as a golden age.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_HOLY_OFFICE">
+			<Text>Holy Office</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_HOLY_OFFICE_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Holy Office[ENDCOLOR][NEWLINE]Inquisitors may enter rival territory and prevent Missionaries/Great Prophets from spreading other religions to any adjacent city (excluding the city owner).</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_HOLY_OFFICE_TEXT">
+			<Text>The Holy Office was the name given to the institutions of the Catholic Inquisition, charged with defending the faith against heresy. The Spanish Inquisition was established in 1478 AD under Ferdinand and Isabella, and in 1542 AD Pope Paul III founded the Roman Inquisition to counter the spread of Protestantism. Inquisitors investigated suspects, held trials and banned books they judged dangerous, and their vigilance did much to keep rival creeds from taking root in Spain and Italy. The Roman body survives today, under a different name and with a far milder role.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_DIVINE_MANDATE">
+			<Text>Divine Mandate</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_DIVINE_MANDATE_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Divine Mandate[ENDCOLOR][NEWLINE]Messiah purchase cost reduced by 25%. Receive a [ICON_PROPHET] Great Prophet outside the [ICON_CAPITAL] Capital.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_DIVINE_MANDATE_TEXT">
+			<Text>A Divine Mandate is the claim that a ruler's authority comes from heaven, so that to defy him is to defy the will of the gods. The Zhou dynasty of ancient China justified its overthrow of the Shang with the Mandate of Heaven, which could be withdrawn from unworthy rulers. In Europe, monarchs such as James I of England and Louis XIV of France upheld the Divine Right of Kings, holding that they answered to God alone. Rulers claiming such authority often sought the support of priests and prophets, whose preaching could turn obedience into a sacred duty.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_AUTARKY">
+			<Text>Autarky</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_AUTARKY_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Autarky[ENDCOLOR][NEWLINE]Quantity of Strategic Resources is increased by 100%. [ICON_HAPPINESS_4] Unhappiness from number of cities is halved.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_AUTARKY_TEXT">
+			<Text>Autarky, from the Greek word for self-sufficiency, is the policy of making a nation economically independent, able to supply its needs without relying on foreign trade. It became a central aim of several authoritarian regimes in the 1930s, which feared that blockades or sanctions could cripple them in wartime. Fascist Italy launched a campaign for autarky after the League of Nations imposed sanctions over its invasion of Ethiopia in 1935 AD, while Germany's Four Year Plan of 1936 AD poured resources into synthetic fuel and rubber. Though such efforts squeezed more from domestic resources, they were costly and rarely achieved true independence.</Text>
+		</Row>
+		<Replace Tag="TXT_KEY_POLICY_POLICE_STATE_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Police State[ENDCOLOR][NEWLINE]Free Courthouse upon city capture. +3 [ICON_HAPPINESS_1] Local Happiness from every Courthouse.</Text>
+		</Replace>
+		<Row Tag="TXT_KEY_POLICY_FOREIGN_LEVIES">
+			<Text>Foreign Levies</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_FOREIGN_LEVIES_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Foreign Levies[ENDCOLOR][NEWLINE]Receive 6 foreign legions outside the [ICON_CAPITAL] Capital. 6 units are maintenance free.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_FOREIGN_LEVIES_TEXT">
+			<Text>Foreign Levies are soldiers raised from conquered or subject peoples and required to fight for the power that rules them. The practice is ancient: the armies of Assyria and Persia drew heavily on the peoples of their empires, and Napoleon's Grande Armee of 1812 AD included great numbers of troops from occupied and dependent states. During the Second World War, Germany forced men from Alsace and Lorraine into its ranks, and Japan conscripted Koreans. Such levies swelled an empire's armies and spared its own population, though their loyalty was often doubtful and many deserted when the chance arose.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_SPIRITUAL_BASTIONS">
+			<Text>Spiritual Bastions</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_SPIRITUAL_BASTIONS_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Spiritual Bastions[ENDCOLOR][NEWLINE]Holy Sites grant +200% [ICON_STRENGTH] Defensive Combat Strength and heal adjacent units by +30 HP every turn.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_SPIRITUAL_BASTIONS_TEXT">
+			<Text>Spiritual Bastions are holy places that serve as strongholds in times of war, where faith and fortification stand together. Many monasteries, temples and shrines were built with thick walls on commanding ground, and offered refuge and care for the sick and wounded. The island abbey of Mont Saint-Michel in France held out against the English throughout the Hundred Years' War, while in Russia the Trinity Lavra of St. Sergius withstood a long siege by Polish-Lithuanian forces from 1608 to 1610 AD. Defenders of such sites often fought with exceptional resolve, believing that they protected not merely walls and land but something sacred.</Text>
+		</Row>
+		<Replace Tag="TXT_KEY_POLICY_PATRIOTIC_WAR_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Patriotic War[ENDCOLOR][NEWLINE]+15% [ICON_STRENGTH] Combat Strength to units fighting inside friendly territory.</Text>
+		</Replace>
+		<Row Tag="TXT_KEY_POLICY_EXPANSIONISM">
+			<Text>Expansionism</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_EXPANSIONISM_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Expansionism[ENDCOLOR][NEWLINE]+15% [ICON_STRENGTH] Combat Strength to units fighting outside friendly territory.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_EXPANSIONISM_TEXT">
+			<Text>Expansionism is a policy of increasing a nation's territory, power or influence, often through military conquest. It has driven empires since ancient times, from Assyria and Rome to the conquests of Napoleon. In the 20th Century it became a hallmark of militaristic regimes, as when Japan invaded Manchuria in 1931 AD and Fascist Italy attacked Ethiopia in 1935 AD. Such governments typically justified their campaigns by claiming a need for land and resources, or a national destiny to rule others, and they trained and equipped their armed forces to carry the fight onto foreign soil.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_EXPANSIONISM">
+			<Text>Expansionism</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_EXPANSIONISM_HELP">
+			<Text>+15% [ICON_STRENGTH] Combat Strength outside friendly territory</Text>
+		</Row>
+		<Replace Tag="TXT_KEY_POLICY_NATIONALISM_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Nationalism[ENDCOLOR][NEWLINE]Reduces Unit [ICON_GOLD] Gold Maintenance costs by 30%.</Text>
+		</Replace>
+		<Row Tag="TXT_KEY_PROMOTION_PATRIOTIC_WAR">
+			<Text>Patriotic War</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_PATRIOTIC_WAR_HELP">
+			<Text>+15% [ICON_STRENGTH] Combat Strength inside friendly territory</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_OFFICER_CORPS">
+			<Text>Officer Corps</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_OFFICER_CORPS_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Officer Corps[ENDCOLOR][NEWLINE][ICON_GREAT_GENERAL] Great Generals and [ICON_GREAT_ADMIRAL] Great Admirals are earned 50% faster.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_OFFICER_CORPS_TEXT">
+			<Text>An Officer Corps is the body of commissioned officers who lead a nation's armed forces, trained to plan campaigns and command soldiers and sailors in war. Perhaps the most famous example arose in Prussia, where reformers such as Gerhard von Scharnhorst responded to the crushing defeat by Napoleon in 1806 AD by opening the officer ranks to men of talent and founding a war academy in Berlin in 1810. The Prussian officer corps and its General Staff went on to be widely imitated around the world. Militaristic and autocratic states have often granted their officers great prestige and political influence, seeing in them the surest source of the commanders who would bring victory on land and sea.</Text>
+		</Row>
+		<Replace Tag="TXT_KEY_POLICY_MILITARISM_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Militarism[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Local Happiness from every Barracks, Armory and Military Academy.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_MOBILIZATION_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Mobilization[ENDCOLOR][NEWLINE][ICON_GOLD] Gold and [ICON_PEACE] Faith cost of purchasing units (excluding Messiah) reduced by 25%.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_GUNBOAT_DIPLOMACY_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Gunboat Diplomacy[ENDCOLOR][NEWLINE]Gain 10 more [ICON_INFLUENCE] Influence (at Standard speed) per turn with City-States you can demand tribute from. Your military forces are twice as effective at intimidating City-States.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_ACADEMY_SCIENCES_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Academy of Sciences[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Local Happiness from every University, Public School, and Research Lab.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_SPACEFLIGHT_PIONEERS_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Spaceflight Pioneers[ENDCOLOR][NEWLINE]May hurry production on spaceship parts. Receive a [ICON_GREAT_ENGINEER] Great Engineer outside the [ICON_CAPITAL] Capital.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_IRON_CURTAIN_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Iron Curtain[ENDCOLOR][NEWLINE]May establish internal [ICON_GOLD] gold trade routes. Can no longer establish international trade routes with players of a different ideology.</Text>
+		</Replace>
+		<Row Tag="TXT_KEY_POLICY_ELECTRIFICATION">
+			<Text>Electrification</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_ELECTRIFICATION_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Electrification[ENDCOLOR][NEWLINE]Reduces [ICON_GOLD] Gold maintenance cost of buildings by 25%. Build Solar/Nuclear/Hydro plants in half the usual time.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_ELECTRIFICATION_TEXT">
+			<Text>Electrification is the large-scale replacement of older sources of power with electricity generated in central stations and distributed over a national grid. The Soviet leadership regarded it as the foundation of a modern socialist economy; Lenin himself declared that communism meant Soviet power combined with the electrification of the whole country. Crews built power stations across the nation at great speed, including the Dnieper Hydroelectric Station, completed in 1932 AD, and in 1954 AD the Soviet town of Obninsk opened the world's first nuclear power plant to supply a power grid. Cheap, plentiful and state-controlled energy brought light to the countryside and drove the growth of Soviet industry for decades.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_PUBLIC_WORKS">
+			<Text>Public Works</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_PUBLIC_WORKS_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Public Works[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Local Happiness from every National Wonder.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_PUBLIC_WORKS_TEXT">
+			<Text>Public Works are construction projects such as roads, bridges, schools, hospitals and power stations that are financed and built by the state for the use of its citizens.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_NATIONALIZATION">
+			<Text>Nationalization</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_NATIONALIZATION_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Nationalization[ENDCOLOR][NEWLINE]Seizable buildings remain in conquered cities. [ICON_GOLD] Gold and [ICON_PEACE] Faith cost of purchasing buildings reduced by 50%.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_NATIONALIZATION_TEXT">
+			<Text>Nationalization is the transfer of privately owned industries, land and other assets to the ownership and control of the state. Within months of seizing power in 1917 AD, the Bolsheviks nationalized Russia's banks, land and large industries, and the policy was repeated by communist governments in Eastern Europe, China and Cuba after they came to power. Since nationalized property was held in the name of the whole people, the state could operate, expand and repair it directly, without compensating former owners or competing with private enterprise. The same logic was applied to territory won in war, where factories, workshops and public buildings were taken over intact rather than destroyed or dismantled.</Text>
+		</Row>
+		<Replace Tag="TXT_KEY_POLICY_WORKERS_FACULTIES_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Workers' Faculties[ENDCOLOR][NEWLINE]Receive 3 Workers outside the [ICON_CAPITAL] Capital. +15% [ICON_RESEARCH] Science output in cities with a railroad connection, including the [ICON_CAPITAL] Capital.</Text>
+		</Replace>
+		<Row Tag="TXT_KEY_POLICY_MONUMENTAL_PROPAGANDA">
+			<Text>Monumental Propaganda</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_MONUMENTAL_PROPAGANDA_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Monumental Propaganda[ENDCOLOR][NEWLINE]Landmarks and Great Person improvements produce +4 of their primary yield.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_MONUMENTAL_PROPAGANDA_TEXT">
+			<Text>The Plan of Monumental Propaganda was a program launched by Vladimir Lenin in April 1918 AD, soon after the Bolshevik Revolution, to replace the statues of the Tsars with new monuments honoring revolutionaries, writers, scientists and other heroes of the people. Overseen by the People's Commissar for Enlightenment, Anatoly Lunacharsky, the program commissioned sculptors across the country to fill the squares of Soviet cities with works meant to educate a largely illiterate population in the ideals of the new state. Many of the first monuments were hastily made of plaster or concrete and soon crumbled, but the idea endured, and the Soviet Union went on to raise thousands of statues, memorials and monuments to the achievements of its people.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_TECHNOCRACY">
+			<Text>Technocracy</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_TECHNOCRACY_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Technocracy[ENDCOLOR][NEWLINE][ICON_GREAT_ENGINEER] Great Engineers and [ICON_GREAT_SCIENTIST] Great Scientists are earned 50% faster.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_TECHNOCRACY_TEXT">
+			<Text>Technocracy is a system of government in which decision-makers are chosen for their expertise in science, engineering and other technical fields rather than for political skill or popular support. The term was first used in 1919 AD by the California engineer William Henry Smyth, and the idea gained a wide following in North America during the Great Depression, when many believed that scientific management could end economic chaos. Although no nation has ever been governed as a pure technocracy, communist states embraced the principle in part, using engineers and scientists to direct industrialization and state planning; the Soviet Union trained them in vast numbers, and many of its later leaders came from technical backgrounds.</Text>
+		</Row>
+		<Replace Tag="TXT_KEY_POLICY_YOUNG_PIONEERS_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Young Pioneers[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Local Happiness from every Workshop, Windmill, and Factory.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_MESSIAH_SHORT">
+			<Text>Messengers of the Gods</Text>
+		</Replace>
+
+		<Row Tag="TXT_KEY_VICTORY_RELIGIOUS">
+			<Text>Religious</Text>
+		</Row>
+		<Row Tag="TXT_KEY_VICTORY_RELIGIOUS_BANG">
+			<Text>Religious Victory!</Text>
+		</Row>
+		<Row Tag="TXT_KEY_VICTORYSCREEN_RELIGIOUS">
+			<Text>[ICON_VICTORY_RELIGIOUS] Religious</Text>
+		</Row>
+		<Row Tag="TXT_KEY_VP_RELIGIOUS_VICTORY_DISABLED">
+			<Text>Religious Victory is disabled.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NO_RELIGIONS_FOUNDED">
+			<Text>No Religions Have Been Founded Yet</Text>
+		</Row>
+		<Row Tag="TXT_KEY_VICTORY_FLAVOR_RELIGIOUS">
+			<Text>You have achieved victory through the strength of Faith! Through unwavering devotion, you have united the people beneath the light of a higher purpose. Your teachings have spread across distant lands, heralding the return of the Messiah and a new age of divine providence!</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_UNIT_MESSIAH">
+			<Text>Messiah</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_MESSIAH_HELP">
+			<Text>Game winning unit for the Religious Victory. May only be purchased with [ICON_PEACE] Faith in the Holy City of the [ICON_RELIGION] Religion you founded, once it is dominant over the world. Your Religion must have been Enhanced. Use its Transcend action and protect it until it completes to win. Cannot be captured or gifted.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_MESSIAH_TEXT">
+			<Text>The Messiah is a religious and historical concept found in several world religions, generally referring to a divinely chosen figure destined to bring salvation, peace, justice or a new era for humanity. The term originates from the Hebrew word Mashiach, meaning "the anointed one".[NEWLINE][NEWLINE]In Judaism, the Messiah is traditionally expected to be a future human leader who will restore Israel and establish an era of peace. In Christianity, Jesus Christ is regarded as the Messiah and the Son of God, whose life, death and resurrection fulfil biblical prophecies. In Islam, Jesus (Isa), known as Al-Masih, is recognised as the Messiah and an important prophet, while the Mahdi is expected to appear as a guided leader before the Day of Judgement.[NEWLINE][NEWLINE]Other religious traditions contain comparable beliefs. Hinduism anticipates Kalki, the future avatar of Vishnu, who will restore righteousness. Buddhism speaks of Maitreya, the future Buddha who will bring renewed spiritual enlightenment. Zoroastrianism anticipates the Saoshyant, a saviour figure associated with the final triumph of good over evil.[NEWLINE][NEWLINE]Although these traditions differ in their beliefs, the Messiah represents a recurring human hope for redemption, justice, spiritual renewal and the triumph of good over evil.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_MESSIAH_STRATEGY">
+			<Text>Once you buy this unit all other players are alerted. Don't expect them to just sit around while you claim victory!</Text>
+		</Row>
+		<Row Tag="TXT_KEY_D_RV">
+			<Text>a Dominant Religion</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_MISSION_TRANSCEND">
+			<Text>Transcend</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MISSION_TRANSCEND_HELP">
+			<Text>Begin to Transcend. If the Messiah stays on this tile until the mission completes, you win a Religious Victory. Moving the Messiah resets the mission.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MISSION_TRANSCEND_PROGRESS">
+			<Text>Transcending: {1_Num}/{2_Num} turns</Text>
+		</Row>
+		<Row Tag="TXT_KEY_MISSION_TRANSCEND_HELP_DISABLED">
+			<Text>The Messiah must be able to stay on this tile, and it must not already be Transcending.</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_NOTIFICATION_MESSIAH_AVAILABLE">
+			<Text>Your [ICON_RELIGION] Religion is dominant over the world! The {1_Unit} may now be purchased with [ICON_PEACE] Faith in {2_City}.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_MESSIAH_AVAILABLE_NO_HOLY_CITY">
+			<Text>Your [ICON_RELIGION] Religion is dominant over the world! Retake your Holy City to purchase the {1_Unit} with [ICON_PEACE] Faith.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MESSIAH_AVAILABLE">
+			<Text>{1_Unit} Available</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_MESSIAH_BORN">
+			<Text>{1_Civ} has brought forth the {2_Unit}! If it Transcends, they will win a Religious Victory.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_MESSIAH_BORN_YOU">
+			<Text>The {1_Unit} has been born! Use its Transcend action and protect it until it completes to win a Religious Victory.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_MESSIAH_BORN_UNKNOWN">
+			<Text>An unknown civilization has brought forth the {1_Unit}! If it Transcends, they will win a Religious Victory.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MESSIAH_BORN">
+			<Text>{1_Unit} Born</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_VP_RELIGIOUS_TRANSCENDING">
+			<Text>[ICON_BULLET]{1_Player}'s {2_Unit} is Transcending: {3_Turns}/{4_Total} turns</Text>
+		</Row>
+		<Row Tag="TXT_KEY_VP_RELIGIOUS_STATUS">
+			<Text>{1_ReligiousIcon} {2_Religion}[NEWLINE]Owner: {5_Player}[NEWLINE]Spread: {3_Spread}%[NEWLINE]They need {4_Denominator}% to be dominant.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_VP_RELIGIOUS_STATUS_UNMET">
+			<Text>{1_ReligiousIcon} {2_Religion}[NEWLINE]Owner: Unknown[NEWLINE]Spread: {3_Spread}%[NEWLINE]They need {4_Denominator}% to be dominant.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_VP_RELIGIOUS_STATUS_PLAYER">
+			<Text>{1_ReligiousIcon} {2_Religion}[NEWLINE]Owner: {5_Player}[NEWLINE]Spread: {3_Spread}%[NEWLINE]You need {4_Denominator}% to be dominant.</Text>
+		</Row>
+	</Language_en_US>
+
+	<Audio_Sounds>
+		<Row>
+			<SoundID>SND_VICTORY_SPEECH_RELIGIOUS_VICTORY</SoundID>
+			<Filename>ReligiousVictory</Filename>
+			<LoadType>DynamicResident</LoadType>
+		</Row>
+	</Audio_Sounds>
+	<Audio_2DSounds>
+		<Row>
+			<ScriptID>AS2D_VICTORY_SPEECH_RELIGIOUS_VICTORY</ScriptID>
+			<SoundID>SND_VICTORY_SPEECH_RELIGIOUS_VICTORY</SoundID>
+			<SoundType>GAME_SPEECH</SoundType>
+			<MinVolume>70</MinVolume>
+			<MaxVolume>70</MaxVolume>
+			<TaperSoundtrackVolume>0.75</TaperSoundtrackVolume>
+		</Row>
+	</Audio_2DSounds>
 
 	<IconTextureAtlases>
 		<Row>
@@ -184,94 +1838,4 @@
 			<Asset>SV_Messiah.dds</Asset>
 		</Row>
 	</ArtDefine_StrategicView>
-
-	<Language_en_US>
-		<Update>
-			<Where Tag="TXT_KEY_BELIEF_MESSIAH_SHORT"/>
-			<Set Text="Messengers of the Gods"/>
-		</Update>
-
-		<Row Tag="TXT_KEY_VICTORY_RELIGIOUS">
-			<Text>Religious</Text>
-		</Row>
-		<Row Tag="TXT_KEY_VICTORY_RELIGIOUS_BANG">
-			<Text>Religious Victory!</Text>
-		</Row>
-		<Row Tag="TXT_KEY_VICTORYSCREEN_RELIGIOUS">
-			<Text>[ICON_VICTORY_RELIGIOUS] Religious</Text>
-		</Row>
-		<Row Tag="TXT_KEY_VP_RELIGIOUS_VICTORY_DISABLED">
-			<Text>Religious Victory is disabled.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NO_RELIGIONS_FOUNDED">
-			<Text>No Religions Have Been Founded Yet</Text>
-		</Row>
-		<Row Tag="TXT_KEY_VICTORY_FLAVOR_RELIGIOUS">
-			<Text>You have achieved victory through the strength of Faith! Through unwavering devotion, you have united the people beneath the light of a higher purpose. Your teachings have spread across distant lands, heralding the return of the Messiah and a new age of divine providence!</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_UNIT_MESSIAH">
-			<Text>Messiah</Text>
-		</Row>
-		<Row Tag="TXT_KEY_UNIT_MESSIAH_HELP">
-			<Text>Game winning unit for the Religious Victory. May only be purchased with [ICON_PEACE] Faith in the Holy City of the [ICON_RELIGION] Religion you founded, once it is dominant over the world. Your Religion must have been Enhanced. Use its Transcend action and protect it until it completes to win. Cannot be captured or gifted.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_UNIT_MESSIAH_TEXT">
-			<Text>The Messiah is a religious and historical concept found in several world religions, generally referring to a divinely chosen figure destined to bring salvation, peace, justice or a new era for humanity. The term originates from the Hebrew word Mashiach, meaning "the anointed one".[NEWLINE][NEWLINE]In Judaism, the Messiah is traditionally expected to be a future human leader who will restore Israel and establish an era of peace. In Christianity, Jesus Christ is regarded as the Messiah and the Son of God, whose life, death and resurrection fulfil biblical prophecies. In Islam, Jesus (Isa), known as Al-Masih, is recognised as the Messiah and an important prophet, while the Mahdi is expected to appear as a guided leader before the Day of Judgement.[NEWLINE][NEWLINE]Other religious traditions contain comparable beliefs. Hinduism anticipates Kalki, the future avatar of Vishnu, who will restore righteousness. Buddhism speaks of Maitreya, the future Buddha who will bring renewed spiritual enlightenment. Zoroastrianism anticipates the Saoshyant, a saviour figure associated with the final triumph of good over evil.[NEWLINE][NEWLINE]Although these traditions differ in their beliefs, the Messiah represents a recurring human hope for redemption, justice, spiritual renewal and the triumph of good over evil.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_UNIT_MESSIAH_STRATEGY">
-			<Text>Once you buy this unit all other players are alerted. Don't expect them to just sit around while you claim victory!</Text>
-		</Row>
-		<Row Tag="TXT_KEY_D_RV">
-			<Text>a Dominant Religion</Text>
-		</Row>
-		
-		<Row Tag="TXT_KEY_MISSION_TRANSCEND">
-			<Text>Transcend</Text>
-		</Row>
-		<Row Tag="TXT_KEY_MISSION_TRANSCEND_HELP">
-			<Text>Begin to Transcend. If the Messiah stays on this tile until the mission completes, you win a Religious Victory. Moving the Messiah resets the mission.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_MISSION_TRANSCEND_PROGRESS">
-			<Text>Transcending: {1_Num}/{2_Num} turns</Text>
-		</Row>
-		<Row Tag="TXT_KEY_MISSION_TRANSCEND_HELP_DISABLED">
-			<Text>The Messiah must be able to stay on this tile, and it must not already be Transcending.</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_NOTIFICATION_MESSIAH_AVAILABLE">
-			<Text>Your [ICON_RELIGION] Religion is dominant over the world! The {1_Unit} may now be purchased with [ICON_PEACE] Faith in {2_City}.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_MESSIAH_AVAILABLE_NO_HOLY_CITY">
-			<Text>Your [ICON_RELIGION] Religion is dominant over the world! Retake your Holy City to purchase the {1_Unit} with [ICON_PEACE] Faith.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MESSIAH_AVAILABLE">
-			<Text>{1_Unit} Available</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_MESSIAH_BORN">
-			<Text>{1_Civ} has brought forth the {2_Unit}! If it Transcends, they will win a Religious Victory.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_MESSIAH_BORN_YOU">
-			<Text>The {1_Unit} has been born! Use its Transcend action and protect it until it completes to win a Religious Victory.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_MESSIAH_BORN_UNKNOWN">
-			<Text>An unknown civilization has brought forth the {1_Unit}! If it Transcends, they will win a Religious Victory.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_MESSIAH_BORN">
-			<Text>{1_Unit} Born</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_VP_RELIGIOUS_TRANSCENDING">
-			<Text>[ICON_BULLET]{1_Player}'s {2_Unit} is Transcending: {3_Turns}/{4_Total} turns</Text>
-		</Row>
-		<Row Tag="TXT_KEY_VP_RELIGIOUS_STATUS">
-			<Text>{1_ReligiousIcon} {2_Religion}[NEWLINE]Owner: {5_Player}[NEWLINE]Spread: {3_Spread}%[NEWLINE]They need {4_Denominator}% to be dominant.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_VP_RELIGIOUS_STATUS_UNMET">
-			<Text>{1_ReligiousIcon} {2_Religion}[NEWLINE]Owner: Unknown[NEWLINE]Spread: {3_Spread}%[NEWLINE]They need {4_Denominator}% to be dominant.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_VP_RELIGIOUS_STATUS_PLAYER">
-			<Text>{1_ReligiousIcon} {2_Religion}[NEWLINE]Owner: {5_Player}[NEWLINE]Spread: {3_Spread}%[NEWLINE]You need {4_Denominator}% to be dominant.</Text>
-		</Row>
-	</Language_en_US>
 </GameData>
