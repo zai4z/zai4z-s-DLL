@@ -1267,11 +1267,11 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	//ImprovementCultureChanges
 	kUtility.PopulateArrayByValue(m_piImprovementCultureChange, "Improvements", "Policy_ImprovementCultureChanges", "ImprovementType", "PolicyType", szPolicyType, "CultureChange");
 
-	//ImprovementHappiness
-	kUtility.PopulateArrayByValue(m_piImprovementHappiness, "Improvements", "Policy_ImprovementHappiness", "ImprovementType", "PolicyType", szPolicyType, "Happiness");
+	//ImprovementHappiness (Improvements has a Happiness column too, so the table name is needed)
+	kUtility.PopulateArrayByValue(m_piImprovementHappiness, "Improvements", "Policy_ImprovementHappiness", "ImprovementType", "PolicyType", szPolicyType, "Policy_ImprovementHappiness.Happiness");
 
-	//ImprovementDefense
-	kUtility.PopulateArrayByValue(m_piImprovementDefenseModifier, "Improvements", "Policy_ImprovementDefense", "ImprovementType", "PolicyType", szPolicyType, "DefenseModifier");
+	//ImprovementDefense (Improvements has a DefenseModifier column too, so the table name is needed)
+	kUtility.PopulateArrayByValue(m_piImprovementDefenseModifier, "Improvements", "Policy_ImprovementDefense", "ImprovementType", "PolicyType", szPolicyType, "Policy_ImprovementDefense.DefenseModifier");
 	kUtility.PopulateArrayByValue(m_piImprovementAdjacentHeal, "Improvements", "Policy_ImprovementDefense", "ImprovementType", "PolicyType", szPolicyType, "AdjacentHeal");
 
 	kUtility.SetYields(m_piYieldForSpyID, "Policy_YieldForSpyID", "PolicyType", szPolicyType);
