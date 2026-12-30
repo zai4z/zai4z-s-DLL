@@ -1552,7 +1552,9 @@ int CvPlot::seeFromLevel(TeamTypes eTeam, DomainTypes eDomain) const
 		iLevel = (getTerrainType()!=NO_TERRAIN) ? GC.getTerrainInfo(getTerrainType())->getSeeFromLevel() : 0;
 	}
 
-	bool bNavalAtSeaLevel = eDomain == DOMAIN_SEA && (isCity() || IsImprovementPassable());
+	// Ships on land are in a city or canal, which are at water height.
+	// Don't check for the city or canal itself: it may be gone before the ship's sight is removed, which must use the same level as when it was added.
+	bool bNavalAtSeaLevel = eDomain == DOMAIN_SEA && !isWater();
 
 	if (isMountain())
 	{
@@ -1610,6 +1612,22 @@ int CvPlot::seeThroughLevel(bool bIncludeShubbery) const
 	return iLevel;
 }
 
+//	--------------------------------------------------------------------------------
+/// How high is this plot when looking at it from far away? Same as seeThroughLevel(), but forests etc. don't make the ground they are on any higher
+int CvPlot::seeHeightLevel() const
+{
+	// Natural wonders are tall themselves
+	if (getFeatureType() == NO_FEATURE || IsNaturalWonder())
+		return seeThroughLevel();
+
+	int iLevel = seeThroughLevel(false);
+
+	// Not included in seeThroughLevel() if there is a feature
+	if (isMountain())
+		iLevel += /*2*/ GD_INT_GET(MOUNTAIN_SEE_THROUGH_CHANGE);
+
+	return iLevel;
+}
 
 //	--------------------------------------------------------------------------------
 void CvPlot::changeSeeFromSight(TeamTypes eTeam, DirectionTypes eDirection, int iFromLevel, bool bIncrement, InvisibleTypes eSeeInvisible, CvUnit* pUnit)
@@ -1754,6 +1772,8 @@ void CvPlot::changeAdjacentSight(TeamTypes eTeam, int iRange, bool bIncrement, I
 						}
 					}
 					int iThisPlotLevel = pPlotToCheck->seeThroughLevel(thisRing != iRangeWithOneExtraRing);
+					// a forest blocks the view behind it, but doesn't make its own plot visible from further away
+					int iThisPlotHeight = (thisRing != iRangeWithOneExtraRing) ? pPlotToCheck->seeHeightLevel() : iThisPlotLevel;
 					if(iFirstInwardLevel != INVALID_RING && iSecondInwardLevel != INVALID_RING && iFirstInwardLevel != iSecondInwardLevel && !bFirstHalfBlocked && !bSecondHalfBlocked)
 					{
 						double fP0X = (double) getX();
@@ -1797,7 +1817,7 @@ void CvPlot::changeAdjacentSight(TeamTypes eTeam, int iRange, bool bIncrement, I
 						{
 							int iHighestLevel = (iSecondInwardLevel > iThisPlotLevel) ? iSecondInwardLevel : iThisPlotLevel;
 							scratchpad[ pPlotToCheck->GetPlotIndex() ] = iHighestLevel;
-							if(iSecondInwardLevel < iThisPlotLevel || ((iCenterLevel >= iSecondInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
+							if(iSecondInwardLevel < iThisPlotHeight || ((iCenterLevel >= iSecondInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
 							{
 								pPlotToCheck->changeVisibilityCount(eTeam, ((bIncrement) ? 1 : -1), eSeeInvisible, true, bBasedOnUnit && thisRing < 2, pUnit);
 							}
@@ -1806,7 +1826,7 @@ void CvPlot::changeAdjacentSight(TeamTypes eTeam, int iRange, bool bIncrement, I
 						{
 							int iHighestLevel = (iFirstInwardLevel > iThisPlotLevel) ? iFirstInwardLevel : iThisPlotLevel;
 							scratchpad[ pPlotToCheck->GetPlotIndex() ] = iHighestLevel;
-							if(iFirstInwardLevel < iThisPlotLevel || ((iCenterLevel >= iFirstInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
+							if(iFirstInwardLevel < iThisPlotHeight || ((iCenterLevel >= iFirstInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
 							{
 								pPlotToCheck->changeVisibilityCount(eTeam, ((bIncrement) ? 1 : -1), eSeeInvisible, true, bBasedOnUnit && thisRing < 2, pUnit);
 							}
@@ -1825,7 +1845,7 @@ void CvPlot::changeAdjacentSight(TeamTypes eTeam, int iRange, bool bIncrement, I
 							{
 								scratchpad[ pPlotToCheck->GetPlotIndex() ] = iHighestLevel;
 							}
-							if(iLowestInwardLevel < iThisPlotLevel || ((iCenterLevel >= iLowestInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
+							if(iLowestInwardLevel < iThisPlotHeight || ((iCenterLevel >= iLowestInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
 							{
 								pPlotToCheck->changeVisibilityCount(eTeam, ((bIncrement) ? 1 : -1), eSeeInvisible, true, bBasedOnUnit && thisRing < 2, pUnit);
 							}
@@ -1835,7 +1855,7 @@ void CvPlot::changeAdjacentSight(TeamTypes eTeam, int iRange, bool bIncrement, I
 					{
 						int iHighestLevel = (iFirstInwardLevel > iThisPlotLevel) ? iFirstInwardLevel : iThisPlotLevel;
 						scratchpad[ pPlotToCheck->GetPlotIndex() ] = iHighestLevel;
-						if(iFirstInwardLevel < iThisPlotLevel || ((iCenterLevel >= iFirstInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
+						if(iFirstInwardLevel < iThisPlotHeight || ((iCenterLevel >= iFirstInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
 						{
 							pPlotToCheck->changeVisibilityCount(eTeam, ((bIncrement) ? 1 : -1), eSeeInvisible, true, bBasedOnUnit && thisRing < 2, pUnit);
 						}
@@ -1844,7 +1864,7 @@ void CvPlot::changeAdjacentSight(TeamTypes eTeam, int iRange, bool bIncrement, I
 					{
 						int iHighestLevel = (iSecondInwardLevel > iThisPlotLevel) ? iSecondInwardLevel : iThisPlotLevel;
 						scratchpad[ pPlotToCheck->GetPlotIndex() ] = iHighestLevel;
-						if(iSecondInwardLevel < iThisPlotLevel || ((iCenterLevel >= iSecondInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
+						if(iSecondInwardLevel < iThisPlotHeight || ((iCenterLevel >= iSecondInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
 						{
 							pPlotToCheck->changeVisibilityCount(eTeam, ((bIncrement) ? 1 : -1), eSeeInvisible, true, bBasedOnUnit && thisRing < 2, pUnit);
 						}
@@ -1853,7 +1873,7 @@ void CvPlot::changeAdjacentSight(TeamTypes eTeam, int iRange, bool bIncrement, I
 					{
 						int iHighestLevel = (iFirstInwardLevel > iThisPlotLevel) ? iFirstInwardLevel : iThisPlotLevel;
 						scratchpad[ pPlotToCheck->GetPlotIndex() ] = iHighestLevel;
-						if(iFirstInwardLevel < iThisPlotLevel || ((iCenterLevel >= iFirstInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
+						if(iFirstInwardLevel < iThisPlotHeight || ((iCenterLevel >= iFirstInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
 						{
 							pPlotToCheck->changeVisibilityCount(eTeam, ((bIncrement) ? 1 : -1), eSeeInvisible, true, bBasedOnUnit && thisRing < 2, pUnit);
 						}
@@ -1862,7 +1882,7 @@ void CvPlot::changeAdjacentSight(TeamTypes eTeam, int iRange, bool bIncrement, I
 					{
 						int iHighestLevel = (iSecondInwardLevel > iThisPlotLevel) ? iSecondInwardLevel : iThisPlotLevel;
 						scratchpad[ pPlotToCheck->GetPlotIndex() ] = iHighestLevel;
-						if(iSecondInwardLevel < iThisPlotLevel || ((iCenterLevel >= iSecondInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
+						if(iSecondInwardLevel < iThisPlotHeight || ((iCenterLevel >= iSecondInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
 						{
 							pPlotToCheck->changeVisibilityCount(eTeam, ((bIncrement) ? 1 : -1), eSeeInvisible, true, bBasedOnUnit && thisRing < 2, pUnit);
 						}
@@ -2024,6 +2044,8 @@ void CvPlot::ChangeKnownAdjacentSight(TeamTypes eTeam, TeamTypes eMinorCivAlly, 
 						}
 					}
 					int iThisPlotLevel = pPlotToCheck->seeThroughLevel(thisRing != iRangeWithOneExtraRing);
+					// a forest blocks the view behind it, but doesn't make its own plot visible from further away
+					int iThisPlotHeight = (thisRing != iRangeWithOneExtraRing) ? pPlotToCheck->seeHeightLevel() : iThisPlotLevel;
 					if (iFirstInwardLevel != INVALID_RING && iSecondInwardLevel != INVALID_RING && iFirstInwardLevel != iSecondInwardLevel && !bFirstHalfBlocked && !bSecondHalfBlocked)
 					{
 						double fP0X = (double)getX();
@@ -2067,7 +2089,7 @@ void CvPlot::ChangeKnownAdjacentSight(TeamTypes eTeam, TeamTypes eMinorCivAlly, 
 						{
 							int iHighestLevel = (iSecondInwardLevel > iThisPlotLevel) ? iSecondInwardLevel : iThisPlotLevel;
 							scratchpad[pPlotToCheck->GetPlotIndex()] = iHighestLevel;
-							if (iSecondInwardLevel < iThisPlotLevel || ((iCenterLevel >= iSecondInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
+							if (iSecondInwardLevel < iThisPlotHeight || ((iCenterLevel >= iSecondInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
 							{
 								pPlotToCheck->IncreaseKnownVisibilityCount(eTeam, eMinorCivAlly);
 							}
@@ -2076,7 +2098,7 @@ void CvPlot::ChangeKnownAdjacentSight(TeamTypes eTeam, TeamTypes eMinorCivAlly, 
 						{
 							int iHighestLevel = (iFirstInwardLevel > iThisPlotLevel) ? iFirstInwardLevel : iThisPlotLevel;
 							scratchpad[pPlotToCheck->GetPlotIndex()] = iHighestLevel;
-							if (iFirstInwardLevel < iThisPlotLevel || ((iCenterLevel >= iFirstInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
+							if (iFirstInwardLevel < iThisPlotHeight || ((iCenterLevel >= iFirstInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
 							{
 								pPlotToCheck->IncreaseKnownVisibilityCount(eTeam, eMinorCivAlly);
 							}
@@ -2095,7 +2117,7 @@ void CvPlot::ChangeKnownAdjacentSight(TeamTypes eTeam, TeamTypes eMinorCivAlly, 
 							{
 								scratchpad[pPlotToCheck->GetPlotIndex()] = iHighestLevel;
 							}
-							if (iLowestInwardLevel < iThisPlotLevel || ((iCenterLevel >= iLowestInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
+							if (iLowestInwardLevel < iThisPlotHeight || ((iCenterLevel >= iLowestInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
 							{
 								pPlotToCheck->IncreaseKnownVisibilityCount(eTeam, eMinorCivAlly);
 							}
@@ -2105,7 +2127,7 @@ void CvPlot::ChangeKnownAdjacentSight(TeamTypes eTeam, TeamTypes eMinorCivAlly, 
 					{
 						int iHighestLevel = (iFirstInwardLevel > iThisPlotLevel) ? iFirstInwardLevel : iThisPlotLevel;
 						scratchpad[pPlotToCheck->GetPlotIndex()] = iHighestLevel;
-						if (iFirstInwardLevel < iThisPlotLevel || ((iCenterLevel >= iFirstInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
+						if (iFirstInwardLevel < iThisPlotHeight || ((iCenterLevel >= iFirstInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
 						{
 							pPlotToCheck->IncreaseKnownVisibilityCount(eTeam, eMinorCivAlly);
 						}
@@ -2114,7 +2136,7 @@ void CvPlot::ChangeKnownAdjacentSight(TeamTypes eTeam, TeamTypes eMinorCivAlly, 
 					{
 						int iHighestLevel = (iSecondInwardLevel > iThisPlotLevel) ? iSecondInwardLevel : iThisPlotLevel;
 						scratchpad[pPlotToCheck->GetPlotIndex()] = iHighestLevel;
-						if (iSecondInwardLevel < iThisPlotLevel || ((iCenterLevel >= iSecondInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
+						if (iSecondInwardLevel < iThisPlotHeight || ((iCenterLevel >= iSecondInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
 						{
 							pPlotToCheck->IncreaseKnownVisibilityCount(eTeam, eMinorCivAlly);
 						}
@@ -2123,7 +2145,7 @@ void CvPlot::ChangeKnownAdjacentSight(TeamTypes eTeam, TeamTypes eMinorCivAlly, 
 					{
 						int iHighestLevel = (iFirstInwardLevel > iThisPlotLevel) ? iFirstInwardLevel : iThisPlotLevel;
 						scratchpad[pPlotToCheck->GetPlotIndex()] = iHighestLevel;
-						if (iFirstInwardLevel < iThisPlotLevel || ((iCenterLevel >= iFirstInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
+						if (iFirstInwardLevel < iThisPlotHeight || ((iCenterLevel >= iFirstInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
 						{
 							pPlotToCheck->IncreaseKnownVisibilityCount(eTeam, eMinorCivAlly);
 						}
@@ -2132,7 +2154,7 @@ void CvPlot::ChangeKnownAdjacentSight(TeamTypes eTeam, TeamTypes eMinorCivAlly, 
 					{
 						int iHighestLevel = (iSecondInwardLevel > iThisPlotLevel) ? iSecondInwardLevel : iThisPlotLevel;
 						scratchpad[pPlotToCheck->GetPlotIndex()] = iHighestLevel;
-						if (iSecondInwardLevel < iThisPlotLevel || ((iCenterLevel >= iSecondInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
+						if (iSecondInwardLevel < iThisPlotHeight || ((iCenterLevel >= iSecondInwardLevel) && (thisRing < iRangeWithOneExtraRing)))
 						{
 							pPlotToCheck->IncreaseKnownVisibilityCount(eTeam, eMinorCivAlly);
 						}
@@ -14722,8 +14744,8 @@ void CvPlot::updateImpassable(TeamTypes eTeam)
 
 	//not really related but a good place to update this
 	//if we have any visibility limiting features here, consider the plot as rough
-	// in VP, the elevation of all land tiles is increased by 1
-	m_bRoughPlot = (seeThroughLevel() > (MOD_BALANCE_VP ? 2 : 1));
+	// featureless flat land is 2: 1 from the terrain and 1 because land is higher than water
+	m_bRoughPlot = (seeThroughLevel() > 2);
 	//only land is is passable by default
 	m_bIsImpassable = isMountain();
 	if (eTeam != NO_TEAM)

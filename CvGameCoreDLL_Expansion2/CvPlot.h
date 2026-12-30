@@ -160,6 +160,7 @@ public:
 
 	int seeFromLevel(TeamTypes eTeam, DomainTypes eDomain = NO_DOMAIN) const;
 	int seeThroughLevel(bool bIncludeShubbery=true) const;
+	int seeHeightLevel() const;
 	void changeSeeFromSight(TeamTypes eTeam, DirectionTypes eDirection, int iFromLevel, bool bIncrement, InvisibleTypes eSeeInvisible, CvUnit* pUnit=NULL);
 	void changeAdjacentSight(TeamTypes eTeam, int iRange, bool bIncrement, InvisibleTypes eSeeInvisible, DirectionTypes eFacingDirection, CvUnit* pUnit=NULL);
 	void changeEspionageSight(TeamTypes eTeam, CvCity* pCity, int iRange, bool bIncrement);
