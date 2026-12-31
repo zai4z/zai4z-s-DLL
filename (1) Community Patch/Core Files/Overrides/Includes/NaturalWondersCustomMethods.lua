@@ -2,7 +2,8 @@
 -- NaturalWonderCustomMethods.lua written by zai4z
 --------------------------------------------------------------------------------------------
 
-local AdjReef
+-- Direction of the reef's second tile for each eligible plot (by plot index)
+local AdjReef = {}
 
 -------------------------------------------------------------------------------------------
 -- Check if plot is valid
@@ -80,7 +81,7 @@ function NWCustomEligibility(x, y, method_number)
 			return false
 		end
 
-		AdjReef = chosenDirection
+		AdjReef[plot:GetPlotIndex()] = chosenDirection
 		return true
 
 	-- Rock of Gibraltar
@@ -173,7 +174,7 @@ function NWCustomPlacement(x, y, row_number, method_number)
 		
 		plot:SetTerrainType(TerrainTypes.TERRAIN_COAST)
 
-		local secondplot = Map.PlotDirection(x, y, AdjReef)
+		local secondplot = Map.PlotDirection(x, y, AdjReef[plot:GetPlotIndex()])
 		secondplot:SetResourceType(-1)
 		secondplot:SetFeatureType(FeatureTypes.FEATURE_REEF)
 		sx, sy = secondplot:GetX(), secondplot:GetY()

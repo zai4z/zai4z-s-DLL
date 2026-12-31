@@ -10409,7 +10409,7 @@ bool CvUnit::canPillage(const CvPlot* pPlot) const
 	{
 		//can't pillage what we built ourselves unless at war with the new owner ... stops exploits
 		PlayerTypes eBuilder = pPlot->GetPlayerThatBuiltImprovement();
-		if (eBuilder != NO_PLAYER && eBuilder != NULL && GET_PLAYER(eBuilder).getTeam() == getTeam())
+		if (eBuilder != NO_PLAYER && GET_PLAYER(eBuilder).getTeam() == getTeam())
 			if (!GET_PLAYER(getOwner()).IsAtWarWith(pPlot->getOwner()))
 				return false;
 
@@ -29014,6 +29014,17 @@ void CvUnit::write(FDataStream& kStream) const
 bool CvUnit::canRangeStrike() const
 {
 	VALIDATE_OBJECT();
+	if(isMustSetUpToRangedAttack() && !isSetUpForRangedAttack())
+		return false;
+
+	return canRangeStrikeAllowSetUp();
+}
+
+//	--------------------------------------------------------------------------------
+/// Same as canRangeStrike() but if the unit still has to set up, check if it can do that and attack afterwards
+bool CvUnit::canRangeStrikeAllowSetUp() const
+{
+	VALIDATE_OBJECT();
 	if(isEmbarked())
 	{
 		return false;
@@ -29029,13 +29040,9 @@ bool CvUnit::canRangeStrike() const
 		return false;
 	}
 
-	if(isMustSetUpToRangedAttack())
-	{
-		if(!isSetUpForRangedAttack())
-		{
-			return false;
-		}
-	}
+	//setting up costs one move and we need something left for the attack
+	if(isMustSetUpToRangedAttack() && !isSetUpForRangedAttack() && getMoves() <= GD_INT_GET(MOVE_DENOMINATOR))
+		return false;
 
 	if(isOutOfAttacks())
 		return false;
@@ -29212,11 +29219,11 @@ bool CvUnit::canEverRangeStrikeAt(int iX, int iY, const CvPlot* pSourcePlot, boo
 }
 
 //	--------------------------------------------------------------------------------
-bool CvUnit::canRangeStrikeAt(int iX, int iY, bool bNeedWar, bool bNoncombatAllowed) const
+bool CvUnit::canRangeStrikeAt(int iX, int iY, bool bNeedWar, bool bNoncombatAllowed, bool bAllowSetUp) const
 {
 	VALIDATE_OBJECT();
 
-	if(!canRangeStrike())
+	if(!(bAllowSetUp ? canRangeStrikeAllowSetUp() : canRangeStrike()))
 	{
 		return false;
 	}

@@ -168,7 +168,7 @@ public:
 	int GetCapitalSettlerProductionModifier() const;
 	int GetNewCityExtraPopulation() const;
 	int GetFreeFoodBox() const;
-	int GetImprovementGoldMaintenanceMod() const;
+	int GetRouteGoldMaintenanceMod() const;
 	int GetRouteBuilderCostMod() const;
 	int GetBuildingGoldMaintenanceMod() const;
 	int GetUnitGoldMaintenanceMod() const;
@@ -595,7 +595,7 @@ private:
 	int m_iCapitalSettlerProductionModifier;
 	int m_iNewCityExtraPopulation;
 	int m_iFreeFoodBox;
-	int m_iImprovementGoldMaintenanceMod;
+	int m_iRouteGoldMaintenanceMod;
 	int m_iRouteBuilderCostMod;
 	int m_iBuildingGoldMaintenanceMod;
 	int m_iUnitGoldMaintenanceMod;

@@ -14467,17 +14467,35 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, const std::vector<int>& vPr
 			if(!pkBuildingClassInfo)
 				continue;
 
-			BuildingTypes eDefaultBuilding = (BuildingTypes)pkBuildingClassInfo->getDefaultBuildingIndex();
-			if(eDefaultBuilding == NO_BUILDING)
+			// This civ's own version of the building (may be a unique building)
+			BuildingTypes ePrereqBuilding = (BuildingTypes)getCivilizationInfo().getCivilizationBuildings(ePrereqBuildingClass);
+			if(ePrereqBuilding == NO_BUILDING && MOD_BUILDINGS_THOROUGH_PREREQUISITES)
+				ePrereqBuilding = (BuildingTypes)pkBuildingClassInfo->getDefaultBuildingIndex();
+			if(ePrereqBuilding == NO_BUILDING)
 				continue;
 
-			CvBuildingEntry* pkPrereqBuilding = GC.getBuildingInfo(eDefaultBuilding);
+			CvBuildingEntry* pkPrereqBuilding = GC.getBuildingInfo(ePrereqBuilding);
 			if(!pkPrereqBuilding)
 				continue;
 
-			int iNumHave = MOD_BUILDINGS_THOROUGH_PREREQUISITES ? 
-				getBuildingClassCount(ePrereqBuildingClass) : 
-				vPreExistingBuildings[eDefaultBuilding];
+			int iNumHave = 0;
+			if(MOD_BUILDINGS_THOROUGH_PREREQUISITES)
+			{
+				// Count every building in the class. Don't use getBuildingClassCount() here, it includes puppets but iNumNeeded doesn't
+				for(size_t iBuilding = 0; iBuilding < vPreExistingBuildings.size(); iBuilding++)
+				{
+					if(vPreExistingBuildings[iBuilding] <= 0)
+						continue;
+
+					CvBuildingEntry* pkLoopBuilding = GC.getBuildingInfo((BuildingTypes)iBuilding);
+					if(pkLoopBuilding && pkLoopBuilding->GetBuildingClassType() == ePrereqBuildingClass)
+						iNumHave += vPreExistingBuildings[iBuilding];
+				}
+			}
+			else
+			{
+				iNumHave = vPreExistingBuildings[ePrereqBuilding];
+			}
 
 			if(iNumHave < iNumNeeded)
 			{
@@ -14496,11 +14514,7 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, const std::vector<int>& vPr
 					{
 						if(pLoopCity && !pLoopCity->IsPuppet())
 						{
-							bool bCityMissing = MOD_BUILDINGS_THOROUGH_PREREQUISITES ?
-								!pLoopCity->HasBuildingClass(ePrereqBuildingClass) :
-								pLoopCity->GetCityBuildings()->GetNumBuilding(eDefaultBuilding) == 0;
-
-							if(bCityMissing)
+							if(!pLoopCity->HasBuildingClass(ePrereqBuildingClass))
 							{
 								(*toolTipSink) += pLoopCity->getName();
 								(*toolTipSink) += " ";
@@ -42105,7 +42119,7 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 	ChangeCapitalGrowthMod(pkPolicyInfo->GetCapitalGrowthMod() * iChange);
 	changeSettlerProductionModifier(pkPolicyInfo->GetSettlerProductionModifier() * iChange);
 	changeCapitalSettlerProductionModifier(pkPolicyInfo->GetCapitalSettlerProductionModifier() * iChange);
-	ChangeImprovementGoldMaintenanceMod(pkPolicyInfo->GetImprovementGoldMaintenanceMod() * iChange);
+	ChangeRouteGoldMaintenanceMod(pkPolicyInfo->GetRouteGoldMaintenanceMod() * iChange);
 	ChangeRouteBuilderCostMod(pkPolicyInfo->GetRouteBuilderCostMod() * iChange);
 	ChangeBuildingGoldMaintenanceMod(pkPolicyInfo->GetBuildingGoldMaintenanceMod() * iChange);
 	ChangeUnitGoldMaintenanceMod(pkPolicyInfo->GetUnitGoldMaintenanceMod() * iChange);

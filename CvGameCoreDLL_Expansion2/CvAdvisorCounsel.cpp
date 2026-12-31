@@ -1144,10 +1144,10 @@ void CvAdvisorCounsel::BuildCounselList(PlayerTypes ePlayer)
 				}
 				break;
 			case COST_IMPROVEMENT_MAINTENANCE:
-				if(pTreasury->GetImprovementGoldMaintenance() > iHighestCost)
+				if(pTreasury->GetImprovementGoldMaintenance() + pTreasury->GetRouteGoldMaintenance() > iHighestCost)
 				{
 					uiHighestCostCategory = ui;
-					iHighestCost = pTreasury->GetBuildingGoldMaintenance();
+					iHighestCost = pTreasury->GetImprovementGoldMaintenance() + pTreasury->GetRouteGoldMaintenance();
 				}
 				break;
 			case COST_DIPLOMACY:

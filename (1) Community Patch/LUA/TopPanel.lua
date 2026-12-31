@@ -599,7 +599,7 @@ function GoldTipHandler( control )
 	
 	local iUnitCost = pPlayer:CalculateUnitCost();
 	local iBuildingMaintenance = pPlayer:GetBuildingGoldMaintenance();
-	local iImprovementMaintenance = pPlayer:GetImprovementGoldMaintenance();
+	local iImprovementMaintenance = pPlayer:GetImprovementGoldMaintenance() + pPlayer:GetRouteGoldMaintenance();
 	local iTotalExpenses = iUnitCost + iBuildingMaintenance + iImprovementMaintenance + iGoldPerTurnToOtherPlayers;
 	
 	strText = strText .. "[NEWLINE]";
@@ -1197,6 +1197,16 @@ function ResourcesTipHandler( control )
 	
 end
 
+-- Name of the player's trade unit for this domain
+function GetTradeUnitDescription(pPlayer, eDomain)
+	for pUnit in pPlayer:Units() do
+		if (pUnit:IsTrade() and pUnit:GetDomainType() == eDomain) then
+			return GameInfo.Units[pUnit:GetUnitType()].Description;
+		end
+	end
+	return "";
+end
+
 -- International Trade Route Tooltip
 function InternationalTradeRoutesTipHandler( control )
 
@@ -1207,15 +1217,13 @@ function InternationalTradeRoutesTipHandler( control )
 	
 	local iNumLandTradeUnitsAvail = pPlayer:GetNumAvailableTradeUnits(DomainTypes.DOMAIN_LAND);
 	if (iNumLandTradeUnitsAvail > 0) then
-		local iTradeUnitType = pPlayer:GetTradeUnitType(DomainTypes.DOMAIN_LAND);
-		local strUnusedTradeUnitWarning = Locale.ConvertTextKey("TXT_KEY_TOP_PANEL_INTERNATIONAL_TRADE_ROUTES_TT_UNASSIGNED", iNumLandTradeUnitsAvail, GameInfo.Units[iTradeUnitType].Description);
+		local strUnusedTradeUnitWarning = Locale.ConvertTextKey("TXT_KEY_TOP_PANEL_INTERNATIONAL_TRADE_ROUTES_TT_UNASSIGNED", iNumLandTradeUnitsAvail, GetTradeUnitDescription(pPlayer, DomainTypes.DOMAIN_LAND));
 		strTT = strTT .. strUnusedTradeUnitWarning;
 	end
 	
 	local iNumSeaTradeUnitsAvail = pPlayer:GetNumAvailableTradeUnits(DomainTypes.DOMAIN_SEA);
 	if (iNumSeaTradeUnitsAvail > 0) then
-		local iTradeUnitType = pPlayer:GetTradeUnitType(DomainTypes.DOMAIN_SEA);
-		local strUnusedTradeUnitWarning = Locale.ConvertTextKey("TXT_KEY_TOP_PANEL_INTERNATIONAL_TRADE_ROUTES_TT_UNASSIGNED", iNumLandTradeUnitsAvail, GameInfo.Units[iTradeUnitType].Description);	
+		local strUnusedTradeUnitWarning = Locale.ConvertTextKey("TXT_KEY_TOP_PANEL_INTERNATIONAL_TRADE_ROUTES_TT_UNASSIGNED", iNumSeaTradeUnitsAvail, GetTradeUnitDescription(pPlayer, DomainTypes.DOMAIN_SEA));
 		strTT = strTT .. strUnusedTradeUnitWarning;
 	end
 	

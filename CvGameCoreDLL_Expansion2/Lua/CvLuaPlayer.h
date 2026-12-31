@@ -181,6 +181,7 @@ protected:
 	static int lChangeBaseBuildingGoldMaintenance(lua_State* L);
 
 	static int lGetImprovementGoldMaintenance(lua_State* L);
+	static int lGetRouteGoldMaintenance(lua_State* L);
 	static int lCalculateGoldRate(lua_State* L);
 	static int lCalculateGoldRateTimes100(lua_State* L);
 	static int lCalculateGrossGoldTimes100(lua_State* L);

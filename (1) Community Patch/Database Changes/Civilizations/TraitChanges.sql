@@ -4,3 +4,8 @@
 UPDATE Traits
 SET AngerFreeIntrusionOfCityStates = 1
 WHERE Type = 'TRAIT_CITY_STATE_FRIENDSHIP';
+
+-- ImprovementMaintenanceModifier no longer affects routes, so give the Inca the same discount for routes
+UPDATE Traits
+SET RouteMaintenanceModifier = -50
+WHERE Type = 'TRAIT_GREAT_ANDEAN_ROAD';

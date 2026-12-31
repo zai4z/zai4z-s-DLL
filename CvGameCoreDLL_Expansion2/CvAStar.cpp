@@ -2506,8 +2506,14 @@ int BuildRouteValid(const CvAStarNode* parent, const CvAStarNode* node, const SP
 	if(pNewPlot->isWater() && !pNewPlot->IsAllowsWalkWater())
 		return FALSE;
 
-	// allow building routes through mountains (if inca or a tunnel exists), block carthage as they can't build
-	if( (!pNewPlot->isValidMovePlot(ePlayer) || !(pNewPlot->isMountain() && kPlayer.CanCrossMountain())) && !(pNewPlot->isMountain() && (kPlayer.GetPlayerTraits()->IsSettleBuildMountains() || pNewPlot->IsUnderground())))
+	if (pNewPlot->isMountain())
+	{
+		// allow building routes through mountains (if inca or a tunnel exists), block carthage as they can't build
+		if (!kPlayer.GetPlayerTraits()->IsSettleBuildMountains() && !pNewPlot->IsUnderground())
+			return FALSE;
+	}
+	// water plots were already checked above, only bridges get this far
+	else if (!pNewPlot->isWater() && !pNewPlot->isValidMovePlot(ePlayer))
 		return FALSE;
 
 	if (!bIsManual && pNewPlot->GetPlannedRouteState(ePlayer) == ROAD_PLANNING_EXCLUDE && !pNewPlot->isCity())

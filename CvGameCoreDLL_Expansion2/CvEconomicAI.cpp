@@ -944,6 +944,7 @@ int CvEconomicAI::GetSoftSupplyCap() const
 	int iCurrentNonUnitCosts = 0;
 	iCurrentNonUnitCosts += pTreasury->GetBuildingGoldMaintenance();
 	iCurrentNonUnitCosts += pTreasury->GetImprovementGoldMaintenance();
+	iCurrentNonUnitCosts += pTreasury->GetRouteGoldMaintenance();
 	iCurrentNonUnitCosts += pTreasury->GetVassalGoldMaintenance();
 	iCurrentNonUnitCosts += pTreasury->GetExpensePerTurnFromVassalTaxes();
 	iCurrentNonUnitCosts += MOD_BALANCE_CORE_JFD ? pTreasury->GetContractGoldMaintenance() : 0;
@@ -1445,10 +1446,10 @@ void CvEconomicAI::LogMonitor(void)
 	AppendToLog(strHeader, strLog, "Total Income", iTotalIncome);
 
 	// Gold breakdown
-	int iExpenses = pTreasury->GetExpensePerTurnUnitMaintenance() + pTreasury->GetBuildingGoldMaintenance() + pTreasury->GetImprovementGoldMaintenance();
+	int iExpenses = pTreasury->GetExpensePerTurnUnitMaintenance() + pTreasury->GetBuildingGoldMaintenance() + pTreasury->GetImprovementGoldMaintenance() + pTreasury->GetRouteGoldMaintenance();
 	AppendToLog(strHeader, strLog, "Unit Maint", pTreasury->GetExpensePerTurnUnitMaintenance());
 	AppendToLog(strHeader, strLog, "Build Maint", pTreasury->GetBuildingGoldMaintenance());
-	AppendToLog(strHeader, strLog, "Improve Maint", pTreasury->GetImprovementGoldMaintenance());
+	AppendToLog(strHeader, strLog, "Improve Maint", pTreasury->GetImprovementGoldMaintenance() + pTreasury->GetRouteGoldMaintenance());
 	AppendToLog(strHeader, strLog, "Total Expenses", iExpenses);
 	AppendToLog(strHeader, strLog, "Net GPT", iTotalIncome - iExpenses);
 
@@ -4317,7 +4318,7 @@ bool EconomicAIHelpers::IsTestStrategy_TooManyUnits(CvPlayer* pPlayer)
 	}
 	if(pPlayer->GetTreasury()->AverageIncome100(15) <= -1500)
 	{
-		if (pPlayer->GetTreasury()->CalculateUnitCost() > (pPlayer->GetTreasury()->GetBuildingGoldMaintenance() + pPlayer->GetTreasury()->GetImprovementGoldMaintenance()))
+		if (pPlayer->GetTreasury()->CalculateUnitCost() > (pPlayer->GetTreasury()->GetBuildingGoldMaintenance() + pPlayer->GetTreasury()->GetImprovementGoldMaintenance() + pPlayer->GetTreasury()->GetRouteGoldMaintenance()))
 		{
 			return true;
 		}

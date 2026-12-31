@@ -615,13 +615,7 @@ void CvCityConnections::UpdateRouteInfo(void)
 		{
 			for (size_t j = i + 1; j < vConnectedCities.size(); j++)
 			{
-				data.bUseRivers = false;
 				SPath path = GC.GetStepFinder().GetPath(vConnectedCities[i]->plot(), vConnectedCities[j]->plot(), data);
-				if (!path)
-				{
-					data.bUseRivers = true;
-					path = GC.GetStepFinder().GetPath(vConnectedCities[i]->plot(), vConnectedCities[j]->plot(), data);
-				}
 				for (int k = 0; k < path.length(); k++)
 				{
 					CvPlot* pPlot = path.get(k);
@@ -632,7 +626,6 @@ void CvCityConnections::UpdateRouteInfo(void)
 		}
 
 		data.eRoute = ROUTE_RAILROAD;
-		data.bUseRivers = false;
 		for (size_t i = 0; i < vIndustrialConnectedCities.size(); i++)
 		{
 			for (size_t j = i + 1; j < vIndustrialConnectedCities.size(); j++)

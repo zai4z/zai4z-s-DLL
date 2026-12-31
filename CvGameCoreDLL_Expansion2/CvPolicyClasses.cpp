@@ -144,7 +144,7 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_iCapitalSettlerProductionModifier(0),
 	m_iNewCityExtraPopulation(0),
 	m_iFreeFoodBox(0),
-	m_iImprovementGoldMaintenanceMod(0),
+	m_iRouteGoldMaintenanceMod(0),
 	m_iRouteBuilderCostMod(0),
 	m_iBuildingGoldMaintenanceMod(0),
 	m_iUnitGoldMaintenanceMod(0),
@@ -624,7 +624,7 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iCapitalSettlerProductionModifier = kResults.GetInt("CapitalSettlerProductionModifier");
 	m_iNewCityExtraPopulation = kResults.GetInt("NewCityExtraPopulation");
 	m_iFreeFoodBox = kResults.GetInt("FreeFoodBox");
-	m_iImprovementGoldMaintenanceMod = kResults.GetInt("RouteGoldMaintenanceMod");
+	m_iRouteGoldMaintenanceMod = kResults.GetInt("RouteGoldMaintenanceMod");
 	m_iRouteBuilderCostMod = kResults.GetInt("RouteBuilderCostMod");
 	m_iBuildingGoldMaintenanceMod = kResults.GetInt("BuildingGoldMaintenanceMod");
 	m_iUnitGoldMaintenanceMod = kResults.GetInt("UnitGoldMaintenanceMod");
@@ -2096,9 +2096,9 @@ int CvPolicyEntry::GetFreeFoodBox() const
 }
 
 /// Route upkeep cost Modifier (e.g. 50 = 150% normal cost)
-int CvPolicyEntry::GetImprovementGoldMaintenanceMod() const
+int CvPolicyEntry::GetRouteGoldMaintenanceMod() const
 {
-	return m_iImprovementGoldMaintenanceMod;
+	return m_iRouteGoldMaintenanceMod;
 }
 
 /// Route cost Modifier (e.g. 50 = 150% normal cost)

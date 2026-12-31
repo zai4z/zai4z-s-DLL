@@ -1419,6 +1419,12 @@
 	</Policy_Flavors>
 
 	<Language_en_US>
+		<Row Tag="TXT_KEY_PROMOTION_ARSENAL_DEMOCRACY">
+			<Text>Arsenal of Democracy</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_ARSENAL_DEMOCRACY_HELP">
+			<Text>+100% [ICON_STRENGTH] Combat Strength in the [ICON_CAPITAL] Capital (bonus reduced by 20% for every tile further out)</Text>
+		</Row>
 		<Row Tag="TXT_KEY_POLICY_PROGRESSIVE_REFORM">
 			<Text>Progressive Reform</Text>
 		</Row>

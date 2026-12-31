@@ -190,9 +190,9 @@ public:
 	    MOVEFLAG_ATTACK							= 0x0001, // flag for CvUnit missions to allow attacks (melee combat or ranged capturing civilian). pathfinder handles this automatically
 	    MOVEFLAG_UNUSED1						= 0x0002, // 
 	    MOVEFLAG_DESTINATION					= 0x0004, // we want to end the turn in the given plot. only relevant for canMoveInto(), pathfinder handles it automatically
-	    MOVEFLAG_UNUSED2						= 0x0008, // 
+		MOVEFLAG_PRETEND_BRIDGES				= 0x0008, //pretend land units can move one tile across water to see if a bridge would make sense
 	    MOVEFLAG_IGNORE_STACKING_SELF			= 0x0010, // stacking rules (with owned units) don't apply (on turn end plots)
-	    MOVEFLAG_UNUSED3						= 0x0020, //
+		MOVEFLAG_PRETEND_TUNNELS				= 0x0020, //pretend land units can move one tile through mountain to see if a tunnel would make sense
 	    MOVEFLAG_UNUSED4						= 0x0040, // 
 		//these values are used internally only
 		MOVEFLAG_SAFE_EMBARK_ONLY				= 0x0080, //allow embarkation only if danger is zero on turn end plots
@@ -218,8 +218,6 @@ public:
 		MOVEFLAG_TURN_END_IS_NEXT_TURN			= 0x4000000, //consider when a unit may take action again, ie if the target plot has zero moves left, add one to the turn count
 		MOVEFLAG_VISIBLE_ONLY					= 0x8000000, //workers typically should not go exploring
 		MOVEFLAG_PRETEND_CANALS					= 0x10000000, //pretend ships can move one tile inland to see if a canal would make sense
-		MOVEFLAG_PRETEND_BRIDGES				= 0x10000000, //pretend land units can move one tile inland to see if a bridge would make sense
-		MOVEFLAG_PRETEND_TUNNELS				= 0x10000000, //pretend land units can move one tile through mountain to see if a bridge would make sense
 	    MOVEFLAG_IGNORE_STACKING_NEUTRAL		= 0x20000000, // stacking rules (with neutral units) don't apply (on turn end plots)
 		MOVEFLAG_CONTINUE_TO_CLOSEST_PLOT		= 0x40000000, //if the target plot is occupied go to the closest available plot instead
 		MOVEFLAG_KEEP_LINK                      = 0x80000000, //if flag is present, will not break unit link upon issuance of a new move mission
@@ -1815,9 +1813,10 @@ public:
 	bool isEnemy(TeamTypes eFromPerspectiveOfTeam, const CvPlot* pAssumedUnitPlot = NULL) const;
 
 	bool canRangeStrike() const;
+	bool canRangeStrikeAllowSetUp() const; //also true if we still need to set up but have enough moves to do so and attack
 	bool canEverRangeStrikeAt(int iX, int iY, const CvPlot* pSourcePlot, bool bIgnoreVisibility) const;
 	bool canEverRangeStrikeAt(int iX, int iY) const;
-	bool canRangeStrikeAt(int iX, int iY, bool bNeedWar = true, bool bNoncombatAllowed = true) const;
+	bool canRangeStrikeAt(int iX, int iY, bool bNeedWar = true, bool bNoncombatAllowed = true, bool bAllowSetUp = false) const;
 
 #if defined(MOD_GLOBAL_STACKING_RULES)
 	int getNumberStackingUnits() const;

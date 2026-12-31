@@ -397,7 +397,7 @@ function UpdateGPT()
 	end
     
     Controls.TileExpense:SetToolTipString(strRoutesTT);
-    Controls.TileExpenseValue:SetText( FormatDecimal( pPlayer:GetImprovementGoldMaintenance() ) );
+    Controls.TileExpenseValue:SetText( FormatDecimal( pPlayer:GetImprovementGoldMaintenance() + pPlayer:GetRouteGoldMaintenance() ) );
     
     -- Diplo
     local diploGPT = pPlayer:GetGoldPerTurnFromDiplomacy();

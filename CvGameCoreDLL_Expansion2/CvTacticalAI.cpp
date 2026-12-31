@@ -3694,7 +3694,7 @@ void CvTacticalAI::ExecuteMovesToSafestPlot(CvUnit* pUnit)
 			pUnit->PushMission(CvTypes::getMISSION_MOVE_TO(), pBestPlot->getX(), pBestPlot->getY(), 0, false, false, MISSIONAI_TACTMOVE);
 
 			//see if we can do damage after retreating
-			if (pUnit->canMove() && pUnit->canRangeStrike())
+			if (pUnit->canMove() && pUnit->canRangeStrikeAllowSetUp())
 				TacticalAIHelpers::PerformRangedOpportunityAttack(pUnit, true);
 
 			//pillage after retreat, if we have movement points to spare
@@ -5009,7 +5009,7 @@ int CvTacticalAI::ComputeTotalExpectedCityBombardDamage(CvUnit* pTarget)
 		if (pAttackingCity->HasGarrison())
 		{
 			CvUnit* pGarrison = pAttackingCity->GetGarrisonedUnit();
-			if (pGarrison->canRangeStrikeAt(pTarget->getX(), pTarget->getY()))
+			if (pGarrison->canRangeStrikeAt(pTarget->getX(), pTarget->getY(), true, true, true))
 			{
 				int iUnusedReferenceVariable = 0;
 				int iUnitDamage = pGarrison->GetRangeCombatDamage(pTarget, NULL, 0, iUnusedReferenceVariable, false, 0, NULL, NULL, true, true);
@@ -5825,7 +5825,8 @@ bool TacticalAIHelpers::PerformRangedOpportunityAttack(CvUnit* pUnit, bool bAllo
 			if (!pLoopPlot || pLoopPlot->isCity())
 				continue;
 
-			if (!pUnit->canRangeStrikeAt(pLoopPlot->getX(), pLoopPlot->getY()))
+			//if the unit still needs to set up we do that below
+			if (!pUnit->canRangeStrikeAt(pLoopPlot->getX(), pLoopPlot->getY(), true, true, true))
 				continue;
 
 			//don't blindly attack the first one we find, check how much damage we can do
@@ -6456,7 +6457,7 @@ bool TacticalAIHelpers::KillLoneEnemyIfPossible(CvUnit* pOurUnit, CvUnit* pEnemy
 		if (pOurUnit->IsCanAttackRanged())
 		{
 			//can we attack directly
-			if (pOurUnit->canRangeStrikeAt(pEnemyUnit->getX(),pEnemyUnit->getY()))
+			if (pOurUnit->canRangeStrikeAt(pEnemyUnit->getX(), pEnemyUnit->getY(), true, true, true))
 			{
 				if (pOurUnit->canSetUpForRangedAttack(NULL))
 				{
@@ -6476,13 +6477,22 @@ bool TacticalAIHelpers::KillLoneEnemyIfPossible(CvUnit* pOurUnit, CvUnit* pEnemy
 				pOurUnit->PushMission(CvTypes::getMISSION_RANGE_ATTACK(),pEnemyUnit->getX(),pEnemyUnit->getY());
 				return true;
 			}
-			else if (pOurUnit->canRangeStrike())
+			else if (pOurUnit->canRangeStrikeAllowSetUp())
 			{
+				//moving cancels the set up, so these units need enough moves left at the attack plot to set up (again) and shoot
+				bool bMustSetUp = pOurUnit->isMustSetUpToRangedAttack();
+				ReachablePlots setUpPlots;
+				if (bMustSetUp)
+					setUpPlots = TacticalAIHelpers::GetAllPlotsInReachThisTurn(pOurUnit, pOurUnit->plot(), CvUnit::MOVEFLAG_IGNORE_DANGER, GD_INT_GET(MOVE_DENOMINATOR) + 1);
+
 				//need to move and shoot
 				bool bIgnoreLOS = pOurUnit->IsRangeAttackIgnoreLOS();
 				const vector<CvPlot*>& vAttackPlots = GC.getMap().GetPlotsAtRangeX(pEnemyUnit->plot(), pOurUnit->GetRange(), false, !bIgnoreLOS);
 				for (std::vector<CvPlot*>::const_iterator it = vAttackPlots.begin(); it != vAttackPlots.end(); ++it)
 				{
+					if (bMustSetUp && setUpPlots.find((*it)->GetPlotIndex()) == setUpPlots.end())
+						continue;
+
 					if (pOurUnit->TurnsToReachTarget(*it, CvUnit::MOVEFLAG_TURN_END_IS_NEXT_TURN, 1) == 0 && pOurUnit->canEverRangeStrikeAt(pEnemyUnit->getX(), pEnemyUnit->getY(), *it, false))
 					{
 						pOurUnit->PushMission(CvTypes::getMISSION_MOVE_TO(), (*it)->getX(), (*it)->getY(), CvUnit::MOVEFLAG_IGNORE_DANGER);
@@ -6735,6 +6745,12 @@ bool AttackEndsTurn(const CvUnit* pUnit, int iNumAttacksLeft)
 static int NumAttacksForUnit(int iMovesLeft, int iMaxAttacks, bool bFreeAttackMoves)
 {
 	return bFreeAttackMoves ? max(0, iMaxAttacks) : max(0, min( (iMovesLeft+GD_INT_GET(MOVE_DENOMINATOR)-1)/GD_INT_GET(MOVE_DENOMINATOR), iMaxAttacks ));
+}
+
+//some units have to spend a move to set up before they can do a ranged attack
+static int GetSetUpMoveCost(const SUnitStats& unit)
+{
+	return (unit.pUnit->isMustSetUpToRangedAttack() && !unit.bIsSetUp) ? GD_INT_GET(MOVE_DENOMINATOR) : 0;
 }
 
 CvTacticalPlot::eTactPlotDomain DomainForUnit(const CvUnit* pUnit)
@@ -7866,7 +7882,7 @@ STacticalAssignment ScorePlotForNonFightingUnitMove(const SUnitStats& unit, cons
 
 STacticalAssignment ScorePlotForRangedAttack(const SUnitStats& unit, const CvTacticalPlot& assumedUnitPlot, const CvTacticalPlot& enemyPlot, const CvTacticalPosition& assumedPosition)
 {
-	STacticalAssignment newAssignment(unit.iPlotIndex,enemyPlot.getPlotIndex(),unit.iUnitID,unit.iMovesLeft,unit.eMoveStrategy,0,-1,A_RANGEATTACK);
+	STacticalAssignment newAssignment(unit.iPlotIndex,enemyPlot.getPlotIndex(),unit.iUnitID,max(0,unit.iMovesLeft-GetSetUpMoveCost(unit)),unit.eMoveStrategy,0,-1,A_RANGEATTACK);
 
 	//received damage is zero here but still use the correct unit number ratio so as not to distort scores
 	bool bIsKill = ScoreAttackDamage(enemyPlot, unit.pUnit, assumedUnitPlot, assumedPosition, gTactPosStorage.getAttackCache(), newAssignment);
@@ -8610,7 +8626,7 @@ void CvTacticalPosition::getPreferredAssignmentsForUnit(const SUnitStats& unit, 
 			}
 
 			//try ranged attacks
-			if (pUnit->IsCanAttackRanged() && unit.iAttacksLeft > 0 && unit.iMovesLeft > 0)
+			if (pUnit->IsCanAttackRanged() && unit.iAttacksLeft > 0 && unit.iMovesLeft > GetSetUpMoveCost(unit))
 			{
 				const vector<int>& rangeAttackPlots = getRangeAttackPlotsForUnit(unit);
 				for (vector<int>::const_iterator it = rangeAttackPlots.begin(); it != rangeAttackPlots.end(); ++it)
@@ -8760,7 +8776,10 @@ void CvTacticalPosition::getPreferredAssignmentsForUnit(const SUnitStats& unit, 
 					//how much damage could we do with our next moves?
 					//check this only during simulation; don't use it for initial/final score as it decreases with enemies killed!
 					int iDummy = -1; //we may not be doing the attack after the move
-					int iDamageScore = ScorePlotForPotentialAttacks(pUnit, testPlot, eRelevantDomain, pUnit->IsFreeAttackMoves() ? unit.iAttacksLeft : min(unit.iAttacksLeft, moveToPlot.iRemainingMoves), *this, iDummy);
+					//moving cancels the set up, so if we need that we have to do it (again) before attacking
+					int iMovesForAttack = moveToPlot.iRemainingMoves - (pUnit->isMustSetUpToRangedAttack() ? GD_INT_GET(MOVE_DENOMINATOR) : 0);
+					int iAttacksAfterMove = iMovesForAttack <= 0 ? 0 : (pUnit->IsFreeAttackMoves() ? unit.iAttacksLeft : min(unit.iAttacksLeft, iMovesForAttack));
+					int iDamageScore = ScorePlotForPotentialAttacks(pUnit, testPlot, eRelevantDomain, iAttacksAfterMove, *this, iDummy);
 					//note that "passive damage" ie covering our own units is implicit in the plot score for firstline units
 
 					//score functions are biased so that only scores > 0 are interesting moves
@@ -10030,6 +10049,8 @@ CvTacticalPosition::AddAssignmentResult CvTacticalPosition::addAssignment(const 
 	{
 		itUnit->iMovesLeft = newAssignment.iRemainingMoves;
 		itUnit->iPlotIndex = newAssignment.iToPlotIndex;
+		if (newAssignment.iFromPlotIndex != newAssignment.iToPlotIndex)
+			itUnit->bIsSetUp = false; //moving cancels the set up
 
 		//do the visibility update first so all newly neighboring plots become part of the sim
 		visibilityResult = doVisibilityUpdate(newAssignment);
@@ -10048,6 +10069,7 @@ CvTacticalPosition::AddAssignmentResult CvTacticalPosition::addAssignment(const 
 	{
 		itUnit->iMovesLeft = newAssignment.iRemainingMoves;
 		itUnit->iAttacksLeft--;
+		itUnit->bIsSetUp = true; //if we needed to set up, we did it for this attack
 		itUnit->iSelfDamage += newAssignment.iSelfDamage;
 		getTactPlotMutable(newAssignment.iToPlotIndex).changeDamage(newAssignment.iDamage);
 		break;
@@ -10056,6 +10078,7 @@ CvTacticalPosition::AddAssignmentResult CvTacticalPosition::addAssignment(const 
 	{
 		itUnit->iMovesLeft = newAssignment.iRemainingMoves;
 		itUnit->iAttacksLeft--;
+		itUnit->bIsSetUp = true; //if we needed to set up, we did it for this attack
 		getTactPlotMutable(newAssignment.iToPlotIndex).removeEnemyUnitIfPresent();
 		refreshVolatilePlotProperties();
 		bRecomputeAllMoves = true; //ZOC changed

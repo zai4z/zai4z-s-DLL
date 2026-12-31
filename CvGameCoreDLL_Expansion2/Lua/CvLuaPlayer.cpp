@@ -197,6 +197,7 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(ChangeBaseBuildingGoldMaintenance);
 
 	Method(GetImprovementGoldMaintenance);
+	Method(GetRouteGoldMaintenance);
 	Method(CalculateGoldRate);
 	Method(CalculateGoldRateTimes100);
 	Method(CalculateGrossGoldTimes100);
@@ -2922,6 +2923,16 @@ int CvLuaPlayer::lGetImprovementGoldMaintenance(lua_State* L)
 	CvPlayerAI* pkPlayer = GetInstance(L);
 
 	const int iResult = pkPlayer->GetTreasury()->GetImprovementGoldMaintenance();
+	lua_pushinteger(L, iResult);
+	return 1;
+}
+//------------------------------------------------------------------------------
+//int GetRouteGoldMaintenance();
+int CvLuaPlayer::lGetRouteGoldMaintenance(lua_State* L)
+{
+	CvPlayerAI* pkPlayer = GetInstance(L);
+
+	const int iResult = pkPlayer->GetTreasury()->GetRouteGoldMaintenance();
 	lua_pushinteger(L, iResult);
 	return 1;
 }

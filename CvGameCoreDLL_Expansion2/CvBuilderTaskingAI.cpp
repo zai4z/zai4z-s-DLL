@@ -1197,7 +1197,7 @@ ImprovementTypes CvBuilderTaskingAI::SavePlotForUniqueImprovement(const CvPlot* 
 void CvBuilderTaskingAI::UpdateCanalPlots()
 {
 	//not needed every turn ... simple performance optimization
-	if ((GC.getGame().getGameTurn() + m_pPlayer->GetID()) % 7 == 0)
+	if ((GC.getGame().getGameTurn() + m_pPlayer->GetID()) % 7 != 0)
 		return;
 
 	//only majors build canals (minor have no other cities to path to)
@@ -1248,7 +1248,7 @@ void CvBuilderTaskingAI::UpdateCanalPlots()
 void CvBuilderTaskingAI::UpdateBridgePlots()
 {
 	//not needed every turn ... simple performance optimization
-    if ((GC.getGame().getGameTurn() + m_pPlayer->GetID()) % 7 == 0)
+    if ((GC.getGame().getGameTurn() + m_pPlayer->GetID()) % 7 != 0)
         return;
 
 	//only majors build bridges (minor have no other cities to path to)
@@ -1300,7 +1300,7 @@ void CvBuilderTaskingAI::UpdateBridgePlots()
 void CvBuilderTaskingAI::UpdateTunnelPlots()
 {
 	//not needed every turn ... simple performance optimization
-    if ((GC.getGame().getGameTurn() + m_pPlayer->GetID()) % 7 == 0)
+    if ((GC.getGame().getGameTurn() + m_pPlayer->GetID()) % 7 != 0)
         return;
 
 	//only majors build tunnels (minor have no other cities to path to), inca don't need tunnels
@@ -1780,7 +1780,7 @@ vector<OptionWithScore<BuilderDirective>> CvBuilderTaskingAI::GetRouteDirectives
 			if (iMissingTiles <= 3)
 				iRoadValueNoRivers += 100 - 25 * iMissingTiles;
 
-			int iRoadMaintenance = GC.getRouteInfo(ROUTE_ROAD)->GetGoldMaintenance() * (100 + m_pPlayer->GetImprovementGoldMaintenanceMod());
+			int iRoadMaintenance = GC.getRouteInfo(ROUTE_ROAD)->GetGoldMaintenance() * (100 + m_pPlayer->GetRouteGoldMaintenanceMod());
 
 			vector<int> plannedRoadPlots = m_plannedRoutePlots[plannedRouteRoadNoRivers];
 
@@ -1804,7 +1804,7 @@ vector<OptionWithScore<BuilderDirective>> CvBuilderTaskingAI::GetRouteDirectives
 			if (iMissingTiles <= 3)
 				iRoadValueWithRivers += 100 - 25 * iMissingTiles;
 
-			int iRoadMaintenance = GC.getRouteInfo(ROUTE_ROAD)->GetGoldMaintenance() * (100 + m_pPlayer->GetImprovementGoldMaintenanceMod());
+			int iRoadMaintenance = GC.getRouteInfo(ROUTE_ROAD)->GetGoldMaintenance() * (100 + m_pPlayer->GetRouteGoldMaintenanceMod());
 
 			vector<int> plannedRoadPlots = m_plannedRoutePlots[plannedRouteRoadWithRivers];
 
@@ -1829,7 +1829,7 @@ vector<OptionWithScore<BuilderDirective>> CvBuilderTaskingAI::GetRouteDirectives
 			if (iMissingTiles <= 3)
 				iRailroadValue += 100 - 25 * iMissingTiles;
 
-			int iRailroadMaintenance = GC.getRouteInfo(ROUTE_RAILROAD)->GetGoldMaintenance() * (100 + m_pPlayer->GetImprovementGoldMaintenanceMod());
+			int iRailroadMaintenance = GC.getRouteInfo(ROUTE_RAILROAD)->GetGoldMaintenance() * (100 + m_pPlayer->GetRouteGoldMaintenanceMod());
 			iRailroadTotalMaintenance = m_plannedRoutePlots[plannedRouteRailroad].size() * iRailroadMaintenance;
 			iRailroadValue -= iRailroadTotalMaintenance;
 		}
@@ -2591,7 +2591,7 @@ void CvBuilderTaskingAI::AddRemoveRouteDirective(vector<OptionWithScore<BuilderD
 
 	CvRouteInfo* pExistingRouteInfo = GC.getRouteInfo(eExistingRoute);
 
-	int iWeight = pExistingRouteInfo->GetGoldMaintenance() * (100 + m_pPlayer->GetImprovementGoldMaintenanceMod());
+	int iWeight = pExistingRouteInfo->GetGoldMaintenance() * (100 + m_pPlayer->GetRouteGoldMaintenanceMod());
 
 	//if we are losing gold, be more aggressive
 	if (iNetGoldTimes100 < -1000)
